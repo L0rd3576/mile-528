@@ -58,7 +58,7 @@ Step ids never change. Insert new work as `S4b`.
 ### S8 - MCAT: one complete topic
 - Read: 5.1, 5.3, 5.5
 - Build: Topic list, content pack format and validator, one lesson, questions with confidence, attempt history, simple review queue.
-- Done when: A lucky guess returns early. Bad packs are rejected with a clear message.
+- Done when: A lucky guess returns early. Bad packs are rejected with a clear message. A sample passage set with a figure and a CARS-style passage both load and save attempts without format changes.
 - Not included: Mastery formula, more topics.
 
 ### S9 - Missed questions and outside scores
@@ -184,6 +184,6 @@ Original question pipeline (DESIGN 5.8), CARS passages, full-length tests, feed,
 | Lessons contain errors | Cited sources, small batches, user check, problem reports |
 | CARS has no bundled source | Link out until a source is chosen; say so in the app |
 | Hours go unlogged because the app is on a desktop | Weekly prompt; phone reconsidered at checkpoint A |
-| Only one tester for an app meant for everyone | Sample users in tests; friends before S24 |
+| Only one tester for an app meant for everyone | Sample users in tests; outside testers once it is polished and usable |
 | Years of data lost | S2 before any real data; restore is tested |
 | Scope grows faster than quality | Checkpoints can cut steps |

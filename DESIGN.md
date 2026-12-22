@@ -39,6 +39,8 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 
 ## 5. MCAT
 ### 5.1 Structure
+- [DECIDED] MCAT prep is the largest part of the app by far and the long-term priority. When time or quality must be traded, MCAT wins once the thin versions exist.
+- The question format supports passages, figures and multi-question sets from the first version, even while only standalone questions exist.
 - Taxonomy: section > foundational concept > content category > topic. Everything (questions, readings, cards, videos, mastery) attaches to topics.
 - Exam shape (AAMC): C/P 59 questions in 95 min, CARS 53 in 90, B/B 59 in 95, P/S 59 in 95. Total 230.
 - CARS has no content topics, so it is tracked by skill and passage type.
