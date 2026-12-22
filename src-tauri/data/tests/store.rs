@@ -1,0 +1,327 @@
+use premed_data::{records, Kind, Store, MIGRATIONS};
+use rusqlite::{types::Value as Sql, Connection};
+use serde_json::{json, Value};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
+use tempfile::TempDir;
+
+const V1: &str = "CREATE TABLE note (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT, body TEXT, hours REAL) STRICT;";
+const V2: &str = "ALTER TABLE note ADD COLUMN place TEXT NOT NULL DEFAULT 'unknown';";
+const V3: &str = "CREATE TABLE tag (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, deleted_at TEXT, note TEXT REFERENCES note (id)) STRICT;";
+/// Changes data, then fails on its last line.
+const BROKEN: &str = "UPDATE note SET body = 'lost'; CREATE TABLE extra (x); INSERT INTO missing VALUES (1);";
+const BAD_LINK: &str = "CREATE TABLE child (note TEXT REFERENCES note (id)); INSERT INTO child VALUES ('nobody');";
+
+struct Place(TempDir);
+impl Place {
+    fn new() -> Place {
+        Place(TempDir::new().unwrap())
+    }
+    fn at(&self, name: &str) -> PathBuf {
+        self.0.path().join(name)
+    }
+    fn file(&self) -> PathBuf {
+        self.at("data").join("user.db")
+    }
+    fn open(&self, migrations: &'static [&'static str]) -> Store {
+        Store::open(&self.at("data"), &self.at("backups"), migrations)
+    }
+}
+
+fn kinds(s: &Store) -> Vec<Kind> {
+    s.status().backups.iter().map(|b| b.kind).collect()
+}
+fn backup(s: &Store, kind: Kind) -> String {
+    s.status().backups.into_iter().find(|b| b.kind == kind).unwrap().name
+}
+fn save(s: &Store, table: &str, fields: Value) -> Result<records::Record, String> {
+    records::save(s.conn().unwrap(), table, fields.as_object().unwrap().clone())
+}
+fn add(s: &Store, fields: Value) -> records::Record {
+    save(s, "note", fields).unwrap()
+}
+fn notes(s: &Store) -> Vec<records::Record> {
+    records::list(s.conn().unwrap(), "note").unwrap()
+}
+
+/// Everything in the file: versions, table definitions, and every row with its hidden row number.
+fn contents(conn: &Connection) -> Vec<Vec<Sql>> {
+    let rows = |sql: &str| -> Vec<Vec<Sql>> {
+        let mut s = conn.prepare(sql).unwrap();
+        let n = s.column_count();
+        let all = s.query_map([], |r| (0..n).map(|i| r.get(i)).collect()).unwrap().map(Result::unwrap).collect();
+        all
+    };
+    let mut all = rows("PRAGMA user_version");
+    all.extend(rows("PRAGMA application_id"));
+    let schema = rows("SELECT type, name, sql FROM sqlite_master ORDER BY name");
+    for item in &schema {
+        if let (Sql::Text(kind), Sql::Text(name)) = (&item[0], &item[1]) {
+            if kind == "table" {
+                all.extend(rows(&format!("SELECT rowid, * FROM \"{name}\" ORDER BY rowid")));
+            }
+        }
+    }
+    all.extend(schema);
+    all
+}
+fn contents_of(file: &Path) -> Vec<Vec<Sql>> {
+    assert!(file.exists());
+    contents(&Connection::open(file).unwrap())
+}
+
+/// Four notes, one of them deleted.
+fn fill(s: &Store) {
+    add(s, json!({ "body": "Zoë: 100% \"quoted\"\nline two 🧬", "hours": 0.1 }));
+    add(s, json!({ "body": "", "hours": -3 }));
+    add(s, json!({ "body": null, "hours": 1e300 }));
+    let gone = add(s, json!({ "body": "deleted" }));
+    records::remove(s.conn().unwrap(), "note", gone["id"].as_str().unwrap()).unwrap();
+}
+
+#[test]
+fn new_database() {
+    let p = Place::new();
+    let s = p.open(MIGRATIONS);
+    assert_eq!(s.status().problem, None);
+    assert_eq!(kinds(&s), [Kind::Daily]);
+    save(&s, "settings", json!({ "id": "style", "value": "\"dark\"" })).unwrap();
+    drop(s);
+    let s = p.open(MIGRATIONS);
+    assert_eq!(records::list(s.conn().unwrap(), "settings").unwrap()[0]["value"], "\"dark\"");
+    assert_eq!(kinds(&s), [Kind::Daily], "one backup a day, however often the app opens");
+}
+
+#[test]
+fn older_database_is_backed_up_then_updated() {
+    let p = Place::new();
+    let s = p.open(&[V1]);
+    fill(&s);
+    let before = contents(s.conn().unwrap());
+    drop(s);
+    let s = p.open(&[V1, V2, V3]);
+    assert_eq!(notes(&s).len(), 3);
+    assert!(notes(&s).iter().all(|n| n["place"] == "unknown"));
+    assert_eq!(contents_of(&p.at("backups").join(backup(&s, Kind::BeforeUpdate))), before);
+}
+
+#[test]
+fn failed_migration_changes_nothing() {
+    let cases: [&'static [&'static str]; 2] = [&[V1, V2, BROKEN], &[V1, V2, BAD_LINK]];
+    for bad in cases {
+        let p = Place::new();
+        let s = p.open(&[V1]);
+        fill(&s);
+        let before = contents(s.conn().unwrap());
+        drop(s);
+        let s = p.open(bad);
+        assert!(s.status().problem.unwrap().contains("left unchanged"));
+        assert!(s.conn().is_err());
+        drop(s);
+        assert_eq!(contents_of(&p.file()), before, "even the good migration before it is undone");
+        assert_eq!(notes(&p.open(&[V1, V2])).len(), 3, "a fixed version opens it");
+    }
+}
+
+#[test]
+fn update_waits_when_the_backup_fails() {
+    let p = Place::new();
+    drop(p.open(&[V1]));
+    let before = contents_of(&p.file());
+    fs::remove_dir_all(p.at("backups")).unwrap();
+    fs::write(p.at("backups"), "a file where the folder should be").unwrap();
+    let s = p.open(&[V1, V2]);
+    assert!(s.status().problem.unwrap().contains("could not be backed up"));
+    drop(s);
+    assert_eq!(contents_of(&p.file()), before);
+    // With no update needed, the app still opens and reports the backup problem.
+    let s = p.open(&[V1]);
+    assert_eq!(s.status().problem, None);
+    assert!(s.status().backup_problem.is_some());
+}
+
+#[test]
+fn export_and_restore_are_identical() {
+    let p = Place::new();
+    let mut s = p.open(&[V1, V2]);
+    fill(&s);
+    let before = contents(s.conn().unwrap());
+    let file = p.at("export.db");
+    s.export(&file).unwrap();
+    assert_eq!(contents_of(&file), before);
+
+    add(&s, json!({ "body": "later" }));
+    let later = contents(s.conn().unwrap());
+    s.restore(&file).unwrap();
+    assert_eq!(contents(s.conn().unwrap()), before);
+    let undo = backup(&s, Kind::BeforeRestore);
+    assert_eq!(contents_of(&p.at("backups").join(&undo)), later);
+    drop(s);
+    assert_eq!(contents_of(&p.file()), before, "it is on disk, not only in memory");
+
+    // Another computer with nothing on it.
+    let other = Place::new();
+    let mut o = other.open(&[V1, V2]);
+    o.restore(&file).unwrap();
+    assert_eq!(contents(o.conn().unwrap()), before);
+
+    // And the restore itself can be undone.
+    let mut s = p.open(&[V1, V2]);
+    s.restore_backup(&undo).unwrap();
+    assert_eq!(contents(s.conn().unwrap()), later);
+}
+
+#[test]
+fn restoring_an_older_read_only_file_updates_it() {
+    let p = Place::new();
+    let old = Place::new();
+    let s = old.open(&[V1]);
+    fill(&s);
+    s.export(&p.at("old.db")).unwrap();
+    let writable = fs::metadata(p.at("old.db")).unwrap().permissions();
+    let mut read_only = writable.clone();
+    read_only.set_readonly(true);
+    fs::set_permissions(p.at("old.db"), read_only).unwrap();
+
+    let mut s = p.open(&[V1, V2]);
+    s.restore(&p.at("old.db")).unwrap();
+    assert_eq!(notes(&s)[0]["place"], "unknown");
+    // Lets the temporary folder be deleted.
+    fs::set_permissions(p.at("old.db"), writable).unwrap();
+}
+
+#[test]
+fn bad_files_are_refused_and_change_nothing() {
+    let p = Place::new();
+    let mut s = p.open(&[V1]);
+    fill(&s);
+    let before = contents(s.conn().unwrap());
+
+    fs::write(p.at("text.db"), "not a database at all, only some text").unwrap();
+    fs::write(p.at("empty.db"), "").unwrap();
+    Connection::open(p.at("other.db")).unwrap().execute_batch("CREATE TABLE a (b)").unwrap();
+    Place::new().open(&[V1, V2]).export(&p.at("newer.db")).unwrap();
+    s.export(&p.at("cut.db")).unwrap();
+    let whole = fs::read(p.at("cut.db")).unwrap();
+    fs::write(p.at("cut.db"), &whole[..whole.len() / 2]).unwrap();
+
+    for name in ["text.db", "empty.db", "other.db", "newer.db", "cut.db", "missing.db"] {
+        assert!(s.restore(&p.at(name)).is_err(), "{name}");
+        assert_eq!(contents(s.conn().unwrap()), before, "{name}");
+    }
+    assert!(s.restore_backup("../data/user.db").is_err());
+    assert!(s.export(&p.file()).is_err());
+    assert_eq!(fs::read_dir(p.at("data")).unwrap().count(), 1, "no leftovers");
+}
+
+#[test]
+fn damaged_data_is_kept_and_a_backup_restores() {
+    let p = Place::new();
+    let s = p.open(&[V1]);
+    fill(&s);
+    s.export(&p.at("export.db")).unwrap();
+    let before = contents(s.conn().unwrap());
+    drop(s);
+    let garbage = b"damaged".repeat(2000);
+    fs::write(p.file(), &garbage).unwrap();
+    fs::write(p.at("data").join("user.db-journal"), "stale").unwrap();
+
+    let mut s = p.open(&[V1]);
+    assert!(s.status().problem.is_some());
+    assert_eq!(fs::read(p.file()).unwrap(), garbage, "opening never overwrites it");
+    s.restore(&p.at("export.db")).unwrap();
+    assert_eq!(s.status().problem, None);
+    assert_eq!(contents(s.conn().unwrap()), before);
+    let files = fs::read_dir(p.at("backups")).unwrap().map(|e| e.unwrap().path());
+    let aside = files.into_iter().find(|f| {
+        let name = f.file_name().unwrap().to_str().unwrap();
+        name.starts_with("unopened-") && name.ends_with(".db")
+    });
+    assert_eq!(fs::read(aside.unwrap()).unwrap(), garbage);
+}
+
+#[test]
+fn an_interrupted_restore_finishes_at_the_next_start() {
+    let p = Place::new();
+    let s = p.open(&[V1]);
+    fill(&s);
+    let before = contents(s.conn().unwrap());
+    drop(s);
+    fs::rename(p.file(), p.at("data").join("incoming.db")).unwrap();
+    assert_eq!(contents(p.open(&[V1]).conn().unwrap()), before);
+}
+
+#[test]
+fn old_backups_are_thinned_to_one_a_month() {
+    let p = Place::new();
+    fs::create_dir_all(p.at("backups")).unwrap();
+    for month in 1..=3 {
+        for day in 1..=28 {
+            let name = format!("premed-2020-{month:02}-{day:02}T10-00-00-000Z-daily.db");
+            fs::write(p.at("backups").join(name), "").unwrap();
+        }
+    }
+    fs::write(p.at("backups").join("my own file.db"), "").unwrap();
+    let kept = p.open(&[V1]).status().backups;
+    // The 30 newest are today, all 28 of March, and February 28. January 28 stays as the last of its month.
+    assert_eq!(kept.len(), 31);
+    assert_eq!(kept[30].made_at, "2020-01-28T10:00:00.000Z");
+    assert!(p.at("backups").join("my own file.db").exists());
+}
+
+#[test]
+fn records_get_ids_dates_and_soft_deletes() {
+    let p = Place::new();
+    let s = p.open(&[V1]);
+    let conn = s.conn().unwrap();
+    let a = add(&s, json!({ "body": "a", "hours": 2 }));
+    let b = add(&s, json!({ "body": "b" }));
+    let id = a["id"].as_str().unwrap();
+    assert_eq!(id.len(), 36);
+    assert_ne!(a["id"], b["id"]);
+    assert_eq!(a["created_at"], a["updated_at"]);
+
+    std::thread::sleep(std::time::Duration::from_millis(50));
+    let edited = add(&s, json!({ "id": id, "hours": 3.5 }));
+    assert_eq!((&edited["body"], &edited["hours"]), (&json!("a"), &json!(3.5)));
+    assert_eq!(edited["created_at"], a["created_at"]);
+    assert!(edited["updated_at"].as_str() > a["updated_at"].as_str());
+
+    records::remove(conn, "note", id).unwrap();
+    assert_eq!(notes(&s).len(), 1);
+    assert!(records::remove(conn, "note", id).is_err());
+    assert_eq!(conn.query_row("SELECT count(*) FROM note", [], |r| r.get::<_, i64>(0)).unwrap(), 2);
+    assert_eq!(add(&s, json!({ "id": id }))["body"], "a", "saving brings it back");
+    assert_eq!(notes(&s).len(), 2);
+
+    for bad in [json!({ "nope": 1 }), json!({ "updated_at": "2000" }), json!({ "body": [1] }), json!({ "id": 5 })] {
+        assert!(save(&s, "note", bad.clone()).is_err(), "{bad}");
+    }
+    assert!(save(&s, "sqlite_master", json!({})).is_err());
+    assert!(save(&s, "note\" --", json!({})).is_err());
+}
+
+#[test]
+fn shipped_migrations_follow_the_rules() {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../migrations");
+    let files = fs::read_dir(&folder).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap());
+    let mut names: Vec<String> = files.collect();
+    names.sort();
+    assert_eq!(names.len(), MIGRATIONS.len(), "every file must be listed in MIGRATIONS");
+    for (i, name) in names.iter().enumerate() {
+        assert!(name.starts_with(&format!("{:04}_", i + 1)), "{name}");
+        let sql = fs::read_to_string(folder.join(name)).unwrap();
+        assert_eq!(sql, MIGRATIONS[i], "{name} is out of order");
+        let upper = sql.to_uppercase();
+        assert!(!upper.contains("COMMIT") && !upper.contains("ROLLBACK"), "{name} must not end the transaction");
+    }
+    let p = Place::new();
+    let s = p.open(MIGRATIONS);
+    let conn = s.conn().unwrap();
+    let mut q = conn.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").unwrap();
+    for table in q.query_map([], |r| r.get::<_, String>(0)).unwrap().map(Result::unwrap) {
+        records::list(conn, &table).unwrap_or_else(|e| panic!("{e}: add id, created_at, updated_at and deleted_at"));
+    }
+}

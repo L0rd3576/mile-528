@@ -1,49 +1,47 @@
 # Progress
 
 ## State
-S1c built. The user has not reviewed Biomimetic, or the new look of Light and Dark, yet.
-- `src/themes`: one folder per style, found automatically: `light`, `dark`, `biomimetic`, and `test` (deliberately extreme, workbench only). `base` holds shared defaults. How to add a style: `src/themes/README.md`.
-- `biomimetic`: packed tissue that grows in once and breathes in a slow wave (`tissue.ts` lays it out), sections as cells, lipid bilayers under titles and beside the navigation, bars as chains of cells. Only this folder was needed in `src`; the style system did not change.
-- `StyleRoot` applies a style and the effects level. The app follows the Windows light or dark setting.
-- Effects: full, calm, off. Reduced motion, and screens that call `useQuiet()` (the question screen does), hold everything still.
-- `src/ui`: shared components. `src/preview`: the style workbench (`npm run preview`). Sample data only; nothing is saved.
-- `npm run shots` finds styles by itself and takes about 30 seconds. Name screens, styles or both to redo fewer.
-- `npm run scene -- biomimetic` measures smoothness, stillness and title contrast in about 40 seconds. Do not run anything else meanwhile.
-- The installed app still shows only its name. Navigation comes in S3.
+S2 built: the app saves, backs up, exports and restores data. The user has not reviewed Biomimetic, or the new look of Light and Dark, yet.
 
-Verified in S1c, in headless Edge or Chrome on this computer (1920x1080, screen refresh about 7 ms):
+Data (`src-tauri/data`, a Rust crate without Tauri; the commands are in `src-tauri/src/lib.rs`):
+- One SQLite file, `%APPDATA%/app.premed.desktop/user.db`. Backups are in `%APPDATA%/app.premed.backups`. Development builds add `-dev` to both.
+- Migrations: add `src-tauri/migrations/000N_module_name.sql` and list it in `data/src/migrations.rs`. Tests check the order and that every table has `id`, `created_at`, `updated_at` and `deleted_at`.
+- Screens use `records(table)` from `src/core/data.ts`: `list`, `save`, `remove`. Ids, dates and soft deletes are automatic.
+- The only table so far is `settings` (id is the setting's name, value is JSON text). No screen uses it yet.
+- Backups: daily (checked at start and hourly), before an update, before a restore. The 30 newest are kept, plus the last of each month.
+- Restore takes any backup or exported file, checks and updates a copy, backs up the current data, then replaces it.
+- The app shows a "Your data" section (`src/app/YourData.tsx`), and explains when data cannot be opened. S3 moves it to settings. After a restore every screen must read its data again (`onRestored`).
 
-| Biomimetic, 95 moving parts | Median frame | 95th percentile | Longest | Over 25 ms |
-|---|---|---|---|---|
-| Resting | 6.9 ms | 7.1 ms | 7.2 ms | 0 |
-| Scrolling | 6.9 ms | 7.0 ms | 7.2 ms | 0 |
-| Typing | 6.9 ms | 7.1 ms | 7.2 ms | 0 |
-| Opening the page | 6.9 ms | 7.0 ms | 361 ms | 3 |
+Styles and workbench are as in S1c: `src/themes/README.md`, `npm run preview`, `npm run shots`, `npm run scene -- biomimetic`.
 
-- Light and Dark have the same resting, scrolling and typing times. Their longest opening frame was 104 and 146 ms.
-- Fully still in off, calm, reduced motion and during a question: no running animations, and identical pictures 2 seconds apart.
-- Contrast: token pairs pass. Titles over the moving scene are at least 5.55 (4.5 needed) at three window sizes.
-- Growth was seen partway and finished. It does not replay after a question.
-- All 123 screenshots saved with no page errors or overflow. All eight Biomimetic screens were looked at wide, and three of them narrow.
-- `npm run check` and `npm run build` pass.
+Verified in S2:
+- 12 Rust tests: new database, older database, failed migration, identical export and restore, damaged, cut-off, foreign and newer files, interrupted restore, clearing old backups, records.
+- `npm run installer`, then `npm run try-installer`: the installed app saved a setting, restored a backup, undid that, and still had the setting after a restart. It uses a temporary data folder.
+- `npm run shots`: 152 images, no page errors or overflow. The data screens were looked at in Light, Dark and Biomimetic.
+- `npm run check`, which now includes the Rust tests and lint.
 
 ## Next
-User reviews all three styles in `npm run preview`, best in a wide window. Then the next step in the plan.
+User reviews the three styles in `npm run preview`, best in a wide window. Then S3.
 
 ## Failed attempts
 - Taking screenshots in several tabs of one browser: hidden tabs draw no frames and hang. Each job has its own browser.
 
 ## Unverified
-- Smoothness on a slower computer or on battery. The numbers above are from one computer.
-- The installer was not rebuilt after S1b. Run `npm run installer`, then `npm run try-installer`.
+- The Windows save and open file windows ("Save a copy", "Restore from a file"). The work behind them is tested; clicking through them is not.
+- Power loss during a save or restore. It relies on SQLite; only a restore stopped between its two file moves was tested.
+- That the uninstaller leaves the backup folder alone. Uninstalling, and installing over an older version on another computer, were not tried.
 - `npm run app`, the Copy button in "Tune colors", screen readers, and keyboard use by hand.
-- Installing over an older version on another computer, and uninstalling.
+- Smoothness on a slower computer or on battery.
 - OpenStax questions: how many are usable, and whether answer keys are available (S7).
 
 ## Concerns
 - Waiting for the user: does Biomimetic feel right, and what should change in any style?
-- Opening Biomimetic has one longer pause (about a third of a second) while the tissue is drawn the first time.
-- The timeline's solid bars are brighter than this style wants. They belong to the sample screen, not a shared component, so a style cannot restyle them properly until the real timeline is built.
+- Automatic backups are on the same disk as the data, so a lost or broken computer loses both. Only "Save a copy" protects against that. Consider a reminder, or a second backup folder the user picks.
+- Backups and exports are not encrypted. Experience notes should not name patients (S4).
+- If the data file disappears, the app starts empty without a warning. The backups are still listed; S3 should offer them when the app is empty.
+- `records` lists whole tables. Large ones, such as question attempts, will need their own queries.
+- Biomimetic pauses about a third of a second the first time it opens.
+- The timeline's solid bars are too bright for Biomimetic until the real timeline is built.
 - The picked style and effects level are not saved, and the app has no control for them yet (S3).
 - The sample enzyme question has not been checked by a second person. Do not reuse it as real content without review.
 - MCAT content accuracy and volume is the largest risk in the project.

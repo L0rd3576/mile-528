@@ -7,10 +7,13 @@ const CHECKS = {
   types: ['node_modules/typescript/bin/tsc', '--noEmit'],
   lint: ['node_modules/eslint/bin/eslint.js', '--max-warnings', '0', '.'],
   'app tests': ['node_modules/vitest/vitest.mjs', 'run'],
+  'data tests': ['cargo', 'test', '--quiet', '--locked', '--manifest-path', 'src-tauri/Cargo.toml', '-p', 'premed-data'],
+  'rust lint': ['cargo', 'clippy', '--quiet', '--locked', '--manifest-path', 'src-tauri/Cargo.toml', '--workspace', '--all-targets', '--', '-D', 'warnings'],
 };
 
 const run = ([name, args]) => new Promise((resolve) => {
-  const child = spawn(process.execPath, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+  const [program, rest] = args[0] === 'cargo' ? ['cargo', args.slice(1)] : [process.execPath, args];
+  const child = spawn(program, rest, { stdio: ['ignore', 'pipe', 'pipe'] });
   let output = '';
   for (const s of [child.stdout, child.stderr]) s.on('data', (d) => { output += d; });
   child.on('error', (e) => resolve({ name, ok: false, output: e.message }));

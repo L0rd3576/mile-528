@@ -3,6 +3,7 @@ import { styles, StyleRoot, systemStyle } from '../themes';
 import { EFFECTS, type Effects } from '../themes/style';
 import { Button, SelectField, Shell } from '../ui';
 import { Components } from './Components';
+import { Data } from './Data';
 import { Experiences } from './Experiences';
 import { Mcat } from './Mcat';
 import './preview.css';
@@ -18,10 +19,12 @@ const SCREENS = {
   'experiences-log': <Experiences key="log" log />,
   timeline: <Timeline />,
   components: <Components />,
+  data: <Data key="data" />,
+  'data-problem': <Data key="problem" broken />,
 };
 type Screen = keyof typeof SCREENS | 'compare';
 
-const NAV: [Screen, string][] = [['mcat', 'MCAT'], ['experiences', 'Experiences'], ['timeline', 'Timeline'], ['components', 'Components'], ['compare', 'All styles']];
+const NAV: [Screen, string][] = [['mcat', 'MCAT'], ['experiences', 'Experiences'], ['timeline', 'Timeline'], ['components', 'Components'], ['data', 'Your data'], ['compare', 'All styles']];
 
 // The address holds the state, so tools/shots.mjs can open any screen: #timeline/dark/calm
 // A fourth part, "bare", leaves out the navigation. The comparison page uses it.

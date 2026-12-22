@@ -58,7 +58,7 @@ h3 { font-size: var(--text-md); }
 .ui-page-head p { margin-top: var(--space-2); color: var(--color-muted); }
 .ui-section { margin-bottom: var(--space-6); }
 .ui-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); min-height: var(--size-control); margin-bottom: var(--space-2); }
-.ui-section-note { max-width: var(--size-measure); margin-bottom: var(--space-4); color: var(--color-muted); }
+.ui-section-note { max-width: var(--size-measure); margin-bottom: var(--space-4); color: var(--color-muted); overflow-wrap: anywhere; }
 .ui-split { display: grid; grid-template-columns: minmax(0, 1fr) var(--size-aside); gap: var(--space-7); align-items: start; }
 
 /* Button */
@@ -142,6 +142,7 @@ legend.ui-field-label { margin-bottom: var(--space-1); }
 .ui-table td { padding: var(--space-3); border-bottom: var(--border) solid var(--color-line); vertical-align: top; }
 .ui-table .is-number { text-align: right; white-space: nowrap; }
 .ui-table .is-nowrap { white-space: nowrap; }
+.ui-table .ui-button.is-text { min-height: 0; padding-block: 0; }
 
 /* Figures */
 .ui-stats { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-7); margin-bottom: var(--space-6); }
@@ -167,8 +168,9 @@ legend.ui-field-label { margin-bottom: var(--space-1); }
 
 /* Messages and reading */
 .ui-message { padding: var(--space-4); border-left: var(--border-strong) solid var(--color-control); }
-.ui-message p { max-width: var(--size-measure); margin-block: var(--space-1) var(--space-3); }
+.ui-message p { max-width: var(--size-measure); margin-block: var(--space-1) var(--space-3); overflow-wrap: anywhere; }
 .ui-message p:last-child { margin-bottom: 0; }
+:is(.ui-page, .ui-section) > .ui-message:not(:last-child) { margin-bottom: var(--space-4); }
 .ui-message.is-good { border-color: var(--color-good); background: var(--color-good-soft); }
 .ui-message.is-bad { border-color: var(--color-bad); background: var(--color-bad-soft); }
 .ui-reading { max-width: var(--size-measure); font-family: var(--font-reading); font-size: var(--text-reading); line-height: var(--leading-reading); }

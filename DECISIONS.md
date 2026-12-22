@@ -47,3 +47,15 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D44 In Biomimetic, all text but page titles sits on solid cells, and the scene dims behind the page: a moving scene behind text would cost readability. (Objection raised in S1c.)
 - D45 `npm run scene` measures frame times, stillness and title contrast over a scene: unit tests and still images cannot see them, and more styles with scenes will come.
 - D46 The Biomimetic tissue grows in once per app start and never shrinks or replays: until growth follows real study, it must not look like progress gained or lost.
+- D47 Data code is its own Rust crate, `src-tauri/data`, with no Tauri in it: its tests run in seconds and can use real files.
+- D48 Backups go in their own folder beside the app's data folder: the uninstaller can delete the data folder, and backups must survive that. (Objection raised in S2.)
+- D49 Restore works on a checked copy and first backs up what it replaces; data that will not open is moved to the backup folder, never deleted: restore is the riskiest thing the app does. (Objection raised in S2.)
+- D50 All missing migrations run in one transaction, after a backup. If that backup fails, the update waits: half-updated data is worse than an app that will not open.
+- D51 Migrations are one numbered list in `src-tauri/migrations`, in files named after the module that owns them: one order is easier to trust than one per module.
+- D52 An export is the same SQLite file as a backup: one tested path for both, and other programs can read it.
+- D53 Keep the 30 newest backups plus the last of every month for good: mistakes may be noticed late, and the files are small.
+- D54 SQLite's default journal, not WAL: the data stays one file, and one user does not need the speed.
+- D55 Record ids are UUID v7, except settings, whose id is the setting's name: the same setting on two devices must be one record.
+- D56 Development builds use their own data folders, and `try-installer` a temporary one: tests and unfinished code must never open real data.
+- D57 Replaces D23: `npm run check` runs the data tests and Rust lint.
+- D58 The app shows a plain "Your data" section now, before settings exist: a failed update or damaged file must be explained and fixable from the first version that saves anything. S3 moves it into settings.
