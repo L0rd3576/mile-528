@@ -151,7 +151,7 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 
 ## 6. Experiences
 - [DECIDED] Cover every common premed experience type.
-- Types: clinical and non-clinical volunteering, clinical and non-clinical paid work, shadowing, research, teaching/tutoring, leadership, clubs, athletics, advocacy, military, arts, hobbies, conferences, presentations/posters, publications, awards/honors, other.
+- Types: clinical and non-clinical volunteering, clinical and non-clinical paid work, shadowing, research, teaching/tutoring, leadership, clubs, athletics, advocacy, military, arts, hobbies, conferences, presentations/posters, publications, awards/honors, certifications and training (such as EMT), other.
 - Each type maps to an AMCAS and an AACOMAS category through editable data, since categories and limits can change by cycle.
 - Experience: organization, role, dates, contact, location, status. Under it: dated hour sessions and reflections.
 - Completed and anticipated hours are tracked separately.

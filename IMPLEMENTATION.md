@@ -50,8 +50,8 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 
 ### S4 - Experiences: log
 - Read: 6
-- Build: All types, create and edit, hour sessions, estimates, notes.
-- Done when: Totals tested, including edits, deletes and estimates. User's real entries fit without workarounds.
+- Build: All types, create and edit, hour sessions, lump-sum hours for the past ("about 40 hours, some time last year"), unknown or month-only dates, estimates, notes, deleting with undo, a home card.
+- Done when: Totals tested, including edits, deletes, estimates and anticipated hours. These fit without workarounds: 40 hospital lab hours with no session dates; a certification earned through a course; one organization with two roles; work that stopped and started again; an award with no hours. Two required fields at most to save a new experience. Category names checked against the current official AMCAS and AACOMAS guides, with source and date in the data file. Everything survives restart, export and restore. Screenshots reviewed in all three styles.
 - Not included: Writing tools.
 
 ### S5 - Quick log and weekly catch-up
