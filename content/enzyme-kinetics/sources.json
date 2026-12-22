@@ -1,0 +1,35 @@
+[
+ {
+  "id": "robinson-2015-enzymes",
+  "title": "Enzymes: principles and biotechnological applications",
+  "authors": "Peter K. Robinson",
+  "publisher": "Portland Press (Essays in Biochemistry 59:1-41)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/",
+  "doi": "10.1042/bse0590001",
+  "date": "2015-10-26",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ {
+  "id": "wang-2020-itc-kinetics",
+  "title": "Enzyme Kinetics by Isothermal Titration Calorimetry: Allostery, Inhibition, and Dynamics",
+  "authors": "Wang, Wang, Moitessier and Mittermaier",
+  "publisher": "Frontiers Media (Frontiers in Molecular Biosciences, volume 7)",
+  "url": "https://www.frontiersin.org/journals/molecular-biosciences/articles/10.3389/fmolb.2020.583826/full",
+  "doi": "10.3389/fmolb.2020.583826",
+  "date": "2020-10-19",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "id": "mcdonald-tipton-2022-parameters",
+  "title": "Parameter Reliability and Understanding Enzyme Function",
+  "authors": "McDonald and Tipton",
+  "publisher": "MDPI (Molecules 27(1):263)",
+  "url": "https://www.mdpi.com/1420-3049/27/1/263",
+  "doi": "10.3390/molecules27010263",
+  "date": "2022-01-01",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+ }
+]

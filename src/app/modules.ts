@@ -4,6 +4,7 @@ import type { DatedGroup, ListedModule, Module } from '../core/module';
 const LISTED: string[] = [
   'experiences',
   'timeline',
+  'mcat',
 ];
 
 const found = import.meta.glob<{ default: Module }>('../modules/*/index.tsx', { eager: true });

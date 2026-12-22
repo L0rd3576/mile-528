@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 
 const CHECKS = {
   rules: ['tools/check-rules.mjs'],
+  content: ['tools/content.mjs'],
   'tool tests': ['--test', 'tools/*.test.mjs'],
   types: ['node_modules/typescript/bin/tsc', '--noEmit'],
   lint: ['node_modules/eslint/bin/eslint.js', '--max-warnings', '0', '.'],

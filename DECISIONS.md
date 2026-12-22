@@ -106,3 +106,12 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D103 Each answer keeps the words and topic of its question: questions.json can improve without changing what an old answer meant.
 - D104 Experiences that have not started offer no brainstorm: every question asks about something that happened.
 - D105 Undo also covers changing an answer, not only deleting one: an answer is the user's own writing and has no other copy on screen.
+- D106 Content that is not approved never enters a pack, and links to it are removed when the trial is converted: hiding it only on screen would depend on every later screen remembering to. (Objection raised in S8.)
+- D107 An approved question that tests a hidden concept is held back too: its result would have no concept to count for. It returns by itself once the concept is approved and the trial is converted again.
+- D108 A pack is a folder in `content/`: a short list read at the start, and one file per topic read when it is opened. Thousands of concepts then cost nothing until they are read.
+- D109 Packs name the trial they came from, and the check converts it again and compares: content cannot be reworded in the app, and a changed approval cannot be forgotten.
+- D110 A topic is the second level of the lab's AAMC label, such as "Control of Enzyme Activity", and the lab's own topics are parts of it: every trial then lands in the official outline without extra input.
+- D111 The lab's `intended_uses` and `source_differences` stay out of packs: they are notes to writers, and the explanations already state where sources differ.
+- D112 The reader sets symbols such as Km with a subscript from `symbols.json`, without changing the text: content stays plain and searchable.
+- D113 Every concept says it was written and checked by AI, with its sources: the reader must be able to judge how far to trust it.
+- D114 The library does not count as the user's data, so home still welcomes an empty app.

@@ -213,6 +213,14 @@ try {
     await page.evaluate(`document.querySelector('[aria-label="Remove Interviews"]').click()`);
     expect('removed suggestion', await shows('Removed Interviews'), true);
     expect('saved timeline', [(await call(page, 'list_records', { table: 'timeline_plans' })).length, (await call(page, 'list_records', { table: 'timeline_events' })).length].join(), '1,1');
+    // A topic's text is a separate file, read only when it is opened.
+    await page.evaluate("location.hash = '#/mcat'");
+    expect('MCAT outline', await shows('content categories'), true);
+    await page.evaluate("document.querySelector('main a').click()");
+    expect('topic', await shows('Reversible inhibition modes'), true);
+    await page.evaluate("[...document.querySelectorAll('main a')].find((a) => a.textContent === 'Mixed inhibition').click()");
+    expect('concept with its sources', await shows('10.3389/fmolb.2020.583826'), true);
+    console.log('an MCAT topic opened and read');
     console.log('timeline set up, with experiences on it, and a suggestion removed');
   });
 

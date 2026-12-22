@@ -6,6 +6,7 @@ import { Button, SelectField, Shell } from '../ui';
 import { HomeSample, SettingsSample } from './AppScreens';
 import { Components } from './Components';
 import { EXPERIENCES } from './Experiences';
+import { LIBRARY } from './Library';
 import { Mcat } from './Mcat';
 import './preview.css';
 import { TIMELINE } from './Timeline';
@@ -23,6 +24,7 @@ const SCREENS = {
   'mcat-answered': <Mcat key="answered" start="answered" />,
   ...EXPERIENCES,
   ...TIMELINE,
+  ...LIBRARY,
   components: <Components />,
   settings: <SettingsSample key="settings" />,
   'settings-problem': <SettingsSample key="problem" broken />,
@@ -30,7 +32,7 @@ const SCREENS = {
 };
 type Screen = keyof typeof SCREENS | 'compare';
 
-const NAV: [Screen, string][] = [['home', 'Home'], ['mcat', 'MCAT'], ['experiences', 'Experiences'], ['timeline', 'Timeline'], ['components', 'Components'], ['settings', 'Settings'], ['compare', 'All styles']];
+const NAV: [Screen, string][] = [['home', 'Home'], ['mcat', 'MCAT'], ['experiences', 'Experiences'], ['timeline', 'Timeline'], ['library', 'Library'], ['components', 'Components'], ['settings', 'Settings'], ['compare', 'All styles']];
 
 // The address holds the state, so tools/shots.mjs can open any screen: #timeline/dark/calm
 // A fourth part, "bare", leaves out the navigation. The comparison page uses it.

@@ -1,0 +1,11 @@
+{
+ "note": "Symbols written with a subscript. Content keeps them as plain text; the reader only sets them the way a textbook does.",
+ "symbols": {
+  "Vmax": ["V", "max"],
+  "Km,app": ["K", "m,app"],
+  "Km": ["K", "m"],
+  "Ki": ["K", "i"],
+  "kcat": ["k", "cat"],
+  "v0": ["v", "0"]
+ }
+}

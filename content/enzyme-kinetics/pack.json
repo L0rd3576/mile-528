@@ -1,0 +1,88 @@
+{
+ "format": 1,
+ "id": "enzyme-kinetics",
+ "title": "Enzyme kinetics",
+ "from": "content-lab/trials/1",
+ "shareable": true,
+ "topics": [
+  {
+   "id": "1a-control-of-enzyme-activity",
+   "name": "Control of Enzyme Activity",
+   "category": "1A",
+   "concepts": [
+    {
+     "id": "c-mm-equation",
+     "type": "equation",
+     "title": "The Michaelis-Menten equation",
+     "uses": [
+      "teach",
+      "recall",
+      "practice question"
+     ]
+    },
+    {
+     "id": "c-km",
+     "type": "term",
+     "title": "Km, the Michaelis constant",
+     "uses": [
+      "teach",
+      "recall",
+      "practice question",
+      "feed"
+     ]
+    },
+    {
+     "id": "c-double-reciprocal",
+     "type": "experiment",
+     "title": "Reading a double-reciprocal (Lineweaver-Burk) plot",
+     "uses": [
+      "teach",
+      "recall",
+      "practice question"
+     ]
+    },
+    {
+     "id": "c-competitive",
+     "type": "process",
+     "title": "Competitive inhibition",
+     "uses": [
+      "teach",
+      "recall",
+      "practice question",
+      "feed"
+     ]
+    },
+    {
+     "id": "c-uncompetitive",
+     "type": "process",
+     "title": "Uncompetitive inhibition",
+     "uses": [
+      "teach",
+      "recall",
+      "practice question"
+     ]
+    },
+    {
+     "id": "c-mixed",
+     "type": "process",
+     "title": "Mixed inhibition",
+     "uses": [
+      "teach",
+      "recall",
+      "practice question"
+     ]
+    },
+    {
+     "id": "c-noncompetitive",
+     "type": "process",
+     "title": "Noncompetitive inhibition",
+     "uses": [
+      "teach",
+      "recall",
+      "practice question"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -11,6 +11,8 @@ import { COLORS } from './style';
 mkdirSync('.logs', { recursive: true });
 const root = mkdtempSync(path.resolve('.logs/styles-'));
 cpSync('src', path.join(root, 'src'), { recursive: true });
+cpSync('content', path.join(root, 'content'), { recursive: true });
+cpSync('docs/mcat-outline.json', path.join(root, 'docs/mcat-outline.json'));
 cpSync('src-tauri/tauri.conf.json', path.join(root, 'src-tauri/tauri.conf.json'));
 afterAll(() => {
   vi.unstubAllGlobals();

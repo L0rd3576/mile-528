@@ -3,6 +3,7 @@ import { Settings } from '../app/Settings';
 import type { BackupFile, DataStatus, SecondFolder } from '../core/data';
 import type { ListedModule } from '../core/module';
 import experiences, { CardView } from '../modules/experiences';
+import mcat from '../modules/mcat';
 import timeline, { CardView as TimelineCard } from '../modules/timeline';
 import { Section, Stats } from '../ui';
 import { actions, sampleLog } from './Experiences';
@@ -36,7 +37,7 @@ const modules = (hasData: boolean, open?: string):ListedModule[] => [
   },
   {
     id: 'mcat', name: 'MCAT', Page: () => null, hasData: async () => hasData,
-    start: { title: 'Set your exam date', text: 'Your study plan counts back from it. You can change it later.', action: 'Open MCAT' },
+    start: mcat.start,
     cards: [() => <Section title="MCAT"><Stats items={[{ label: 'days left', value: 131 }, { label: 'reviews due', value: 24 }]} /></Section>],
   },
 ];
