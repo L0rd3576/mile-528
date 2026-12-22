@@ -22,6 +22,18 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 - Done when: Switching themes restyles every component with no component edits. Screenshots reviewed. **User approves the look.**
 - Not included: Real data, the other styles.
 
+### S1b - Style system, Light and Dark
+- Read: 4, 4.1
+- Build: One folder per style with the optional layers in 4.1 and shared fallbacks. Light and Dark become two separate styles with an exam-like look. The preview becomes the style workbench. Effects setting (full, calm, off). One sample screen split into data and arrangement, with the test style supplying a different arrangement. Short guide in `src/themes/README.md` for adding a style.
+- Done when: A new style is added and removed by adding and deleting one folder, proven by a test. The test style changes shape, background, motion, chart look and one screen's arrangement with no edits outside its folder. A color edit appears live in the workbench. Screenshots reviewed.
+- Not included: Biomimetic, real screens, sound.
+
+### S1c - Biomimetic style
+- Read: 4, 4.1, 4.2
+- Build: The Biomimetic style: cell and membrane shapes, living background scene, breathing and growth, its own chart look.
+- Done when: It feels clearly different from Dark, not a recolor. Text contrast passes. Effects off and reduced motion are fully still. Scrolling and typing stay smooth, with frame times recorded. Only its folder changed; if anything else had to change, the style system is fixed first. **User reviews it.**
+- Not included: Growth tied to real data.
+
 ### S2 - Data safety
 - Read: 3
 - Build: Database, migrations, ids, timestamps, soft delete, automatic backup, export, restore.
@@ -83,6 +95,12 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 - Build: Log a missed question from any resource (topic, reason, confidence, own notes), log test scores, links to free AAMC and Khan material.
 - Done when: Missed items enter the same review queue. Useful with no bundled questions.
 - Not included: Copying outside question text into shared packs.
+
+### S9b - Satisfying home screen
+- Read: 4, 4.1, 4.3, 8
+- Build: Written study of six to eight pleasing apps, our own principles from it, two or three home designs shown to the user, then the chosen one with real data.
+- Done when: User picks a direction before it is built. It works in every style. One obvious next action. User wants to open it.
+- Not included: Copying another app's art, wording or layout.
 
 ## Checkpoint A - two weeks of real use
 Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.

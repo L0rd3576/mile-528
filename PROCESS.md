@@ -30,5 +30,8 @@ Decide and log: libraries, file layout, naming, small interaction details.
 
 Then review the risks, cut or reorder steps, and start a new coordinating chat.
 
+## Tuning the look
+Visual changes are normal work at any time, not a late phase. Collect the user's notes, adjust in the style workbench, show before and after, commit as `fix: look - ...`. If a visual change needs edits in feature code, treat that as a flaw in the style system and fix it there.
+
 ## Challenging the plan
 The user wants disagreement when it is earned. Give the evidence, the cost of each option, and a recommendation. Do not reopen a logged decision without new evidence.

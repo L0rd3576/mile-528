@@ -36,3 +36,6 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D33 Evidence caps the checker's confidence, and planted errors test it: AI self-ratings are not reliable alone.
 - D34 Suitability is approved per use: good teaching material can be a bad test question.
 - D35 No outside science reviewer yet; remind the user at checkpoint B.
+- D36 Replaces D12: Light, Dark and Biomimetic first, 10+ styles eventually. User's choice.
+- D37 Styles can change shape, scene, motion and arrangement, not only tokens: color swaps alone would make ten styles feel the same.
+- D38 The look is tuned throughout the project: study takes years and a pleasing app helps people return. User's principle; it replaces "settle the look early".

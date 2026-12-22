@@ -16,7 +16,7 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
   1. MCAT
   2. Experiences
   3. Timeline and course planner
-- [DECIDED] Later, not now: reels-style feed, full-length exams, five visual styles.
+- [DECIDED] Later, not now: reels-style feed, full-length exams, most visual styles.
 - [DECIDED] No AI inside the app. AI may write content before it ships (section 5.5).
 - [DECIDED] Built entirely with Claude Opus 5.6 (`claude-opus-5-6`), planning and coding. This overrides the usual Opus-plans, Sonnet-codes split.
 - Candidates for later modules: GPA calculator, school list, essays, letters, interview prep.
@@ -33,9 +33,29 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 - Library content (shipped, replaceable) is stored separately from user data (never overwritten by updates).
 
 ## 4. Visual design
-- [DECIDED] Start with one simple style. End goal: five styles the user can switch between.
-- [DEFAULT] Components use only named design tokens (color, type, spacing, radius, shadow, motion), never raw values. A style is a token set plus optional component variants.
-- [DEFAULT] Light and dark from the first style, to prove that switching works.
+- [DECIDED] The look is a core feature, not decoration. MCAT study lasts months or years, and a pleasing app is a reason to come back. Expect constant fine-tuning, so changing the look must always be easy.
+- [DECIDED] First three styles: Light, Dark, Biomimetic. Eventually 10 or more.
+- [DECIDED] Light and Dark are generic and exam-like, similar to a standardized test. Blue accent.
+- [DECIDED] The current home structure is fine for now. It should eventually be very satisfying, using principles learned from other apps, never copied designs.
+
+### 4.1 Style system
+- [DEFAULT] A style is one folder in `src/themes/`. Adding, changing or removing it touches nothing else.
+- [DEFAULT] A style can change more than colors. Layers, each optional except the first: tokens; component looks (shape, surface, edges); background scene; motion; chart looks; icons; sound later.
+- [DEFAULT] A style can also supply its own arrangement of a screen. So screens keep data and actions apart from arrangement, and every arrangement gets the same data.
+- [DEFAULT] Any missing layer falls back to a shared default, so a simple style can be small.
+- [DEFAULT] A style workbench shows every component and screen in every style, with live edits while tuning.
+- Rules for every style: readable contrast, visible keyboard focus, right and wrong never shown by color alone, reduced-motion support, and an effects setting (full, calm, off).
+- [DEFAULT] During timed practice and reading, scenes go still and quiet. Reward moments belong between questions, not on top of them.
+
+### 4.2 Biomimetic
+- Reference: "Biomimetic / Organic 2.0": nature as a system, not leaf pictures. Dark deep-water base, cell and membrane shapes, soft bioluminescent light, slow breathing and growth.
+- [DEFAULT] Growth means something: living forms develop with real study and logged hours, and never wither as punishment.
+- [DEFAULT] Text and controls stay still and crisp. Only surroundings breathe. Neon is an accent, not a surface.
+
+### 4.3 Satisfying by design
+- First notes, from Krillion's home page only: one strong idea shapes everything (score is depth in an ocean), one obvious main action, a real sense of place, and a short daily ritual. Some players complain of tiny, low-contrast text, so keep the feeling and not that.
+- [DEFAULT] Before the real home design, study six to eight apps: what happens on each tap, what progress looks like, what invites a return, and what annoys users. Turn that into our own principles.
+- Reward learning done, not time spent or taps. Avoid guilt and streak-loss pressure.
 
 ## 5. MCAT
 ### 5.1 Structure
@@ -168,7 +188,7 @@ See IMPLEMENTATION.md.
 
 ## 10. Open questions (none block step S0)
 - [OPEN] App name.
-- [OPEN] Which five visual styles.
+- [OPEN] Which styles come after Light, Dark and Biomimetic.
 - [OPEN] How sync works between devices.
 
 ## 11. What makes this useful
