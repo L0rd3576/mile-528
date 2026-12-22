@@ -1,0 +1,189 @@
+# Implementation plan
+
+How work runs: PROCESS.md. Rules: CLAUDE.md. Get one step with `node tools/brief.mjs Sxx`.
+Step ids never change. Insert new work as `S4b`.
+
+## Phase 1 - Foundation
+
+### S0 - Project and installer
+- Read: 3
+- Build: Tauri + React + TypeScript project, tests, lint and types added to `npm run check`, a Windows installer.
+- Done when: The installed app opens on this computer. A deliberate type error makes the check fail.
+- Not included: Features, styling.
+
+### S1 - Look and components
+- Read: 4, 11
+- Build: Theme tokens, light and dark, core components, and one realistic screen each for experiences, timeline and MCAT using sample data. A deliberately extreme test theme.
+- Done when: Switching themes restyles every component with no component edits. Screenshots reviewed. **User approves the look.**
+- Not included: Real data, the other styles.
+
+### S2 - Data safety
+- Read: 3
+- Build: Database, migrations, ids, timestamps, soft delete, automatic backup, export, restore.
+- Done when: Tests cover a new database, an older database, a failed migration, and an identical restore.
+- Not included: Sync.
+
+### S3 - Modules, navigation, home
+- Read: 3, 8
+- Build: Module registry, navigation, settings, home cards.
+- Done when: A test module appears by adding a folder and one registry line.
+- Not included: Real cards.
+
+## Phase 2 - Thin version of everything
+
+### S4 - Experiences: log
+- Read: 6
+- Build: All types, create and edit, hour sessions, estimates, notes.
+- Done when: Totals tested, including edits, deletes and estimates. User's real entries fit without workarounds.
+- Not included: Writing tools.
+
+### S5 - Quick log and weekly catch-up
+- Read: 6, 8
+- Build: Quick log from home, weekly prompt listing active experiences.
+- Done when: Known experience logged in under 15 seconds. Prompt can be dismissed or turned off.
+- Not included: Phone.
+
+### S6 - Timeline: first version
+- Read: 7
+- Build: Setup questions, terms, editable suggested milestones, simple timeline that includes experiences.
+- Done when: Correct dates for zero, one and two gap years.
+- Not included: Course planner.
+
+### S7 - Question source check
+- Read: 5.5, 5.6
+- Build: Script that converts one biology and one psychology chapter from OpenStax. Report: questions found, answers available, topic fit.
+- Done when: User rates 20 questions and chooses: use, use only for basics, or drop. No app code depends on it yet.
+- Not included: Bulk import.
+
+### S8 - MCAT: one complete topic
+- Read: 5.1, 5.3, 5.5
+- Build: Topic list, content pack format and validator, one lesson, questions with confidence, attempt history, simple review queue.
+- Done when: A lucky guess returns early. Bad packs are rejected with a clear message.
+- Not included: Mastery formula, more topics.
+
+### S9 - Missed questions and outside scores
+- Read: 5.5, 11
+- Build: Log a missed question from any resource (topic, reason, confidence, own notes), log test scores, links to free AAMC and Khan material.
+- Done when: Missed items enter the same review queue. Useful with no bundled questions.
+- Not included: Copying outside question text into shared packs.
+
+## Checkpoint A - two weeks of real use
+Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.
+
+## Phase 3 - Experiences in depth
+
+### S10 - Guided brainstorm
+- Read: 6.1
+- Build: Question sets as data, one at a time, quick and deep versions, autosave.
+- Done when: Closing midway loses nothing. User tries it on a real experience.
+- Not included: Generated text.
+
+### S11 - Writing workspace
+- Read: 6, 6.1
+- Build: Note cards beside the editor, versions, AMCAS and AACOMAS limits.
+- Done when: Limits verified against current official guides.
+- Not included: Exporting to application sites.
+
+### S12 - Where do I start?
+- Read: 6.2
+- Build: Catch-up flow, area overview, next small step.
+- Done when: A user with no data and a user with 40 lab hours each get sensible, different steps. Claims are cited.
+- Not included: Scores or admission odds.
+
+## Phase 4 - Timeline in depth
+
+### S13 - Semester planner
+- Read: 7
+- Build: Courses, credits, grades, tags, move between terms.
+- Done when: Works by mouse and keyboard. Undo works.
+- Not included: GPA.
+
+### S14 - Multi-year visual timeline
+- Read: 7
+- Build: Zoomable view with experiences, courses, MCAT and milestones.
+- Done when: Readable at 1 and 6 years with 30 experiences.
+- Not included: Calendar sync.
+
+## Checkpoint B - user plans every remaining semester
+Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.
+
+## Phase 5 - MCAT in depth
+
+### S15 - Mastery model
+- Read: 5.4
+- Build: Script that runs sample students through the formula.
+- Done when: User agrees with the results for steady, guessing, rusty and overconfident students.
+- Not included: UI.
+
+### S16 - Mastery views
+- Read: 5.1, 5.4
+- Build: Section and topic pages, evidence level, what to do next.
+- Done when: Matches the script. Thin data says so.
+- Not included: Predicted scores.
+
+### S17 - Flashcards
+- Read: 5.4
+- Build: FSRS review, card editor, link to topics.
+- Done when: Matches published FSRS test cases.
+- Not included: Anki import.
+
+### S18 - Lesson production
+- Read: 5.5
+- Build: Template, source check, coverage report, first full content category.
+- Done when: User checks the first batch before more are made.
+- Not included: Test-style questions.
+
+### S19 - Question packs
+- Read: 5.5, 5.6
+- Build: Import whatever S7 approved.
+- Done when: Every item has a source, attribution and checked answer.
+- Not included: Original questions.
+
+### S20 - Study plans
+- Read: 5.2
+- Build: Presets as data, editor, daily plan.
+- Done when: Changing plans keeps history. A missed week is replanned without a pile-up.
+- Not included: AI planning.
+
+### S21 - Imports
+- Read: 5.5
+- Build: Anki, PDF, notes, links.
+- Done when: Private imports never appear in a shared export.
+- Not included: Editing PDFs.
+
+### S22 - Timed practice
+- Read: 5.3
+- Build: Timed quizzes and sections, review afterwards.
+- Done when: Timer survives sleep, pause and restart.
+- Not included: Full-length tests.
+
+### S23 - Lesson coverage
+- Read: 5.5
+- Build: Remaining science topics in reviewed batches, highest-value first.
+- Done when: Coverage report shows no unlabelled gaps.
+- Not included: CARS passages.
+
+## Checkpoint C - one month of study use
+Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.
+
+## Release
+
+### S24 - Ready for friends
+- Read: 3, 11
+- Build: First-run flow, updates, help, license notices.
+- Done when: Clean computer starts empty. Updating keeps old data.
+- Not included: App stores.
+
+## Later, planned separately
+Original question pipeline (DESIGN 5.8), CARS passages, full-length tests, feed, more styles, sync, phone, Mac, GPA, school list, essays, letters, interviews.
+
+## Main risks
+| Risk | Response |
+|---|---|
+| Free questions are too few or too easy | S7 decides early; S9 works without them |
+| Lessons contain errors | Cited sources, small batches, user check, problem reports |
+| CARS has no bundled source | Link out until a source is chosen; say so in the app |
+| Hours go unlogged because the app is on a desktop | Weekly prompt; phone reconsidered at checkpoint A |
+| Only one tester for an app meant for everyone | Sample users in tests; friends before S24 |
+| Years of data lost | S2 before any real data; restore is tested |
+| Scope grows faster than quality | Checkpoints can cut steps |

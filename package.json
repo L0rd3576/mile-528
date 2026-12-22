@@ -1,0 +1,10 @@
+{
+  "name": "premed-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check-rules.mjs && node --test \"tools/*.test.mjs\"",
+    "prepare": "git config core.hooksPath .githooks"
+  }
+}

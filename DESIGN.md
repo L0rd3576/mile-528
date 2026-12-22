@@ -1,0 +1,147 @@
+# Premed App - Design (working title)
+
+Status: design settled for the first release. No code yet. Later sections supersede earlier ones and say so.
+Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN] = needs an answer.
+
+## 1. Purpose
+- [DECIDED] One place for a premed to study for the MCAT, document experiences, and plan undergrad through application.
+- [DECIDED] For the user, maybe given free to friends later. Never sold.
+- [DECIDED] Clean, pleasing front end. Quality over speed; there is no deadline.
+- [DECIDED] General purpose: usable by any premed at any stage, including people who feel behind and do not know where to start. No user's personal details are hard-coded.
+- User's own plan (example only): 4th semester is spring 2027, one gap year. That means applying around the end of 8th semester (spring 2029) and starting med school in 2030.
+- [DEFAULT] Support both MD (AMCAS) and DO (AACOMAS) rules.
+
+## 2. Scope
+- [DECIDED] First: thin working versions of all three pillars, used for real, then deepen each. MCAT is by far the biggest pillar long term.
+  1. MCAT
+  2. Experiences
+  3. Timeline and course planner
+- [DECIDED] Later, not now: reels-style feed, full-length exams, five visual styles.
+- [DECIDED] No AI inside the app. AI may write content before it ships (section 5.5).
+- [DECIDED] Built entirely with Claude Opus 5.6 (`claude-opus-5-6`), planning and coding. This overrides the usual Opus-plans, Sonnet-codes split.
+- Candidates for later modules: GPA calculator, school list, essays, letters, interview prep.
+- [DECIDED] Code must make adding modules easy.
+
+## 3. Platform and architecture
+- [DECIDED] Mostly Windows. Mac possible later, low priority: avoid Windows-only choices when a portable one costs the same.
+- [DECIDED] Desktop first (Windows), built so a phone version can follow.
+- [DECIDED] Local-first data, with optional sync between one person's own devices later. No accounts.
+- [DEFAULT] Tauri 2 + React + TypeScript, SQLite database. One UI codebase that can later target phones.
+- [DEFAULT] Each feature is a module that registers its own routes, navigation entry, dashboard cards, database migrations and settings. The core never imports a specific module.
+- [DEFAULT] Records use globally unique ids, updated-at stamps and soft deletes from day one, so sync can be added without a data rewrite.
+- [DEFAULT] Automatic local backups plus full export/import. This data covers years and must not be lost.
+- Library content (shipped, replaceable) is stored separately from user data (never overwritten by updates).
+
+## 4. Visual design
+- [DECIDED] Start with one simple style. End goal: five styles the user can switch between.
+- [DEFAULT] Components use only named design tokens (color, type, spacing, radius, shadow, motion), never raw values. A style is a token set plus optional component variants.
+- [DEFAULT] Light and dark from the first style, to prove that switching works.
+
+## 5. MCAT
+### 5.1 Structure
+- Taxonomy: section > foundational concept > content category > topic. Everything (questions, readings, cards, videos, mastery) attaches to topics.
+- Exam shape (AAMC): C/P 59 questions in 95 min, CARS 53 in 90, B/B 59 in 95, P/S 59 in 95. Total 230.
+- CARS has no content topics, so it is tracked by skill and passage type.
+
+### 5.2 Study plans
+- [DECIDED] Extremely flexible: several presets to pick from, all adjustable.
+- [DEFAULT] Presets are data files. Starting set: adaptive daily plan, content review first, question-heavy, light semester pace, weak areas only, free study.
+
+### 5.3 Questions and tests
+- [DECIDED] Short quizzes and single sections early; full-length simulations later.
+- [DECIDED] Before submitting, the user marks confidence. A lucky correct guess comes back later.
+- [DEFAULT] Three levels: guessing, unsure, confident.
+  | | Correct | Wrong |
+  |---|---|---|
+  | Confident | strong gain, long interval | misconception flag, returns first |
+  | Unsure | small gain, medium interval | returns soon |
+  | Guessing | almost no gain, returns soon | returns soon, suggests content review |
+
+### 5.4 Mastery
+- [DECIDED] Per topic, combining accuracy, question difficulty, forgetting over time, and confidence.
+- [DEFAULT] Every attempt is stored raw and mastery is computed from history, so the formula can be improved without losing data.
+- [DEFAULT] Flashcards use the published FSRS algorithm instead of an invented one. Topic mastery starts simple and is tuned on real attempts.
+- [DEFAULT] Mastery shows how much evidence is behind it ("not enough data yet"). Prototype and check the math in a script before building it.
+
+### 5.5 Library and content policy
+- [DECIDED] Huge library over time: lessons, open sources, and private imports (Anki decks, PDFs/notes, outside scores and missed questions, videos/links).
+- [DECIDED] Order of work:
+  1. Questions come only from existing free sources.
+  2. AI-written material is limited to content learning (lessons, summaries, flashcards), not test-style questions.
+  3. Original questions come later, only through the verification checklist in 5.8.
+- Every item stores source, license, attribution and a shareable flag. Private imports never go into a build or export given to friends.
+- Content ships as packs, so the library can grow without an app update.
+- Every item has a status (draft, checked, retired) and a "report a problem" button. AI-written lessons cite a source for their facts.
+- Free does not mean copyable:
+  | Source | Use in the app |
+  |---|---|
+  | OpenStax questions and text | Bundle with attribution under CC BY-NC-SA (5.6). Check answer availability per book. |
+  | Khan Academy MCAT (about 1,100 videos, 3,000 questions) | Link out. Content is CC BY-NC-SA, but its terms bar scraping, and bar using content to train, test or develop AI. |
+  | AAMC free material (Practice Exam 1, Unscored Sample Test, 120-question outline course) | Link out and log scores. Never copy. |
+
+### 5.6 OpenStax licensing
+- As of 2026 its library is CC BY-NC-SA: noncommercial use only, attribution on every page that shows it, and adaptations carry the same license.
+- Its book prefaces bar putting the text into large language models without written permission, while its help center says noncommercial educational AI use is allowed with attribution. These conflict.
+- [DEFAULT] Import OpenStax with a plain script. Coding sessions do not read the book text, and a person checks the result.
+- [DEFAULT] Show or link OpenStax text with attribution, and do not feed it to an AI. Write original content from the topic list instead.
+
+### 5.7 Reels-style feed (later build)
+- [DECIDED] Mixed content: videos, quick quizzes, and some unrelated items.
+- [DEFAULT] Built on a generic "card" type with pluggable renderers. Quiz answers in the feed count toward mastery.
+
+### 5.8 Verification checklist for original questions (later build)
+- [DECIDED] Original questions go through a backend test procedure before users see them.
+- Written from the topic list, not by rewording someone else's question.
+- Automatic checks: valid format, one marked answer, topic tag, explanation for every option, source cited, no duplicates, no answer-position or answer-length pattern.
+- Blind solve: a separate session answers without seeing the key. Any mismatch blocks the question.
+- Numeric answers are recomputed by script. Facts are checked against the cited source.
+- A person spot-checks each batch. Problem reports and odd answer statistics send a question back to draft.
+
+## 6. Experiences
+- [DECIDED] Cover every common premed experience type.
+- Types: clinical and non-clinical volunteering, clinical and non-clinical paid work, shadowing, research, teaching/tutoring, leadership, clubs, athletics, advocacy, military, arts, hobbies, conferences, presentations/posters, publications, awards/honors, other.
+- Each type maps to an AMCAS and an AACOMAS category through editable data, since categories and limits can change by cycle.
+- Experience: organization, role, dates, contact, location, status. Under it: dated hour sessions and reflections.
+- Completed and anticipated hours are tracked separately.
+- [DECIDED] Quick log must be fast (target: under 15 seconds for a known experience). A weekly catch-up prompt covers missed days. Phone logging comes later.
+- Writing workspace with live limits: AMCAS 700 characters, up to 15 entries, three "most meaningful" with 1,325 more; AACOMAS 600 characters. Recheck each cycle.
+- Reminder not to record patient-identifying details.
+
+### 6.1 Guided brainstorm (replaces the AI auto-writer)
+- [DECIDED] No AI. Preset questions get the user past the blank page.
+- Question sets are data files, with a shared core plus extras per experience type (shadowing, research, EMT work and so on).
+- One question at a time, skippable, saved as you go. Quick (about 5 questions) and deep versions.
+- Answers then appear as movable note cards beside the editor, grouped as facts, moments, what I learned, and why it matters. The user writes the text.
+- Can be repeated over the life of an experience, so memories are captured while fresh.
+
+### 6.2 Where do I start?
+- [DECIDED] Helps people who want to do more but do not know where to begin.
+- Rule-based, no AI: shows which areas have entries and which are empty, what each area is, why schools value it, common ways in, and one small next step.
+- "Catch up" flow: recalls past experiences by prompting through each type, and allows estimated dates and hours marked as estimates.
+- No invented cutoffs or admission odds. Any benchmark shown must cite a source. Tone is encouraging, never a score of the person.
+
+## 7. Timeline and course planner
+- [DECIDED] Visual multi-year timeline with a semester-by-semester planner under it.
+- Timeline shows terms, experiences (pulled from section 6), MCAT dates, application milestones and custom events.
+- Planner: courses with credits, status, grade, prerequisite tags and science/non-science class; drag between terms.
+- Setup asks for current term, expected graduation and planned gap years, then suggests editable milestones. Suggested final MCAT window is January to April of the application year, since scores take 30 to 35 days and a retake stays possible. An earlier window is offered too.
+- Score expiry differs by school, commonly two to three years. The timeline warns about it.
+- [DEFAULT] Store grades and classification now so a GPA module can be added later.
+
+## 8. Home dashboard
+- [DEFAULT] Today's study plan, quick "log hours" button, next dates, mastery snapshot. Cards come from modules.
+
+## 9. Build phases
+See IMPLEMENTATION.md.
+
+## 10. Open questions (none block step S0)
+- [OPEN] App name.
+- [OPEN] Which five visual styles.
+- [OPEN] How sync works between devices.
+
+## 11. What makes this useful
+- It does not try to beat AAMC, UWorld, Khan Academy or Anki at their own job. Its value is joining them up: what you missed anywhere, how sure you were, what to do next, and how it fits your years of undergrad.
+- Therefore the missed-question and outside-score log matters as much as bundled questions, and works even if the library is small.
+- Each pillar must be worth opening on its own with one person's real data.
+- A finished screen has real behavior, an empty state that says what to do, an error state, keyboard use, and survives a restart. No dead buttons or placeholder pages.
+- Signs of failure at a checkpoint: hours still logged elsewhere, the app unopened for a week, or advice the user ignores. Fix those before adding features.

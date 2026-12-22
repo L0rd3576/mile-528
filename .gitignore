@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+.logs/
+private/
+*.db
+*.db-*
+*.sqlite*
+*.apkg
+.env*
