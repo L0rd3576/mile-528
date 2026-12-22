@@ -122,6 +122,13 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 - Content needs: related concepts share named features (for example Km, Vmax and binding site for inhibitor types), so swapping a feature makes a different option correct. Written questions store "this would be correct if" for each wrong option.
 - One item can have several stages and report several results, so the activity system supports that from the start.
 
+### 5.12 Content lab
+- [DECIDED] A separate unit with its own directive (`content-lab/DIRECTIVE.md`) finds MCAT content and makes sure all content is suitable. Finding, writing and checking are separate roles.
+- [DECIDED] Suitability depends on use: some content is right for teaching but not for practice questions.
+- [DECIDED] Slightly doubtful items are marked unverified for later review. [DEFAULT] They stay hidden from study until then.
+- [DECIDED] Start with very small trials that improve the process each time. Quality over quantity until the user says otherwise.
+- Content status is approved, unverified, rejected or retired, and approval is stored per use. This replaces the status list in 5.5.
+
 ## 6. Experiences
 - [DECIDED] Cover every common premed experience type.
 - Types: clinical and non-clinical volunteering, clinical and non-clinical paid work, shadowing, research, teaching/tutoring, leadership, clubs, athletics, advocacy, military, arts, hobbies, conferences, presentations/posters, publications, awards/honors, other.

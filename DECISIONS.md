@@ -32,3 +32,7 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D29 Study sessions are saved recipes with weighted styles; the queue picks the concept and the mix picks the style: control over how to study without losing spaced review.
 - D30 Activities may have several stages and results from S8b: "flip the question" needs it, and saved history is hard to change.
 - D31 CARS gets its own design later; S8b no longer tests a CARS sample. User's choice.
+- D32 Content lab is separate from app coding, with finder, writer and checker split: nobody approves their own work.
+- D33 Evidence caps the checker's confidence, and planted errors test it: AI self-ratings are not reliable alone.
+- D34 Suitability is approved per use: good teaching material can be a bad test question.
+- D35 No outside science reviewer yet; remind the user at checkpoint B.

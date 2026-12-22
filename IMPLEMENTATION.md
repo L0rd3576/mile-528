@@ -3,6 +3,9 @@
 How work runs: PROCESS.md. Rules: CLAUDE.md. Get one step with `node tools/brief.mjs Sxx`.
 Step ids never change. Insert new work as `S4b`.
 
+## Beside the app - Content lab trials
+Run between app steps, never during one. Trial 1 before S8. Method and exit rules: `content-lab/DIRECTIVE.md`.
+
 ## Phase 1 - Foundation
 
 ### S0 - Project and installer
@@ -58,8 +61,8 @@ Step ids never change. Insert new work as `S4b`.
 - Not included: Bulk import.
 
 ### S8 - Knowledge library: one complete topic
-- Read: 5.1, 5.5, 5.9, 5.11
-- Build: Topic list, concept types and links, content pack format and validator, one full topic of sourced concepts, a reader for it.
+- Read: 5.1, 5.5, 5.9, 5.11, 5.12
+- Build: Topic list, concept types and links, content pack format and validator, one full topic of sourced concepts from an approved content lab trial, a reader for it.
 - Done when: Bad packs, missing sources and broken links are rejected with a clear message. The topic uses at least four concept types, and one group of related concepts shares named features. User checks its accuracy.
 - Not included: More topics, study activities.
 
@@ -119,6 +122,8 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 - Not included: Calendar sync.
 
 ## Checkpoint B - user plans every remaining semester
+**Remind the user:** find someone who knows the science (tutor, TA, strong MCAT scorer) to review content samples.
+
 Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.
 
 ## Phase 5 - MCAT in depth
@@ -142,7 +147,7 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 - Not included: Anki import, the feed.
 
 ### S18 - Knowledge library production
-- Read: 5.5, 5.9
+- Read: 5.5, 5.9, 5.12
 - Build: Writing template, source check, coverage report by topic and concept type, first full content category.
 - Done when: User checks the first batch before more are made. Every new concept works in at least two activities.
 - Not included: Written passages.
