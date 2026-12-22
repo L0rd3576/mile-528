@@ -401,6 +401,10 @@ fn experiences_survive_restart_export_and_restore() {
     save(&s, "experience_periods", json!({ "experience_id": lab, "start_on": "2026-01" })).unwrap();
     save(&s, "experience_hours", json!({ "experience_id": lab, "kind": "done", "hours": 40, "estimated": 1 })).unwrap();
     save(&s, "experience_hours", json!({ "experience_id": lab, "kind": "planned", "hours": 12.5, "end_on": "2027" })).unwrap();
+    let session = id(save(&s, "experience_sessions", json!({ "experience_id": lab, "depth": "quick", "question_id": "memory" })).unwrap());
+    let answer = |more: &str, topic: &str| json!({ "id": format!("{session}.{more}"), "experience_id": lab, "session_id": session, "question_id": more, "question": "What?", "topic": topic, "answer": "The freezer broke." });
+    save(&s, "experience_answers", answer("memory", "moment")).unwrap();
+    assert!(save(&s, "experience_answers", answer("person", "essay")).is_err());
     let award = id(save(&s, "experiences", json!({ "type": "award", "title": "Award", "status": "finished", "received_on": "2026" })).unwrap());
     records::remove(s.conn().unwrap(), "experiences", &award).unwrap();
 
@@ -410,6 +414,7 @@ fn experiences_survive_restart_export_and_restore() {
         ("experience_periods", json!({ "experience_id": lab, "start_on": "last year" })),
         ("experience_periods", json!({ "experience_id": "nobody", "start_on": "2025" })),
         ("experience_hours", json!({ "experience_id": lab, "kind": "done", "hours": 0 })),
+        ("experience_sessions", json!({ "experience_id": lab, "depth": "endless", "question_id": "memory" })),
     ] {
         assert!(save(&s, table, bad.clone()).is_err(), "{bad}");
     }

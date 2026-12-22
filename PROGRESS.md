@@ -1,13 +1,18 @@
 # Progress
 
 ## State
-S6b built (version 0.6.0): all 11 findings of `docs/review-2026-12-22.md` are fixed. Finding 8 was already solved by `dated`; a test now covers deleted experiences.
+S10 built (version 0.7.0): a guided brainstorm on every experience. S6b before it fixed the findings of `docs/review-2026-12-22.md`.
 
-New in S6b, for later steps to use:
-- `saveAll` and `newId` in `src/core/data.ts` save several records of any tables, all or none.
-- `useDraft` in `src/core/drafts.ts` holds a form's fields, so they survive leaving the page. Every form with typing should use it, pass `restored` to `Form`, and call `clear` when saved or cancelled. `dropDrafts(id)` goes with every delete.
-- `Guard` in `src/ui` keeps a drawing error to one screen or card. `Page` sets the window's title text and moves the keyboard to its heading.
-- `testDatabase` in `src/testing/database.ts` is the database for screen tests, with the real migrations.
+Brainstorm (`src/modules/experiences`):
+- `questions.json` holds the questions and each type's quick and deep set. `questions.ts` reads them and finds a session's place. Every new type needs a set, or a test fails.
+- Tables `experience_sessions` and `experience_answers` (migration 0004). A repeat is a new session. An answer has a topic (fact, moment, learned, matters) for the note cards in S11.
+- Screens: `Brainstorm` (address `<id>/brainstorm/<session>`), `Answers` on the experience, `AnswerForm` in `forms`.
+
+Shared pieces:
+- `useAutosave` in `src/core/drafts.ts` is for one text that saves itself. S11's editor can use it.
+- `useDraft` there holds a form's fields when leaving the page. Every other form with typing should use it. `dropDrafts(id)` goes with every delete.
+- `saveAll` and `newId` in `src/core/data.ts` save several records, all or none. `change` in the experiences store is a save with undo.
+- `Guard` in `src/ui` keeps a drawing error to one screen. `testDatabase` in `src/testing/database.ts` runs screen tests on the real migrations.
 
 Timeline (`src/modules/timeline`):
 - `plan.ts` holds every calculation, `store.ts` reads, saves and undoes. Screens: `View`, `forms`. Addresses: `setup`, `new`, `<id>`.
@@ -24,18 +29,18 @@ App (`src/app`, `src/core`):
 
 Data (`src-tauri/data`): one SQLite file, `%APPDATA%/app.premed.desktop/user.db`. Backups are in `%APPDATA%/app.premed.backups` (D90). Development builds add `-dev` to both.
 
-Verified in S6b:
-- `npm run check` passes. The new tests for findings 2, 3, 5, 6, 9, 10 and 11 were seen failing before the fixes.
-- The built program (`npx tauri build --no-bundle`, then `npm run try-installer -- --no-install`): after closing, the day's work was in the latest backup in both folders. A second copy said the app is already open. Closing with a half-filled form asked first, and going back kept it.
-- `npm run shots`: no errors or overflow. The restored form, the screen that cannot be drawn and Settings were looked at in a mix of Light and Dark, wide and narrow.
+Verified in S10:
+- `npm run check` passes.
+- The built program (`npx tauri build --no-bundle`, then `npm run try-installer -- --no-install`): killed while the second answer was being typed, it continued at that question with both answers.- `npm run shots`: no errors or overflow. Brainstorm screens were looked at in Light, Dark and Biomimetic, some wide and some narrow.
 
 ## Next
-S10.
+S8. The order is in IMPLEMENTATION.md.
 
 ## Failed attempts
 - Taking screenshots in several tabs of one browser: hidden tabs draw no frames and hang.
 
 ## Unverified
+- The brainstorm on a real experience, by the user. Whether the questions bring back memories can only be judged that way.
 - Any form with a screen reader, and the timeline with a real person. The keyboard's place was tested only in the test browser, not in Edge.
 - Shutting down Windows with the app open: at most the last 10 minutes are missing from the backups until the next start, but this was not tried.
 - A slow or real second drive, power loss during a save, uninstalling, another computer.

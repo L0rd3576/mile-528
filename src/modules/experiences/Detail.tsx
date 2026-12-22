@@ -3,11 +3,13 @@ import { showDate, today } from '../../core/dates';
 import { hasDraft } from '../../core/drafts';
 import { go, href } from '../../core/navigation';
 import { Button, Facts, Message, Page, Section, Split, Stats, Table } from '../../ui';
-import { draftOf, HoursForm, PeriodForm } from './forms';
-import { categories, hoursWhen, inOrder, isOverdue, periodTexts, showHours, STATUSES, totals, typeOf, type Experience, type Hours, type Log, type Period } from './log';
+import { Answers } from './Answers';
+import { AnswerForm, draftOf, HoursForm, PeriodForm } from './forms';
+import { categories, hoursWhen, inOrder, isOverdue, localDay, periodTexts, showHours, STATUSES, totals, typeOf, type Answer, type Experience, type Hours, type Log, type Period } from './log';
+import { RowActions } from './RowActions';
 import type { Actions } from './store';
 
-type Open = { form: 'hours'; entry?: Hours } | { form: 'period'; period?: Period };
+type Open = { form: 'hours'; entry?: Hours } | { form: 'period'; period?: Period } | { form: 'answer'; answer: Answer };
 type Props = { log: Log; experience: Experience; actions: Actions; notice?: ReactNode; open?: Open };
 
 /** The form that was left half-filled, if any. */
@@ -17,14 +19,17 @@ function leftOpen(log: Log, id: string): Open | null {
   const entry = log.hours.find((h) => hasDraft(draftOf(id, 'hours', h.id)));
   if (entry) return { form: 'hours', entry };
   const period = log.periods.find((p) => hasDraft(draftOf(id, 'dates', p.id)));
-  return period ? { form: 'period', period } : null;
+  if (period) return { form: 'period', period };
+  const answer = log.answers.find((a) => hasDraft(draftOf(id, 'answers', a.id)));
+  return answer ? { form: 'answer', answer } : null;
 }
 
 /** One experience: its hours, dates and details. `open` starts with a form showing. */
-export function Detail({ log, experience: e, actions: { save, remove }, notice, open: first }: Props) {
+export function Detail({ log, experience: e, actions, notice, open: first }: Props) {
+  const { save, remove } = actions;
   const [open, setOpen] = useState<Open | null>(() => first ?? leftOpen(log, e.id));
   // The keyboard returns to the button of the form that closed.
-  const [closed, setClosed] = useState<Open['form']>();
+  const [closed, setClosed] = useState<Open | null>();
   const [error, setError] = useState('');
   const now = today();
   const type = typeOf(e.type);
@@ -36,7 +41,7 @@ export function Detail({ log, experience: e, actions: { save, remove }, notice, 
   const { done, estimated, planned } = totals(hours, now);
   const others = e.organization ? log.experiences.filter((o) => o.id !== e.id && o.organization === e.organization) : [];
 
-  const close = () => { setClosed(open?.form); setOpen(null); };
+  const close = () => { setClosed(open); setOpen(null); };
   const run = (work: Promise<unknown>) => work.then(() => setError(''), (reason) => setError(String(reason)));
   const forms = { experience: e, save, onDone: close, onCancel: close };
   const show = (next: Open) => () => { setClosed(undefined); setOpen(next); };
@@ -85,7 +90,7 @@ export function Detail({ log, experience: e, actions: { save, remove }, notice, 
               <Button kind="text" onClick={() => run(remove('experiences', e.id, e.title))}>Delete this experience</Button>
             </Section>
             {(!type.once || periods.length > 0) && (
-              <Section title="Dates" action={open?.form !== 'period' && <Button kind="text" autoFocus={closed === 'period'} onClick={show({ form: 'period' })}>Add dates</Button>}>
+              <Section title="Dates" action={open?.form !== 'period' && <Button kind="text" autoFocus={closed?.form === 'period'} onClick={show({ form: 'period' })}>Add dates</Button>}>
                 {open?.form === 'period' && <PeriodForm key={open.period?.id ?? 'new'} {...forms} period={open.period} />}
                 {periods.length ? (
                   <Table
@@ -105,7 +110,7 @@ export function Detail({ log, experience: e, actions: { save, remove }, notice, 
         }
       >
         {(!type.once || hours.length > 0) && (
-          <Section title="Hours" action={open?.form !== 'hours' && <Button kind="primary" autoFocus={closed === 'hours'} onClick={show({ form: 'hours' })}>Log hours</Button>}>
+          <Section title="Hours" action={open?.form !== 'hours' && <Button kind="primary" autoFocus={closed?.form === 'hours'} onClick={show({ form: 'hours' })}>Log hours</Button>}>
             {open?.form === 'hours' && <HoursForm key={open.entry?.id ?? 'new'} {...forms} entry={open.entry} />}
             {hours.length ? (
               <Table
@@ -137,22 +142,16 @@ export function Detail({ log, experience: e, actions: { save, remove }, notice, 
             ) : !open && <p className="ui-muted">None logged. Log a day, a rough total for the past, or hours you plan.</p>}
           </Section>
         )}
+        <Answers
+          log={log} experience={e} actions={actions} focusOn={closed?.form === 'answer' ? closed.answer.id : undefined}
+          onEdit={(answer) => show({ form: 'answer', answer })()}
+          onDelete={(a) => run(remove('answers', a.id, `the answer to "${a.question}"`))}
+          form={open?.form === 'answer' && <AnswerForm key={open.answer.id} answer={open.answer} change={actions.change} onDone={close} onCancel={close} />}
+        />
         <Section title="Notes">
           {e.notes ? <p className="ui-text">{e.notes}</p> : <p className="ui-muted">None. Add them with Edit details.</p>}
         </Section>
       </Split>
     </Page>
-  );
-}
-
-/** The day a saved moment was, on this computer's clock. */
-const localDay = (moment: string) => today(new Date(moment));
-
-function RowActions({ name, onEdit, onDelete }: { name: string; onEdit: () => void; onDelete: () => void }) {
-  return (
-    <div className="ui-row-actions">
-      <Button kind="text" aria-label={`Edit ${name}`} onClick={onEdit}>Edit</Button>
-      <Button kind="text" aria-label={`Delete ${name}`} onClick={onDelete}>Delete</Button>
-    </div>
   );
 }

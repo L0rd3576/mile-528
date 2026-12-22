@@ -3,6 +3,7 @@ import { today } from '../../core/dates';
 import type { Module } from '../../core/module';
 import { go } from '../../core/navigation';
 import { Button, Message, Page, Section, Stats } from '../../ui';
+import { Brainstorm } from './Brainstorm';
 import { Detail } from './Detail';
 import { ExperienceForm } from './forms';
 import { List } from './List';
@@ -11,8 +12,8 @@ import { QuickLog, WeeklySetting, WeekPrompt } from './QuickLog';
 import { hasData, readDated, useLog, type Actions } from './store';
 import { Week } from './Week';
 
-/** Addresses: nothing for the list, `new`, `week`, an id, and an id with `edit`. */
-function Experiences({ path: [id, part] }: { path: string[] }) {
+/** Addresses: nothing for the list, `new`, `week`, an id, an id with `edit`, and an id with `brainstorm` and a session. */
+function Experiences({ path: [id, part, session] }: { path: string[] }) {
   const { log, error, load, removed, undo, actions } = useLog();
   const [undoError, setUndoError] = useState('');
 
@@ -27,8 +28,8 @@ function Experiences({ path: [id, part] }: { path: string[] }) {
 
   const bringBack = () => undo().then(() => setUndoError(''), (e) => setUndoError(String(e)));
   const notice = removed && (
-    <Message key={removed.id} tone="good" title={`Deleted ${removed.what}`} action={<Button autoFocus onClick={bringBack}>Undo</Button>}>
-      {undoError ? `It could not be brought back (${undoError}). Try again.` : 'Undo works until you change something else or leave Experiences.'}
+    <Message key={removed.id} tone="good" title={`${removed.before ? 'Changed' : 'Deleted'} ${removed.what}`} action={<Button autoFocus onClick={bringBack}>Undo</Button>}>
+      {undoError ? `This could not be undone (${undoError}). Try again.` : 'Undo works until you change something else or leave Experiences.'}
     </Message>
   );
   const open = log.experiences.find((e) => e.id === id);
@@ -49,6 +50,8 @@ function Experiences({ path: [id, part] }: { path: string[] }) {
       </Page>
     );
   }
+  const running = open && part === 'brainstorm' && log.sessions.find((s) => s.id === session && s.experience_id === open.id);
+  if (running) return <Brainstorm log={log} experience={open} session={running} actions={actions} />;
   if (open) return <Detail key={open.id} log={log} experience={open} actions={actions} notice={notice} />;
   // After a delete the address still names what was deleted, so undo returns to it.
   if (!id || removed?.id === id) return <List log={log} notice={notice} />;

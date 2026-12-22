@@ -4,6 +4,7 @@ import { firstDay, lastDay, showDate, today, type Span, type Week } from '../../
 import type { Dated } from '../../core/module';
 import { href } from '../../core/navigation';
 import guides from './guides.json';
+import type { Depth, Topic } from './questions';
 import typeList from './types.json';
 
 export type Status = 'planned' | 'current' | 'finished';
@@ -29,10 +30,17 @@ export type ExperienceFields = {
 export type PeriodFields = { experience_id: string; start_on: string | null; end_on: string | null };
 export type HoursFields = PeriodFields & { kind: 'done' | 'planned'; hours: number; estimated: number; note: string | null };
 
+/** One run through the questions. `question_id` is the one to continue with. */
+export type SessionFields = { experience_id: string; depth: Depth; question_id: string; done: number };
+/** `question` holds the words as they were asked. */
+export type AnswerFields = { experience_id: string; session_id: string; question_id: string; question: string; topic: Topic; answer: string };
+
 export type Experience = Saved<ExperienceFields>;
 export type Period = Saved<PeriodFields>;
 export type Hours = Saved<HoursFields>;
-export type Log = { experiences: Experience[]; periods: Period[]; hours: Hours[] };
+export type Session = Saved<SessionFields>;
+export type Answer = Saved<AnswerFields>;
+export type Log = { experiences: Experience[]; periods: Period[]; hours: Hours[]; sessions: Session[]; answers: Answer[] };
 
 export type Type = {
   id: string;
@@ -101,6 +109,9 @@ export function weekHours(log: Log, experienceId: string, week: Week) {
   };
   return { logged: totals(done.filter(inside), week.end).done, maybe: done.some(maybe) };
 }
+
+/** The day a saved moment was, on this computer's clock. */
+export const localDay = (moment: string) => today(new Date(moment));
 
 /** Accepts 40, 7.5 and 1,200. A comma used as a decimal point is refused, not read as ten times more. */
 export function readHours(text: string) {

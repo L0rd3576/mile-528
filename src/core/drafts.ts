@@ -1,6 +1,6 @@
 // What was typed in a form and not saved yet. It outlives the screen, so leaving a form and coming back loses nothing.
 // It is kept in memory only. Closing the window asks first when there is any (src-tauri/src/lib.rs).
-import { useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { reportUnsaved } from './data';
 
 type Values = Record<string, unknown>;
@@ -59,4 +59,52 @@ export function useDraft<T extends Values>(key: string, name: string, initial: T
     report();
   };
   return { values, set, clear, restored };
+}
+
+/** How long typing has to pause before it is saved. */
+const PAUSE = 500;
+
+/**
+ * One text that saves itself: when typing pauses, when the screen closes, and when `flush` is called.
+ * Until it is saved it is a draft, so a failed save loses nothing. `saved` is only read at first.
+ */
+export function useAutosave(key: string, name: string, saved: string, save: (text: string) => Promise<unknown>) {
+  const { values: { text }, set, clear } = useDraft(key, name, { text: saved }, true);
+  const [stored, setStored] = useState(saved);
+  const [error, setError] = useState('');
+  const now = useRef({ typed: text, stored: saved });
+  // One save at a time, so an older text can never land on a newer one.
+  const queue = useRef(Promise.resolve(true));
+
+  /** Saves what is typed now. False if that failed, with the reason in `error`. */
+  const flush = () => {
+    queue.current = queue.current.then(async () => {
+      const { typed } = now.current;
+      if (typed === now.current.stored) return true;
+      try {
+        await save(typed);
+      } catch (reason) {
+        setError(String(reason));
+        return false;
+      }
+      now.current.stored = typed;
+      setStored(typed);
+      setError('');
+      if (now.current.typed === typed) clear();
+      return true;
+    });
+    return queue.current;
+  };
+  const latestFlush = useEffectEvent(flush);
+  useEffect(() => {
+    const timer = setTimeout(() => void latestFlush(), PAUSE);
+    return () => clearTimeout(timer);
+  }, [text]);
+  useEffect(() => () => void latestFlush(), []);
+
+  const type = (typed: string) => {
+    now.current.typed = typed;
+    set({ text: typed });
+  };
+  return { text, type, flush, error, saved: text === stored };
 }

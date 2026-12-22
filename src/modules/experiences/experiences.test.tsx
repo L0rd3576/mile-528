@@ -563,7 +563,7 @@ describe('weekly catch-up', () => {
     await add('work', 'Barista', () => fill(/^Hours so far/, '40'));
     const week = lastWeek('2026-12-21');
     const h = (more: Partial<Hours>) => ({ experience_id: 'e', kind: 'done', hours: 4, estimated: 0, start_on: null, end_on: null, updated_at: '2026-12-21T18:00:00Z', ...more }) as Hours;
-    const seen = (...hours: Hours[]) => weekHours({ experiences: [], periods: [], hours }, 'e', week);
+    const seen = (...hours: Hours[]) => weekHours({ experiences: [], periods: [], hours, sessions: [], answers: [] }, 'e', week);
     expect(seen(h({ start_on: '2026-12-14' }), h({ start_on: '2026-12-20' }), h({ start_on: '2026-12-14', end_on: '2026-12-20' }))).toEqual({ logged: 12, maybe: false });
     expect(seen(h({ start_on: '2026-12-13' }), h({ start_on: '2026-12-21' }), h({}), h({ kind: 'planned', start_on: '2026-12-15' }))).toEqual({ logged: 0, maybe: false });
     expect(seen(h({ start_on: '2026' }))).toEqual({ logged: 0, maybe: true });

@@ -3,17 +3,17 @@ import { newId } from '../../core/data';
 import { dateProblem, rangeProblems, today } from '../../core/dates';
 import { useDraft } from '../../core/drafts';
 import { CheckField, DateField, Form, hasProblem, Segments, SelectField, TextArea, TextField } from '../../ui';
-import { readHours, STATUSES, typeOf, TYPES, type Experience, type Hours, type Log, type Period, type Status } from './log';
+import { readHours, STATUSES, typeOf, TYPES, type Answer, type Experience, type Hours, type Log, type Period, type Status } from './log';
 import { tables, type Actions } from './store';
 
-const PRIVACY = 'Leave out names, dates of birth and anything else that could identify a patient.';
+export const PRIVACY = 'Leave out names, dates of birth and anything else that could identify a patient.';
 export const NOT_HOURS = 'Enter hours as a number, such as 40 or 7.5.';
 const MOST = 99_999;
 
 const text = (value: string) => value.trim() || null;
 
 /** Where the unsaved entries of an experience's own forms are kept. Without an entry's id, it is for a new one. */
-export const draftOf = (experienceId: string, form: 'hours' | 'dates', id = 'new') => `experiences/${experienceId}/${form}/${id}`;
+export const draftOf = (experienceId: string, form: 'hours' | 'dates' | 'answers', id = 'new') => `experiences/${experienceId}/${form}/${id}`;
 
 type Closes = { onDone: (id: string) => void; onCancel: () => void };
 type FormProps = Closes & { save: Actions['save'] };
@@ -195,6 +195,26 @@ export function PeriodForm({ experience, period, save, onDone, onCancel }: FormP
     <Form submit={submit} action="Save dates" restored={draft.restored} onCancel={() => { draft.clear(); onCancel(); }}>
       <DateField label="Started" value={start} error={problems.start} onChange={(v) => draft.set({ start: v })} />
       <DateField label="Ended (empty if not)" value={end} error={problems.end} onChange={(v) => draft.set({ end: v })} />
+    </Form>
+  );
+}
+
+/** Changes an answer from a brainstorm. The question stays as it was asked. */
+export function AnswerForm({ answer: a, change, onDone, onCancel }: Closes & { answer: Answer; change: Actions['change'] }) {
+  const draft = useDraft(draftOf(a.experience_id, 'answers', a.id), `Answer to "${a.question}"`, { answer: a.answer }, true);
+  const { answer } = draft.values;
+  const [problem, setProblem] = useState<string>();
+  const submit = async () => {
+    const found = answer.trim() ? undefined : 'Write something, or cancel and delete the answer.';
+    setProblem(found);
+    if (found) return;
+    if (answer !== a.answer) await change('answers', a.id, { answer }, { answer: a.answer }, `the answer to "${a.question}"`);
+    draft.clear();
+    onDone(a.id);
+  };
+  return (
+    <Form submit={submit} action="Save answer" restored={draft.restored} onCancel={() => { draft.clear(); onCancel(); }}>
+      <TextArea label={a.question} autoFocus rows={4} value={answer} error={problem} onChange={(e) => draft.set({ answer: e.target.value })} />
     </Form>
   );
 }

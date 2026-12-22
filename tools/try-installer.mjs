@@ -216,6 +216,34 @@ try {
     console.log('timeline set up, with experiences on it, and a suggestion removed');
   });
 
+  // The program is killed while a brainstorm answer is being typed. Nothing but the last moment of typing may be missing.
+  const shown = (page, text) => until(() => page.evaluate(`document.body.innerText.includes(${JSON.stringify(text)})`), { ms: 5000 });
+  const pressButton = (page, start) => page.evaluate(`[...document.querySelectorAll('button')].find((b) => b.textContent.startsWith(${JSON.stringify(start)})).click()`);
+  const openTried = async (page) => {
+    const { id } = (await call(page, 'list_records', { table: 'experiences' })).find((e) => e.title === 'Try barista');
+    await page.evaluate(`location.hash = '#/experiences/${id}'`);
+    expect('brainstorm on the experience', await shown(page, 'Brainstorm'), true);
+  };
+  await withApp(async (page, app) => {
+    await openTried(page);
+    await pressButton(page, 'Quick');
+    expect('first question', await shown(page, 'Question 1 of 5'), true);
+    await page.send('Input.insertText', { text: 'Opened at five.' });
+    await pressButton(page, 'Next');
+    expect('second question', await shown(page, 'Question 2 of 5'), true);
+    await page.send('Input.insertText', { text: 'The man with the dog' });
+    await new Promise((r) => setTimeout(r, 1500));
+    app.kill();
+    if (!(await until(() => app.signalCode ?? app.exitCode, { ms: 10_000 }))) throw new Error('the app could not be killed');
+  });
+  await withApp(async (page) => {
+    await openTried(page);
+    expect('first answer after the kill', await shown(page, 'Opened at five.'), true);
+    await pressButton(page, 'Continue at question 2 of 5');
+    expect('half an answer after the kill', await until(() => page.evaluate("document.querySelector('textarea')?.value"), { ms: 5000 }), 'The man with the dog');
+    console.log('a brainstorm killed between answers continued at the same question with everything typed');
+  });
+
   // Work entered today is in a backup in both folders once the app is closed.
   const seconds = [path.join(dataDir, 'backups'), noFolder];
   const files = (folder) => readdirSync(folder).filter((f) => f.endsWith('.db')).sort();

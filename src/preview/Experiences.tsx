@@ -1,8 +1,10 @@
 import { lastWeek, today } from '../core/dates';
+import { Brainstorm } from '../modules/experiences/Brainstorm';
 import { Detail } from '../modules/experiences/Detail';
 import { ExperienceForm } from '../modules/experiences/forms';
 import { List } from '../modules/experiences/List';
-import type { Experience, ExperienceFields, Hours, HoursFields, Log, Period } from '../modules/experiences/log';
+import type { Answer, Experience, ExperienceFields, Hours, HoursFields, Log, Period, Session } from '../modules/experiences/log';
+import { answerFields, questionsFor } from '../modules/experiences/questions';
 import type { Actions } from '../modules/experiences/store';
 import { Week } from '../modules/experiences/Week';
 import { Button, Form, Message, Page, TextField } from '../ui';
@@ -13,6 +15,11 @@ const e = (id: string, type: string, title: string, more: Partial<ExperienceFiel
 const p = (experience_id: string, start_on: string | null, end_on: string | null = null): Period => ({ ...stamps, id: `${experience_id}.${start_on}`, experience_id, start_on, end_on });
 const h = (experience_id: string, hours: number, start_on: string | null, more: Partial<HoursFields> = {}): Hours =>
   ({ ...stamps, id: `${experience_id}.${hours}.${start_on}`, experience_id, kind: 'done', hours, estimated: 0, start_on, end_on: null, note: null, ...more });
+const session = (id: string, experience_id: string, question_id: string, done: number): Session => ({ ...stamps, id, experience_id, depth: 'quick', question_id, done });
+const spring = session('spring', 'scribe', 'want-medicine', 1);
+const winter = session('winter', 'scribe', 'mistake', 0);
+const a = (from: Session, question: string, answer: string, day: string): Answer =>
+  ({ ...stamps, ...answerFields(from, questionsFor('clinical-work', 'deep').find((q) => q.id === question)!, answer), created_at: `${day}T18:00:00Z` });
 
 const log: Log = {
   experiences: [
@@ -38,11 +45,19 @@ const log: Log = {
     h('lab', 264, '2026-01', { end_on: '2026-12' }), h('lab', 180, null, { kind: 'planned', estimated: 1 }), h('ed', 148, null, { estimated: 1 }),
     h('hospital-lab', 40, '2025', { estimated: 1 }), h('emt', 150, '2025-01', { end_on: '2025-05' }), h('shadow', 32, '2026-05', { end_on: '2026-07' }),
   ],
+  sessions: [spring, winter],
+  answers: [
+    a(spring, 'usual-day', 'I typed the notes while the doctor talked, about 20 visits a day.', '2026-07-02'),
+    a(spring, 'patient', 'A man who had missed three visits. The bus route had been cut and nobody had asked him.', '2026-07-02'),
+    a(spring, 'changed-mind', 'I thought people who miss visits do not care. Then I saw how many could not get there.', '2026-07-02'),
+    a(winter, 'usual-day', 'Now I also set up the rooms and train the new scribe.', '2026-12-19'),
+    a(winter, 'mistake', 'I wrote the left knee instead of the right.', '2026-12-19'),
+  ],
 };
 
 /** Saving only works in the app. */
 const refuse = () => Promise.reject(new Error('Samples cannot be saved.'));
-export const actions: Actions = { save: refuse, saveAll: refuse, remove: refuse };
+export const actions: Actions = { save: refuse, saveAll: refuse, change: refuse, remove: refuse };
 const nothing = () => {};
 /** Some of last week is logged, and one longer total may include it. */
 const week = lastWeek(today());
@@ -52,11 +67,12 @@ const weekLog: Log = {
 };
 const scribe = log.experiences[0]!;
 const emt = log.experiences.find((x) => x.id === 'emt')!;
+const award = log.experiences.find((x) => x.id === 'award')!;
 
 /** The app's own experience screens with sample entries. */
 export const EXPERIENCES = {
   experiences: <List log={log} notice={<Message tone="good" title="Deleted Barista" action={<Button>Undo</Button>}>Undo works until you change something else or leave Experiences.</Message>} />,
-  'experiences-empty': <List log={{ experiences: [], periods: [], hours: [] }} />,
+  'experiences-empty': <List log={{ experiences: [], periods: [], hours: [], sessions: [], answers: [] }} />,
   'experiences-new': (
     <Page title="New experience" summary="Only a type and a name are needed. Everything else can wait.">
       <ExperienceForm log={log} saveAll={refuse} onDone={nothing} onCancel={nothing} />
@@ -76,6 +92,10 @@ export const EXPERIENCES = {
     </Page>
   ),
   'experiences-detail': <Detail log={log} experience={scribe} actions={actions} />,
+  'experiences-brainstorm': <Brainstorm log={log} experience={award} session={session('first', 'award', 'award-for', 0)} actions={actions} />,
+  'experiences-brainstorm-middle': <Brainstorm log={log} experience={scribe} session={winter} actions={actions} />,
+  'experiences-brainstorm-done': <Brainstorm log={log} experience={scribe} session={spring} actions={actions} />,
+  'experiences-answer': <Detail log={log} experience={scribe} actions={actions} open={{ form: 'answer', answer: log.answers[1]! }} />,
   'experiences-certification': <Detail log={log} experience={emt} actions={actions} />,
   'experiences-log': <Detail log={log} experience={scribe} actions={actions} open={{ form: 'hours', entry: log.hours[2] }} />,
 };

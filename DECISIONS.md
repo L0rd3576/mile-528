@@ -101,3 +101,8 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D98 Dates before 1950 are refused: nobody using the app has any, and a mistyped year would count in the totals.
 - D99 Each style has its own home screen over the same data and actions: user's choice, and it makes styles feel like places instead of recolors.
 - D100 OpenStax questions are approved for basics practice: user's choice. They have no passages or explanations, so they do not count as MCAT-style practice.
+- D101 Brainstorm answers are saved half a second after typing pauses, not only on Next: a crash in the middle of a long answer would otherwise lose the part that was hardest to remember. (Objection raised in S10.)
+- D102 The deep set is the quick set and then more questions, so a finished quick session can go deeper without repeating anything.
+- D103 Each answer keeps the words and topic of its question: questions.json can improve without changing what an old answer meant.
+- D104 Experiences that have not started offer no brainstorm: every question asks about something that happened.
+- D105 Undo also covers changing an answer, not only deleting one: an answer is the user's own writing and has no other copy on screen.

@@ -106,6 +106,7 @@ textarea.ui-input { display: block; padding-block: var(--space-2); resize: verti
 }
 .ui-section > .ui-form:last-child { margin-bottom: 0; }
 .ui-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.ui-section > .ui-form-actions:not(:last-child) { margin-bottom: var(--space-4); }
 /* Checkboxes and radios, lined up with the first line of the text beside them. */
 .ui-check {
   appearance: none; flex: none; display: grid; place-items: center;
@@ -156,7 +157,7 @@ textarea.ui-input { display: block; padding-block: var(--space-2); resize: verti
 .ui-table .is-number { text-align: right; white-space: nowrap; }
 .ui-table .is-nowrap { white-space: nowrap; }
 .ui-table .ui-button.is-text { min-height: 0; padding-block: 0; }
-.ui-row-actions { display: inline-flex; gap: var(--space-3); }
+.ui-row-actions { display: inline-flex; align-items: baseline; gap: var(--space-3); }
 
 /* Figures */
 .ui-stats { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-7); margin-bottom: var(--space-6); }
