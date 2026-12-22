@@ -30,7 +30,7 @@ Verified in S6b:
 - `npm run shots`: no errors or overflow. The restored form, the screen that cannot be drawn and Settings were looked at in a mix of Light and Dark, wide and narrow.
 
 ## Next
-S10. S7 waits for the user's ratings.
+S10.
 
 ## Failed attempts
 - Taking screenshots in several tabs of one browser: hidden tabs draw no frames and hang.
@@ -38,12 +38,9 @@ S10. S7 waits for the user's ratings.
 ## Unverified
 - Any form with a screen reader, and the timeline with a real person. The keyboard's place was tested only in the test browser, not in Edge.
 - Shutting down Windows with the app open: at most the last 10 minutes are missing from the backups until the next start, but this was not tried.
-- Installing 0.6.0 over 0.5.0, a slow or real second drive, power loss during a save, uninstalling, another computer.
-- OpenStax questions: whether they are good enough (`content-lab/openstax-report.md`).
+- A slow or real second drive, power loss during a save, uninstalling, another computer.
 
 ## Concerns
-- Waiting for the user: rate 20 questions in `private/openstax/rate.html` (S7).
-- From the review, for the user to decide: the commit history carries a personal email address, and `tools/run-step.mjs` starts sessions without a turn or budget limit.
 - Two computers sharing one second folder would replace each other's latest backup of a day. Each needs its own folder.
 - Step sessions have no web access. `official.json` has no source page for the MCAT facts, and dates for entry in 2028 need adding once published. Term months are typical ones.
 - For S11: AMCAS allows three extra date ranges per entry and anticipated hours. AACOMAS asks for average weekly hours and does not take planned experiences. Our AACOMAS match for some types is our judgment (D75).

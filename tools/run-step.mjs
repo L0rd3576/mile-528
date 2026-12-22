@@ -23,7 +23,7 @@ const prompt = `Complete step ${id} only, following CLAUDE.md. The brief is belo
 If you must ask the user something, write it under Concerns in PROGRESS.md, do not commit, and end.
 
 ${brief}`;
-const args = ['-p', '--model', MODEL, '--permission-mode', 'acceptEdits', '--output-format', 'stream-json', '--verbose', '--allowedTools', TOOLS.join(',')];
+const args = ['-p', '--model', MODEL, '--permission-mode', 'acceptEdits', '--output-format', 'stream-json', '--verbose', '--max-turns', '300', '--allowedTools', TOOLS.join(',')];
 
 if (process.argv.includes('--dry-run')) {
   console.log(`claude ${args.join(' ')}\n\n${prompt}`);

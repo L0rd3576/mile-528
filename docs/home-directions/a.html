@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Home direction A: The road (sample data)</title>
+<style>
+/* Colors are copied from src/themes, so each direction can be judged in the app's own three styles. */
+:root {
+  --bg: #ffffff; --control-bg: #ffffff; --head: #edf1f6; --text: #1a1e24; --muted: #535c67; --line: #ccd3db; --control: #7c8691;
+  --accent: #1f56a0; --accent-strong: #163f78; --accent-soft: #e4edf9; --on-accent: #ffffff;
+  --nav: #1c4279; --nav-text: #ffffff; --nav-muted: #cbd9ec; --nav-current: #32609f;
+  --ui: 'Figtree', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Figtree', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --reading: 'Source Serif 4', 'Sitka Text', Georgia, serif;
+  --radius: 2px;
+  color-scheme: light;
+}
+[data-look='dark'] {
+  --bg: #15181c; --control-bg: #1c2025; --head: #20262d; --text: #e6e8ea; --muted: #a5adb6; --line: #363e47; --control: #75808c;
+  --accent: #8ab2ee; --accent-strong: #b3ccf4; --accent-soft: #22324d; --on-accent: #10213b;
+  --nav: #14284a; --nav-text: #f1f5fb; --nav-muted: #b0c1da; --nav-current: #28477a;
+  color-scheme: dark;
+}
+[data-look='biomimetic'] {
+  --bg: #06181e; --control-bg: #0b242c; --head: #0d2a33; --text: #e3f1f0; --muted: #9fc0c4; --line: #21444d; --control: #5d8f99;
+  --accent: #66dfe8; --accent-strong: #a5eff2; --accent-soft: #113c46; --on-accent: #04222a;
+  --nav: #031116; --nav-text: #e3f1f0; --nav-muted: #93b5ba; --nav-current: #12353f;
+  --radius: 18px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+body { background: var(--bg); color: var(--text); font: 400 15px/1.45 var(--ui); font-variant-numeric: tabular-nums; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2 { line-height: 1.2; font-weight: 620; letter-spacing: -0.015em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.app { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-width: 1200px; min-height: 800px; height: 100vh; }
+.nav { display: flex; flex-direction: column; gap: 24px; padding: 36px 12px 16px; background: var(--nav); color: var(--nav-text); }
+.nav :focus-visible { outline-color: var(--nav-text); }
+.nav-name { padding: 0 12px; font-weight: 620; }
+.nav-items { display: flex; flex-direction: column; gap: 4px; }
+.nav-items span { padding: 8px 12px; border-radius: var(--radius); color: var(--nav-muted); }
+.nav-items .is-current { background: var(--nav-current); color: var(--nav-text); font-weight: 550; }
+.sketch { margin-top: auto; padding: 12px 12px 0; border-top: 1px solid var(--nav-current); font-size: 13px; color: var(--nav-muted); }
+.sketch strong { display: block; color: var(--nav-text); }
+.sketch fieldset { margin: 12px 0 0; padding: 0; border: 0; }
+.sketch legend { padding: 0; color: var(--nav-text); font-weight: 550; }
+.sketch label { display: flex; align-items: center; gap: 8px; padding-top: 4px; cursor: pointer; }
+.sketch input { accent-color: var(--nav-text); margin: 0; }
+.sketch button { margin-top: 12px; padding: 0; border: 0; background: none; color: var(--nav-text); text-decoration: underline; cursor: pointer; }
+main { position: relative; width: 1000px; height: 800px; overflow: hidden; }
+
+.button {
+  min-height: 36px; padding: 4px 16px; border: 1px solid var(--control); border-radius: var(--radius);
+  background: var(--control-bg); color: var(--text); font-weight: 550; white-space: nowrap; cursor: pointer; transition: background 120ms, border-color 120ms, color 120ms;
+}
+.button:hover { border-color: var(--accent); color: var(--accent); }
+.button.is-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button.is-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+.link { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 550; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.log { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.log select, .log input { min-height: 36px; padding: 4px 8px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--control-bg); }
+.log input { width: 68px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
+/* A: home is a stretch of road, seen from above. Up is ahead. Near things are large, far things are small. */
+:root { --road: #3d444d; --paint: #f4f5f6; --move: 900ms cubic-bezier(0.45, 0, 0.15, 1); }
+[data-look='dark'] { --road: #2b3139; --paint: #c9ced4; }
+[data-look='biomimetic'] { --road: #12353f; --paint: #9fc0c4; }
+.road { position: absolute; left: 64px; top: 0; bottom: 0; width: 132px; background: var(--road); transition: background-color 200ms; }
+.road::before { content: ''; position: absolute; inset: 0 7px; border: solid var(--paint); border-width: 0 2px; }
+.road i { position: absolute; left: 50%; top: -1200px; bottom: 0; width: 4px; margin-left: -2px; background: repeating-linear-gradient(to bottom, var(--paint) 0 30px, transparent 30px 80px); transform: translateY(var(--driven, 0px)); transition: transform var(--move); }
+.here { position: absolute; left: 64px; top: 512px; width: 132px; height: 52px; }
+.here svg { position: absolute; left: 73px; top: 0; width: 46px; height: 52px; fill: var(--on-accent); stroke: none; }
+.here svg path { fill: var(--accent); stroke: var(--paint); stroke-width: 2.5; stroke-linejoin: round; }
+
+.sign { position: absolute; left: 20px; top: 26px; width: 620px; padding: 12px 22px 13px; border-radius: 7px; background: var(--nav); color: var(--nav-text); box-shadow: inset 0 0 0 4px var(--nav), inset 0 0 0 6px var(--nav-text); }
+.sign::before, .sign::after { content: ''; position: absolute; top: 100%; width: 8px; height: 26px; background: var(--control); }
+.sign::before { left: 18px; } .sign::after { left: 200px; }
+.sign div { display: grid; grid-template-columns: 1fr 90px 74px 40px; align-items: baseline; font: 600 21px/1.42 var(--display); }
+.sign dd { text-align: right; }
+.sign dd:nth-of-type(1) { font-size: 15px; font-weight: 450; color: var(--nav-muted); }
+.sign dd:nth-of-type(3) { font-size: 15px; font-weight: 450; }
+
+.stops { position: absolute; inset: 0; }
+.stop { position: absolute; left: 196px; width: 500px; top: 0; padding-left: 76px; transition: transform var(--move), opacity 400ms; }
+.stop::before { content: ''; position: absolute; left: 0; top: 13px; width: 60px; height: 2px; background: var(--control); transform-origin: left; transition: background 160ms, height 160ms, transform 160ms; }
+.stop:hover::before, .stop:focus-within::before { height: 6px; transform: translateY(-2px); background: var(--accent); }
+.stop h2 { font-size: 17px; font-weight: 550; line-height: 28px; transition: font-size var(--move); }
+.stop .line { display: flex; align-items: baseline; gap: 12px; }
+.stop .do { display: none; }
+.stop .early { opacity: 0; transition: opacity 160ms; }
+.stop:hover .early, .stop .early:focus-visible { opacity: 1; }
+.stop.is-next { width: 740px; }
+.stop.is-next .early { display: none; }
+.stop.is-next::before { width: 60px; top: 21px; height: 6px; background: var(--accent); }
+.stop.is-next h2 { font: 640 33px/44px var(--display); letter-spacing: -0.02em; }
+.stop.is-next .do { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.stop.is-next .do .button { min-height: 44px; padding-inline: 22px; }
+.stop:not(.is-next) .why { display: none; }
+.stop.is-passed h2 { font-size: 15px; font-weight: 450; }
+.stop.is-passed::before { top: 13px; background: var(--line); }
+.stop.is-passed .minutes { display: none; }
+.stop.is-passed .early { opacity: 0; }
+.stop.is-passed:hover .early, .stop.is-passed .early:focus-visible { opacity: 1; }
+.stop.is-passed h2::before { content: 'Passed: '; color: var(--muted); }
+.clear { position: absolute; left: 272px; top: 322px; width: 420px; opacity: 0; visibility: hidden; transition: opacity 500ms 500ms; }
+.clear.is-on { opacity: 1; visibility: visible; }
+.clear h1 { font: 640 33px/1.2 var(--display); letter-spacing: -0.02em; }
+
+.post { position: absolute; right: 44px; bottom: 34px; width: 246px; }
+.post .word { font-weight: 640; letter-spacing: 0.02em; }
+.digits { display: flex; height: 104px; margin: -4px 0 2px -4px; overflow: hidden; font: 680 112px/104px var(--display); letter-spacing: -0.04em; }
+.digits span { display: block; width: 0.6em; height: 104px; text-align: center; }
+.digits i { display: block; font-style: normal; transition: transform var(--move); }
+.digits b { display: block; height: 104px; font-weight: inherit; }
+.post .rule { font-size: 14px; }
+.legs { margin-top: 16px; }
+.legs li { padding-top: 7px; font-size: 14px; }
+.legs div { display: flex; justify-content: space-between; }
+.legs svg { display: block; width: 246px; height: 11px; }
+.legs path { stroke: var(--line); stroke-width: 1; transition: stroke 300ms; }
+.legs path.is-on { stroke: var(--text); }
+.legs path.is-new { stroke: var(--accent); stroke-width: 3; }
+.legs li:hover path.is-on { stroke: var(--accent); }
+.a-log { position: absolute; left: 272px; bottom: 34px; width: 420px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" aria-label="Main">
+    <div class="nav-name">MILE 528</div>
+    <div class="nav-items"><span class="is-current" aria-current="page">Home</span><span>MCAT</span><span>Experiences</span><span>Timeline</span><span>Settings</span></div>
+    <div class="sketch"></div>
+  </nav>
+  <main>
+<h1 class="hidden">Home, Monday, December 21</h1>
+    <div class="road" data-bleed aria-hidden="true"><i data-bleed></i></div>
+    <div class="here" aria-hidden="true"><svg viewBox="0 0 46 52"><path d="M23 4L41 46L23 36L5 46Z"/></svg></div>
+    <ol class="stops" id="stops" aria-label="Today, nearest first"></ol>
+    <div class="clear" id="clear"><h1>The road is clear.</h1><p class="muted">Nothing else today, and nothing to catch up on. The next stop is tomorrow.</p></div>
+    <dl class="sign" id="sign" aria-label="Next dates"></dl>
+    <section class="post" aria-label="How far you are">
+      <div class="word">MILE</div>
+      <div class="digits" id="digits"></div>
+      <p class="rule muted">of 528. A mile is one thing recalled on a later day, or a CARS passage. No mile is taken back.</p>
+      <ul class="legs" id="legs"></ul>
+    </section>
+    <form class="log a-log" id="log"></form>
+  </main>
+</div>
+<p id="say" class="hidden" role="status"></p>
+<script>
+// Sample content, in line with src/preview/sample.ts. `earns` marks items that show something was recalled or worked through.
+const TASKS = [
+  { id: 'redo', section: 'bb', topic: 'Enzyme inhibition', title: 'Redo a question on enzyme inhibition', why: 'You were confident and wrong on Dec 14.', minutes: 10, act: 'Start the question', earns: true, after: 'Recalled a week after the miss.' },
+  { id: 'read', section: 'bb', topic: 'Amino acids and pH', title: 'Review amino acid charge and pH', why: 'Missed three times this month, more than any other topic.', minutes: 25, act: 'Done reading', earns: false, after: 'Counts once you recall it. A question is set for Dec 23.' },
+  { id: 'set', section: 'cp', topic: 'Optics', title: 'Do 20 optics questions in UWorld', why: 'Last practiced Nov 28. Log what you miss here.', minutes: 40, act: 'Done', earns: true, after: 'Optics, back after 23 days.' },
+  { id: 'cars', section: 'cars', topic: 'Tone', title: 'Read one CARS passage', why: 'Daily in your plan.', minutes: 10, act: 'Done', earns: true, after: 'One more passage worked through.' },
+];
+const SECTIONS = [
+  { id: 'cp', name: 'Chemistry and physics', count: 52 },
+  { id: 'cars', name: 'CARS', count: 38 },
+  { id: 'bb', name: 'Biology and biochemistry', count: 71 },
+  { id: 'ps', name: 'Psychology and sociology', count: 53 },
+];
+const DATES = [
+  { name: 'Ask for letters', date: 'Feb 1', days: 42 },
+  { name: 'MCAT', date: 'Apr 17', days: 117 },
+  { name: 'Submit primary', date: 'Jun 1', days: 162 },
+];
+const PLACES = ['Medical scribe', 'Research assistant', 'Emergency department volunteer'];
+
+const $ = (selector, from = document) => from.querySelector(selector);
+const html = (text) => { const t = document.createElement('template'); t.innerHTML = text.trim(); return t.content.firstElementChild; };
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const say = (text) => { $('#say').textContent = text; };
+
+/** Ids of finished items, in the order they were finished. */
+let done = [];
+const isDone = (id) => done.includes(id);
+const ahead = () => TASKS.filter((t) => !isDone(t.id));
+const minutesLeft = () => ahead().reduce((sum, t) => sum + t.minutes, 0);
+const earned = (section) => TASKS.filter((t) => isDone(t.id) && t.earns && (!section || t.section === section)).length;
+const total = () => SECTIONS.reduce((sum, s) => sum + s.count, 0) + earned();
+
+function toggle(id) {
+  const task = TASKS.find((t) => t.id === id);
+  const finishing = !isDone(id);
+  done = finishing ? [...done, id] : done.filter((d) => d !== id);
+  render(finishing ? task : null, finishing ? null : task);
+  say(finishing ? `Done: ${task.title}. ${task.after} ${ahead().length} left.` : `${task.title} is back on the list.`);
+}
+
+/** The small form for logging hours, with undo. */
+function logHours(box) {
+  const closed = (message = '') => {
+    box.innerHTML = `<button class="button" type="button">Log hours</button><span class="muted">${message}</span>`;
+    if (message) box.append(html('<button class="link" type="button">Undo</button>'));
+    const [open, undo] = box.querySelectorAll('button');
+    open.onclick = form;
+    if (undo) undo.onclick = () => { closed(); $('button', box).focus(); say('Hours removed.'); };
+  };
+  const form = () => {
+    box.innerHTML = `<select aria-label="Experience">${PLACES.map((p) => `<option>${p}</option>`).join('')}</select>
+      <input type="number" min="0.25" max="24" step="0.25" required aria-label="Hours today" placeholder="Hours">
+      <button class="button">Save</button><button class="link" type="button">Cancel</button>`;
+    const [place, hours, , cancel] = box.children;
+    hours.focus();
+    cancel.onclick = () => { closed(); $('button', box).focus(); };
+    box.onsubmit = (e) => {
+      e.preventDefault();
+      const text = `${hours.value} ${hours.value === '1' ? 'hour' : 'hours'} saved, ${place.value}.`;
+      closed(text);
+      $('button', box).focus();
+      say(text);
+    };
+  };
+  box.onsubmit = (e) => e.preventDefault();
+  closed();
+}
+
+// The part of the sidebar that belongs to the sketch, not to the design.
+{
+  const looks = { light: 'Light', dark: 'Dark', biomimetic: 'Biomimetic' };
+  const set = (look) => { document.documentElement.dataset.look = look; };
+  const asked = new URLSearchParams(location.search).get('look');
+  const first = looks[asked] ? asked : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  set(first);
+  $('.sketch').innerHTML = `<strong>Sketch with sample data</strong>Pressing a main button counts the item as finished.
+    <fieldset><legend>Style</legend>${Object.entries(looks).map(([id, name]) => `<label><input type="radio" name="look" value="${id}"${id === first ? ' checked' : ''}>${name}</label>`).join('')}</fieldset>
+    <button type="button">Start over</button>`;
+  $('.sketch').onchange = (e) => set(e.target.value);
+  $('.sketch button').onclick = () => { done = []; render(); };
+}
+
+const LEG = 132;
+// Where the stops ahead sit, nearest first, and where passed ones go, latest first.
+const AHEAD = [372, 294, 240, 192];
+const PASSED = [582, 616, 650, 684];
+
+$('#sign').innerHTML = [...DATES].reverse().map((d) => `<div><dt>${d.name}</dt><dd>${d.date}</dd><dd>${d.days}</dd><dd>days</dd></div>`).join('');
+$('#stops').innerHTML = TASKS.map((t) => `<li class="stop" data-id="${t.id}">
+  <div class="line"><h2>${t.title}</h2><span class="minutes muted">${t.minutes} min</span><button class="link early" type="button"></button></div>
+  <p class="why muted">${t.why}</p>
+  <div class="do"><button class="button is-primary" type="button">${t.act}</button><span class="muted">${t.minutes} min</span></div></li>`).join('');
+for (const li of document.querySelectorAll('.stop')) for (const b of li.querySelectorAll('button')) b.onclick = () => toggle(li.dataset.id);
+$('#digits').innerHTML = '<span class="hidden"></span>' + [0, 1, 2].map(() => `<span aria-hidden="true"><i>${[...'0123456789'].map((n) => `<b>${n}</b>`).join('')}</i></span>`).join('');
+$('#legs').innerHTML = SECTIONS.map((s) => `<li data-id="${s.id}"><div><span>${s.name}</span><span class="count"></span></div>
+  <svg viewBox="0 0 246 11" aria-hidden="true">${Array.from({ length: LEG }, (_, i) => `<path d="M${(i * 245) / (LEG - 1) + 0.5} 1V10"/>`).join('')}</svg></li>`).join('');
+
+function render(finished) {
+  const queue = ahead();
+  for (const li of document.querySelectorAll('.stop')) {
+    const task = TASKS.find((t) => t.id === li.dataset.id);
+    const place = queue.indexOf(task);
+    const passed = isDone(task.id);
+    li.classList.toggle('is-next', place === 0);
+    li.classList.toggle('is-passed', passed);
+    li.style.transform = `translateY(${passed ? PASSED[done.length - 1 - done.indexOf(task.id)] : AHEAD[place]}px)`;
+    $('.minutes', li).hidden = place === 0;
+    const early = $('.early', li);
+    early.textContent = passed ? 'Undo' : 'Done already';
+    early.setAttribute('aria-label', `${early.textContent}: ${task.title}`);
+  }
+  if (finished) $('.stop.is-next .is-primary')?.focus({ preventScroll: true });
+  $('#clear').classList.toggle('is-on', !queue.length);
+  $('.road').style.setProperty('--driven', `${done.length * 240}px`);
+  $('#digits .hidden').textContent = total();
+  document.querySelectorAll('#digits i').forEach((i, at) => { i.style.transform = `translateY(-${String(total())[at] * 104}px)`; });
+  for (const li of document.querySelectorAll('#legs li')) {
+    const s = SECTIONS.find((x) => x.id === li.dataset.id);
+    const now = s.count + earned(s.id);
+    $('.count', li).textContent = now;
+    li.querySelectorAll('path').forEach((p, i) => { p.classList.toggle('is-on', i < now); p.classList.toggle('is-new', i >= s.count && i < now); });
+  }
+}
+logHours($('#log'));
+render();
+</script>
+</body>
+</html>

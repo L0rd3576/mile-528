@@ -99,3 +99,5 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D96 Unsaved entries are kept in memory, not in the data file: half a form is not a record, and backups should not hold it. Closing the window asks first, from Rust, so a page that stopped working can still be closed.
 - D97 Screen tests run on Node's SQLite with the real migrations. `src/testing/database.ts` repeats the rules of `records.rs`, so change both together.
 - D98 Dates before 1950 are refused: nobody using the app has any, and a mistyped year would count in the totals.
+- D99 Each style has its own home screen over the same data and actions: user's choice, and it makes styles feel like places instead of recolors.
+- D100 OpenStax questions are approved for basics practice: user's choice. They have no passages or explanations, so they do not count as MCAT-style practice.

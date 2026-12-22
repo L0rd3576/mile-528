@@ -48,13 +48,19 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 - Rules for every style: readable contrast, visible keyboard focus, right and wrong never shown by color alone, reduced-motion support, and an effects setting (full, calm, off).
 - [DEFAULT] During timed practice and reading, scenes go still and quiet. Reward moments belong between questions, not on top of them.
 
+- [DECIDED] Every style has its own home screen, with its own idea and layout. All get the same data and offer the same actions, so switching style never hides anything.
+
 ### 4.2 Biomimetic
+- [DEFAULT] Home: the neuron (`docs/home-directions/b.html`). Each thing recalled on a later day grows a twig.
 - Reference: "Biomimetic / Organic 2.0": nature as a system, not leaf pictures. Dark deep-water base, cell and membrane shapes, soft bioluminescent light, slow breathing and growth.
 - [DEFAULT] Growth means something: living forms develop with real study and logged hours, and never wither as punishment.
 - [DEFAULT] Text and controls stay still and crisp. Only surroundings breathe. Neon is an accent, not a surface.
 
 ### 4.3 Satisfying by design
 - First notes, from Krillion's home page only: one strong idea shapes everything (score is depth in an ocean), one obvious main action, a real sense of place, and a short daily ritual. Some players complain of tiny, low-contrast text, so keep the feeling and not that.
+- Sketches in `docs/home-directions/`: a, the road (a mile for each thing recalled later); b, the neuron; c, the answer sheet (bubbles to fill in).
+- [DEFAULT] Light gets the answer sheet, because it is the exam-like style, and Dark gets the road. Biomimetic gets the neuron.
+- [DEFAULT] Miles, twigs and bubbles are three pictures of one number, counted in one place. It must never be mistaken for a predicted MCAT score.
 - [DEFAULT] Before the real home design, study six to eight apps: what happens on each tap, what progress looks like, what invites a return, and what annoys users. Turn that into our own principles.
 - Reward learning done, not time spent or taps. Avoid guilt and streak-loss pressure.
 

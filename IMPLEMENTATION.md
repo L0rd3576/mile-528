@@ -110,8 +110,8 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 
 ### S9b - Satisfying home screen
 - Read: 4, 4.1, 4.3, 8
-- Build: Written study of six to eight pleasing apps, our own principles from it, two or three home designs shown to the user, then the chosen one with real data.
-- Done when: User picks a direction before it is built. It works in every style. One obvious next action. User wants to open it.
+- Build: Finish the written study of pleasing apps and our own principles from it. One shared home (data and actions), and a different arrangement for each style as in 4.2 and 4.3, with real data. A plain fallback for styles without their own.
+- Done when: Every arrangement passes the same behavior tests, so none can lose an action. Each works with no data, a little, and years of it. Adding a style's home touches only its folder. One obvious next action. User wants to open it.
 - Not included: Copying another app's art, wording or layout.
 
 ## Checkpoint A - two weeks of real use
@@ -185,7 +185,7 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 
 ### S19 - Question packs
 - Read: 5.5, 5.6
-- Build: First count questions per AAMC topic in both books by script, then import whatever S7 approved. Decide where explanations come from: OpenStax gives none for multiple choice, and its AI terms stop a session from reading the questions.
+- Build: First count questions per AAMC topic in both books by script, then import (S7: user approved the questions, without individual ratings; treat them as basics practice, not MCAT-style). Decide where explanations come from: OpenStax gives none for multiple choice, and its AI terms stop a session from reading the questions.
 - Done when: Every item has a source, attribution and checked answer.
 - Not included: Original questions.
 

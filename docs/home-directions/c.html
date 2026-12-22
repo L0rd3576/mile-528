@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Home direction C: The answer sheet (sample data)</title>
+<style>
+/* Colors are copied from src/themes, so each direction can be judged in the app's own three styles. */
+:root {
+  --bg: #ffffff; --control-bg: #ffffff; --head: #edf1f6; --text: #1a1e24; --muted: #535c67; --line: #ccd3db; --control: #7c8691;
+  --accent: #1f56a0; --accent-strong: #163f78; --accent-soft: #e4edf9; --on-accent: #ffffff;
+  --nav: #1c4279; --nav-text: #ffffff; --nav-muted: #cbd9ec; --nav-current: #32609f;
+  --ui: 'Figtree', 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Figtree', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --reading: 'Source Serif 4', 'Sitka Text', Georgia, serif;
+  --radius: 2px;
+  color-scheme: light;
+}
+[data-look='dark'] {
+  --bg: #15181c; --control-bg: #1c2025; --head: #20262d; --text: #e6e8ea; --muted: #a5adb6; --line: #363e47; --control: #75808c;
+  --accent: #8ab2ee; --accent-strong: #b3ccf4; --accent-soft: #22324d; --on-accent: #10213b;
+  --nav: #14284a; --nav-text: #f1f5fb; --nav-muted: #b0c1da; --nav-current: #28477a;
+  color-scheme: dark;
+}
+[data-look='biomimetic'] {
+  --bg: #06181e; --control-bg: #0b242c; --head: #0d2a33; --text: #e3f1f0; --muted: #9fc0c4; --line: #21444d; --control: #5d8f99;
+  --accent: #66dfe8; --accent-strong: #a5eff2; --accent-soft: #113c46; --on-accent: #04222a;
+  --nav: #031116; --nav-text: #e3f1f0; --nav-muted: #93b5ba; --nav-current: #12353f;
+  --radius: 18px;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+body { background: var(--bg); color: var(--text); font: 400 15px/1.45 var(--ui); font-variant-numeric: tabular-nums; }
+button, input, select { font: inherit; color: inherit; }
+h1, h2 { line-height: 1.2; font-weight: 620; letter-spacing: -0.015em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.app { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-width: 1200px; min-height: 800px; height: 100vh; }
+.nav { display: flex; flex-direction: column; gap: 24px; padding: 36px 12px 16px; background: var(--nav); color: var(--nav-text); }
+.nav :focus-visible { outline-color: var(--nav-text); }
+.nav-name { padding: 0 12px; font-weight: 620; }
+.nav-items { display: flex; flex-direction: column; gap: 4px; }
+.nav-items span { padding: 8px 12px; border-radius: var(--radius); color: var(--nav-muted); }
+.nav-items .is-current { background: var(--nav-current); color: var(--nav-text); font-weight: 550; }
+.sketch { margin-top: auto; padding: 12px 12px 0; border-top: 1px solid var(--nav-current); font-size: 13px; color: var(--nav-muted); }
+.sketch strong { display: block; color: var(--nav-text); }
+.sketch fieldset { margin: 12px 0 0; padding: 0; border: 0; }
+.sketch legend { padding: 0; color: var(--nav-text); font-weight: 550; }
+.sketch label { display: flex; align-items: center; gap: 8px; padding-top: 4px; cursor: pointer; }
+.sketch input { accent-color: var(--nav-text); margin: 0; }
+.sketch button { margin-top: 12px; padding: 0; border: 0; background: none; color: var(--nav-text); text-decoration: underline; cursor: pointer; }
+main { position: relative; width: 1000px; height: 800px; overflow: hidden; }
+
+.button {
+  min-height: 36px; padding: 4px 16px; border: 1px solid var(--control); border-radius: var(--radius);
+  background: var(--control-bg); color: var(--text); font-weight: 550; white-space: nowrap; cursor: pointer; transition: background 120ms, border-color 120ms, color 120ms;
+}
+.button:hover { border-color: var(--accent); color: var(--accent); }
+.button.is-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button.is-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+.link { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 550; cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.log { display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.log select, .log input { min-height: 36px; padding: 4px 8px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--control-bg); }
+.log input { width: 68px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
+/* C: home is one printed answer sheet. Everything is a row and an oval, and pencil is the only thing that moves. */
+:root { --print: #1f56a0; --rule: #a9c0de; --tint: #edf3fb; --pencil: #33373d; --paper: #ffffff; }
+[data-look='dark'] { --print: #8ab2ee; --rule: #3a4f70; --tint: #1b222d; --pencil: #dfe3e8; --paper: #15181c; }
+[data-look='biomimetic'] { --print: #66dfe8; --rule: #21545e; --tint: #0b242c; --pencil: #f0f7f3; --paper: #06181e; }
+main { background: var(--paper); }
+.marks { position: absolute; left: 18px; top: 40px; bottom: 32px; width: 16px; background: repeating-linear-gradient(to bottom, var(--text) 0 7px, transparent 7px 24px); }
+.sheet { position: absolute; left: 58px; right: 40px; top: 28px; }
+.top { display: flex; justify-content: space-between; align-items: end; padding-bottom: 8px; border-bottom: 2px solid var(--print); }
+.top h1 { font: 640 25px/1.2 var(--display); }
+.part { color: var(--print); font: 620 14px/24px var(--ui); letter-spacing: 0; }
+.items { border-bottom: 1px solid var(--rule); }
+.item { display: grid; grid-template-columns: 34px 66px 1fr auto 180px; align-items: center; min-height: 66px; border-bottom: 1px solid var(--rule); }
+.item:last-child { border: 0; }
+.item .number { font: 640 19px/1 var(--display); color: var(--print); }
+.item h2 { font-size: 18px; font-weight: 550; }
+.item p { font-size: 14px; color: var(--muted); }
+.item .end { display: flex; justify-content: end; padding-right: 14px; }
+.item.is-next { min-height: 84px; background: var(--tint); }
+.item.is-next h2 { font-size: 23px; font-weight: 620; }
+.item .number { padding-left: 12px; }
+
+.oval { position: relative; display: block; width: 48px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.oval svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.oval ellipse { fill: var(--paper); stroke: var(--print); stroke-width: 1.7; }
+.lead { fill: none; stroke: var(--pencil); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; }
+.oval:hover .lead { stroke-dashoffset: 0.72; transition: stroke-dashoffset 260ms ease-out; }
+.is-filled .lead, .oval.is-filled:hover .lead { stroke-dashoffset: 0; }
+.is-filling .lead { animation: scribble 620ms cubic-bezier(0.4, 0.1, 0.5, 1) both; }
+@keyframes scribble { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+
+.columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 26px; margin-top: 2px; }
+.columns h3 { margin: 0 0 2px; padding-bottom: 3px; border-bottom: 1px solid var(--rule); font-size: 14px; font-weight: 550; white-space: nowrap; }
+.topic { display: flex; justify-content: space-between; align-items: center; height: 22px; font-size: 13px; }
+.topic:hover { color: var(--accent); }
+.topic span { display: flex; gap: 3px; }
+.topic svg { width: 17px; height: 12px; overflow: visible; }
+.topic ellipse { fill: none; stroke: var(--print); stroke-width: 1.1; }
+.topic .is-set ellipse { stroke-width: 2; stroke-dasharray: 2.6 2; }
+.topic .is-filling .lead { animation-delay: 520ms; animation-duration: 380ms; }
+.foot { display: grid; grid-template-columns: 1fr 300px; gap: 44px; margin-top: 14px; }
+.hours li { display: grid; grid-template-columns: 1fr repeat(8, 34px); align-items: center; height: 30px; border-top: 1px solid var(--rule); }
+.hours .oval { width: 28px; height: 20px; margin: auto; }
+.hours .oval b { position: absolute; inset: 0; font: 550 12px/20px var(--ui); text-align: center; color: var(--text); pointer-events: none; }
+.hours .is-filled b { opacity: 0; }
+.hours .oval:hover b { opacity: 1; }
+.hours p { min-height: 22px; font-size: 14px; }
+.dates div { display: grid; grid-template-columns: 1fr 60px 70px; align-items: center; height: 30px; border-top: 1px solid var(--rule); }
+.dates dd { text-align: right; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" aria-label="Main">
+    <div class="nav-name">MILE 528</div>
+    <div class="nav-items"><span class="is-current" aria-current="page">Home</span><span>MCAT</span><span>Experiences</span><span>Timeline</span><span>Settings</span></div>
+    <div class="sketch"></div>
+  </nav>
+  <main>
+<div class="marks" aria-hidden="true"></div>
+    <div class="sheet">
+      <header class="top"><h1 id="title"></h1><span class="muted" id="status"></span></header>
+      <section aria-label="Today"><p class="part">1. Today</p><ol class="items" id="items"></ol></section>
+      <section aria-label="What sticks"><p class="part">2. What sticks: one oval for each later day you recalled it</p><div class="columns" id="columns"></div></section>
+      <div class="foot">
+        <section class="hours" aria-label="Log hours"><p class="part">3. Hours today: fill one in to log it</p><ul id="hours"></ul><p class="muted" id="logged"></p></section>
+        <section aria-label="Next dates"><p class="part">4. Next dates</p>
+          <dl class="dates">
+            <div><dt>Ask for letters</dt><dd class="muted">Feb 1</dd><dd>42 days</dd></div>
+            <div><dt>MCAT</dt><dd class="muted">Apr 17</dd><dd>117 days</dd></div>
+            <div><dt>Submit primary</dt><dd class="muted">Jun 1</dd><dd>162 days</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<p id="say" class="hidden" role="status"></p>
+<script>
+// Sample content, in line with src/preview/sample.ts. `earns` marks items that show something was recalled or worked through.
+const TASKS = [
+  { id: 'redo', section: 'bb', topic: 'Enzyme inhibition', title: 'Redo a question on enzyme inhibition', why: 'You were confident and wrong on Dec 14.', minutes: 10, act: 'Start the question', earns: true, after: 'Recalled a week after the miss.' },
+  { id: 'read', section: 'bb', topic: 'Amino acids and pH', title: 'Review amino acid charge and pH', why: 'Missed three times this month, more than any other topic.', minutes: 25, act: 'Done reading', earns: false, after: 'Counts once you recall it. A question is set for Dec 23.' },
+  { id: 'set', section: 'cp', topic: 'Optics', title: 'Do 20 optics questions in UWorld', why: 'Last practiced Nov 28. Log what you miss here.', minutes: 40, act: 'Done', earns: true, after: 'Optics, back after 23 days.' },
+  { id: 'cars', section: 'cars', topic: 'Tone', title: 'Read one CARS passage', why: 'Daily in your plan.', minutes: 10, act: 'Done', earns: true, after: 'One more passage worked through.' },
+];
+const SECTIONS = [
+  { id: 'cp', name: 'Chemistry and physics', count: 52 },
+  { id: 'cars', name: 'CARS', count: 38 },
+  { id: 'bb', name: 'Biology and biochemistry', count: 71 },
+  { id: 'ps', name: 'Psychology and sociology', count: 53 },
+];
+const DATES = [
+  { name: 'Ask for letters', date: 'Feb 1', days: 42 },
+  { name: 'MCAT', date: 'Apr 17', days: 117 },
+  { name: 'Submit primary', date: 'Jun 1', days: 162 },
+];
+const PLACES = ['Medical scribe', 'Research assistant', 'Emergency department volunteer'];
+
+const $ = (selector, from = document) => from.querySelector(selector);
+const html = (text) => { const t = document.createElement('template'); t.innerHTML = text.trim(); return t.content.firstElementChild; };
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const say = (text) => { $('#say').textContent = text; };
+
+/** Ids of finished items, in the order they were finished. */
+let done = [];
+const isDone = (id) => done.includes(id);
+const ahead = () => TASKS.filter((t) => !isDone(t.id));
+const minutesLeft = () => ahead().reduce((sum, t) => sum + t.minutes, 0);
+const earned = (section) => TASKS.filter((t) => isDone(t.id) && t.earns && (!section || t.section === section)).length;
+const total = () => SECTIONS.reduce((sum, s) => sum + s.count, 0) + earned();
+
+function toggle(id) {
+  const task = TASKS.find((t) => t.id === id);
+  const finishing = !isDone(id);
+  done = finishing ? [...done, id] : done.filter((d) => d !== id);
+  render(finishing ? task : null, finishing ? null : task);
+  say(finishing ? `Done: ${task.title}. ${task.after} ${ahead().length} left.` : `${task.title} is back on the list.`);
+}
+
+/** The small form for logging hours, with undo. */
+function logHours(box) {
+  const closed = (message = '') => {
+    box.innerHTML = `<button class="button" type="button">Log hours</button><span class="muted">${message}</span>`;
+    if (message) box.append(html('<button class="link" type="button">Undo</button>'));
+    const [open, undo] = box.querySelectorAll('button');
+    open.onclick = form;
+    if (undo) undo.onclick = () => { closed(); $('button', box).focus(); say('Hours removed.'); };
+  };
+  const form = () => {
+    box.innerHTML = `<select aria-label="Experience">${PLACES.map((p) => `<option>${p}</option>`).join('')}</select>
+      <input type="number" min="0.25" max="24" step="0.25" required aria-label="Hours today" placeholder="Hours">
+      <button class="button">Save</button><button class="link" type="button">Cancel</button>`;
+    const [place, hours, , cancel] = box.children;
+    hours.focus();
+    cancel.onclick = () => { closed(); $('button', box).focus(); };
+    box.onsubmit = (e) => {
+      e.preventDefault();
+      const text = `${hours.value} ${hours.value === '1' ? 'hour' : 'hours'} saved, ${place.value}.`;
+      closed(text);
+      $('button', box).focus();
+      say(text);
+    };
+  };
+  box.onsubmit = (e) => e.preventDefault();
+  closed();
+}
+
+// The part of the sidebar that belongs to the sketch, not to the design.
+{
+  const looks = { light: 'Light', dark: 'Dark', biomimetic: 'Biomimetic' };
+  const set = (look) => { document.documentElement.dataset.look = look; };
+  const asked = new URLSearchParams(location.search).get('look');
+  const first = looks[asked] ? asked : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  set(first);
+  $('.sketch').innerHTML = `<strong>Sketch with sample data</strong>Pressing a main button counts the item as finished.
+    <fieldset><legend>Style</legend>${Object.entries(looks).map(([id, name]) => `<label><input type="radio" name="look" value="${id}"${id === first ? ' checked' : ''}>${name}</label>`).join('')}</fieldset>
+    <button type="button">Start over</button>`;
+  $('.sketch').onchange = (e) => set(e.target.value);
+  $('.sketch button').onclick = () => { done = []; render(); };
+}
+
+// Times each topic was recalled on a later day, up to five.
+const TOPICS = {
+  cp: { Optics: 1, Fluids: 2, 'Acids and bases': 4, Circuits: 3, Thermochemistry: 2, 'Reaction rates': 5 },
+  cars: { 'Main idea': 4, Tone: 2, Inference: 3, 'Applying ideas': 1, 'Argument structure': 3 },
+  bb: { 'Enzyme inhibition': 1, 'Amino acids and pH': 0, Metabolism: 3, 'Gene expression': 5, Membranes: 4, Kidney: 2 },
+  ps: { Conditioning: 2, Memory: 4, 'Social groups': 3, Sensation: 5, Identity: 3 },
+};
+
+let seed = 9;
+const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+/** A pencil scribble that fills an oval, a little over the line here and there. */
+function lead(w, h, passes, thick) {
+  let d = '';
+  for (let i = 0; i <= passes; i++) {
+    const x = -0.93 + (1.86 * i) / passes;
+    const y = Math.sqrt(1 - x * x) * (0.86 + random() * 0.2) * (i % 2 ? 1 : -1);
+    d += `${i ? 'L' : 'M'}${(w / 2 + (x + (i % 2 ? 0.1 : -0.02)) * (w / 2 - thick / 2.4)).toFixed(1)} ${(h / 2 + y * (h / 2 - thick / 3)).toFixed(1)}`;
+  }
+  return `<path class="lead" pathLength="1" stroke-width="${thick}" d="${d}"/>`;
+}
+const oval = (w, h, passes, thick) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><ellipse cx="${w / 2}" cy="${h / 2}" rx="${w / 2 - 1.5}" ry="${h / 2 - 1.5}"/>${lead(w, h, passes, thick)}</svg>`;
+
+$('#items').innerHTML = TASKS.map((t, i) => `<li class="item" data-id="${t.id}"><span class="number">${i + 1}</span>
+  <button class="oval" type="button" role="checkbox" aria-label="${t.title}">${oval(48, 28, 17, 4.2)}</button>
+  <div><h2>${t.title}</h2><p></p></div><span class="muted">${t.minutes} min</span><span class="end"></span></li>`).join('');
+for (const li of document.querySelectorAll('.item')) $('.oval', li).onclick = () => toggle(li.dataset.id);
+
+$('#columns').innerHTML = SECTIONS.map((s) => `<div><h3>${s.name}</h3>${Object.keys(TOPICS[s.id]).map((name) => `<div class="topic" data-s="${s.id}" data-t="${name}">${name}<span>${Array.from({ length: 5 }, () => oval(17, 12, 8, 2.5)).join('')}</span><span class="hidden"></span></div>`).join('')}</div>`).join('');
+
+// One press logs the hours. Pressing the same oval again takes them back.
+const logged = {};
+$('#hours').innerHTML = PLACES.map((p) => `<li data-p="${p}">${p}${Array.from({ length: 8 }, (_, i) => `<button class="oval" type="button" aria-pressed="false" aria-label="${p}, ${i + 1} ${i ? 'hours' : 'hour'}">${oval(28, 20, 11, 3.4)}<b>${i + 1}</b></button>`).join('')}</li>`).join('');
+for (const li of document.querySelectorAll('#hours li')) {
+  const place = li.dataset.p;
+  li.querySelectorAll('.oval').forEach((b, i, all) => {
+    b.onclick = () => {
+      logged[place] = logged[place] === i + 1 ? 0 : i + 1;
+      all.forEach((o, k) => { const on = logged[place] === k + 1; o.classList.toggle('is-filled', on); o.classList.toggle('is-filling', on); o.setAttribute('aria-pressed', on); });
+      const text = logged[place] ? `${logged[place]} ${logged[place] === 1 ? 'hour' : 'hours'} logged, ${place}. Press it again to take it back.` : `Hours removed, ${place}.`;
+      $('#logged').textContent = text;
+      say(text);
+    };
+  });
+}
+
+function render(finished) {
+  const [next] = ahead();
+  $('#title').textContent = next ? 'Monday, December 21' : 'Pencils down. That was all of today.';
+  $('#status').textContent = next ? `${ahead().length} to go, ${minutesLeft()} minutes` : 'Nothing to catch up on';
+  for (const li of document.querySelectorAll('.item')) {
+    const task = TASKS.find((t) => t.id === li.dataset.id);
+    const filled = isDone(task.id);
+    li.classList.toggle('is-next', task === next);
+    $('.oval', li).classList.toggle('is-filled', filled);
+    $('.oval', li).classList.toggle('is-filling', task === finished);
+    $('.oval', li).setAttribute('aria-checked', filled);
+    $('p', li).textContent = filled ? task.after : task.why;
+    $('.end', li).innerHTML = task === next ? `<button class="button is-primary" type="button">${task.act}</button>` : filled ? '<button class="link" type="button">Undo</button>' : '';
+    const button = $('.end button', li);
+    if (button) { button.onclick = () => toggle(task.id); if (filled) button.setAttribute('aria-label', `Undo: ${task.title}`); }
+  }
+  if (finished) $('.item.is-next .is-primary')?.focus({ preventScroll: true });
+  for (const row of document.querySelectorAll('.topic')) {
+    const before = TOPICS[row.dataset.s][row.dataset.t];
+    const task = TASKS.find((t) => t.topic === row.dataset.t && isDone(t.id));
+    const now = before + (task?.earns ? 1 : 0);
+    row.querySelectorAll('svg').forEach((o, i) => {
+      o.classList.toggle('is-filled', i < now);
+      o.classList.toggle('is-filling', i === before && i < now && task === finished);
+      o.classList.toggle('is-set', !!task && !task.earns && i === before);
+    });
+    $('.hidden', row).textContent = `, ${now} of 5`;
+  }
+}
+render();
+</script>
+</body>
+</html>
