@@ -44,3 +44,6 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D41 The exam-like shape is the shared default, and Light and Dark only set colors: neither depends on the other, and new styles can stay small.
 - D42 Shared component CSS sits in a cascade layer and style CSS does not: a style's rule always wins without specificity tricks. The effects setting is the exception and cannot be overridden.
 - D43 The workbench does not write files; tuned colors are copied into `tokens.css`: saving from a page needs a file-writing server for little gain.
+- D44 In Biomimetic, all text but page titles sits on solid cells, and the scene dims behind the page: a moving scene behind text would cost readability. (Objection raised in S1c.)
+- D45 `npm run scene` measures frame times, stillness and title contrast over a scene: unit tests and still images cannot see them, and more styles with scenes will come.
+- D46 The Biomimetic tissue grows in once per app start and never shrinks or replays: until growth follows real study, it must not look like progress gained or lost.

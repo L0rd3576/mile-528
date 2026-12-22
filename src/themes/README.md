@@ -27,7 +27,7 @@ Only the colors are required. Anything left out uses the shared default. `test/`
 ## Rules, checked by `npm run check`
 - Every CSS rule starts with `[data-style='id']`, and keyframe names start with `id-`. A style's rule always beats the shared one.
 - Import only from the style's own folder, `../style` and `../../ui`. Never import a screen.
-- Text and control contrast must pass for the color pairs in `themes.test.ts`. A scene behind text is not checked, so look at it.
+- Text and control contrast must pass for the color pairs in `themes.test.ts`. For a style with a scene, also run `npm run scene -- id`: it measures frame times, stillness, and page titles over the scene. Other text belongs on a solid surface.
 - An arrangement must keep every action. The screen's behavior tests run once per style.
 
 ## Effects

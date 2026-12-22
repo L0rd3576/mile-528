@@ -1,0 +1,29 @@
+/* Bars are filaments of cells joined end to end, like pond algae. The outline marks the exact value. */
+[data-style='biomimetic'] .ui-bar { gap: 3px; }
+[data-style='biomimetic'] .ui-bar-track { border-radius: 0.4375rem; background: none; box-shadow: inset 0 0 0 1px var(--color-line); }
+[data-style='biomimetic'] .ui-bar-fill {
+  border: 1.5px solid var(--color-accent); border-radius: 0.4375rem;
+  background:
+    radial-gradient(circle, var(--color-accent) 2px, transparent 2.75px) 0 0 / 1.25rem 100%,
+    linear-gradient(90deg, transparent calc(100% - 1.5px), var(--color-accent) 0) 0 0 / 1.25rem 100%,
+    var(--color-accent-soft);
+  animation: biomimetic-extend 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+[data-style='biomimetic'] .ui-bar-extra { border: 1.5px dashed var(--color-control); border-radius: 0.4375rem; }
+
+/* The line is a growing thread with a cell at each result. The newest one glows. */
+[data-style='biomimetic'] .ui-line svg { animation: biomimetic-extend 1.6s ease-out backwards; }
+[data-style='biomimetic'] .ui-line path { stroke-linecap: round; stroke-linejoin: round; }
+[data-style='biomimetic'] .ui-line .ui-line-area { fill: color-mix(in srgb, var(--color-accent) 11%, transparent); }
+[data-style='biomimetic'] .ui-line-point {
+  border: 1.5px solid var(--color-accent); box-shadow: 0 0 0 2px var(--color-bg);
+  background: radial-gradient(circle, var(--color-accent) 2.25px, var(--color-accent-soft) 3px);
+}
+[data-style='biomimetic'] .ui-line div:last-child > .ui-line-point {
+  width: 1.125rem; height: 1.125rem; box-shadow: 0 0 0 2px var(--color-bg), 0 0 1rem 3px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  background: radial-gradient(circle, var(--color-accent-strong) 3.5px, var(--color-accent-soft) 4.25px);
+}
+[data-style='biomimetic'] .ui-line-value { padding-bottom: var(--space-3); }
+[data-style='biomimetic'] .ui-line-target { border-top: 2px dotted var(--color-control); }
+
+@keyframes biomimetic-extend { from { clip-path: inset(-1rem 100% -1rem -1rem); } to { clip-path: inset(-1rem); } }

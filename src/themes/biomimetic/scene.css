@@ -1,0 +1,40 @@
+/* The living background. Only transform and opacity move, so scrolling and typing are not slowed.
+   Colors mix from the tokens, so "Tune colors" changes the scene too. Violet stains the nuclei. */
+[data-style='biomimetic'] .bio-water {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70rem 40rem at 85% -10%, color-mix(in srgb, var(--color-accent) 13%, var(--color-bg)), var(--color-bg));
+}
+[data-style='biomimetic'] .bio-tissue { position: absolute; right: -3rem; bottom: -3rem; }
+[data-style='biomimetic'] .bio-cell { position: absolute; width: 0; height: 0; }
+[data-style='biomimetic'] .bio-cell > span {
+  position: absolute; left: -120px; top: -120px; width: 240px; height: 240px;
+  will-change: transform; animation: biomimetic-breathe 12s ease-in-out infinite;
+}
+[data-style='biomimetic'] .is-growing .bio-cell { animation: biomimetic-grow 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+[data-style='biomimetic'] .bio-cell svg { display: block; width: 100%; height: 100%; fill: none; stroke-linejoin: round; }
+
+[data-style='biomimetic'] .bio-membrane { fill: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg)); stroke: color-mix(in srgb, var(--color-accent) 52%, var(--color-bg)); stroke-width: 2; }
+[data-style='biomimetic'] .bio-inner { stroke: color-mix(in srgb, var(--color-accent) 24%, var(--color-bg)); stroke-width: 1.5; }
+[data-style='biomimetic'] .bio-organelle { stroke: color-mix(in srgb, var(--color-accent) 30%, var(--color-bg)); stroke-width: 1.5; }
+[data-style='biomimetic'] .bio-nucleus { fill: color-mix(in srgb, #a676d6 34%, var(--color-bg)); stroke: color-mix(in srgb, #a676d6 70%, var(--color-bg)); stroke-width: 1.5; }
+[data-style='biomimetic'] .bio-nucleolus { fill: color-mix(in srgb, #a676d6 75%, var(--color-bg)); }
+[data-style='biomimetic'] .is-lit .bio-membrane { fill: color-mix(in srgb, var(--color-accent) 24%, var(--color-bg)); stroke: var(--color-accent); }
+[data-style='biomimetic'] .is-lit::before {
+  content: ''; position: absolute; inset: -20%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 24%, transparent), transparent);
+}
+
+[data-style='biomimetic'] .bio-speck {
+  position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); opacity: 0.5;
+  animation: biomimetic-drift 26s ease-in-out infinite;
+}
+
+/* Dims the scene behind the page, where text is. It stays bright in the margin beside it. */
+[data-style='biomimetic'] .bio-veil {
+  position: absolute; inset: 0 auto 0 0; width: calc(var(--size-nav) + var(--size-page) + 4rem); opacity: 0.62;
+  background: linear-gradient(90deg, var(--color-bg) calc(100% - 5rem), transparent);
+}
+
+@keyframes biomimetic-breathe { 50% { transform: scale(0.94) rotate(1.2deg); } }
+@keyframes biomimetic-grow { from { transform: scale(0); } }
+@keyframes biomimetic-drift { 50% { transform: translate(2.5rem, -5rem); opacity: 0.15; } }

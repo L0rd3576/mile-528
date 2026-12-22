@@ -9,6 +9,7 @@
     "dev": "vite",
     "preview": "vite --open /preview.html",
     "shots": "node tools/shots.mjs",
+    "scene": "node tools/scene.mjs",
     "build": "vite build",
     "app": "tauri dev",
     "installer": "tauri build",

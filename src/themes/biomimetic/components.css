@@ -1,0 +1,78 @@
+/* Sections are cells: solid inside so text stays readable, with a double membrane for an edge.
+   A page without sections, such as a question, becomes one large cell. */
+[data-style='biomimetic'] .ui-section,
+[data-style='biomimetic'] .ui-page > .ui-form,
+[data-style='biomimetic'] .ui-page:not(:has(.ui-section)) > :not(.ui-page-head) {
+  position: relative; isolation: isolate; margin-bottom: var(--space-4); padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1.5px solid var(--color-control); border-radius: 2.5rem 1.75rem 2.25rem 1.5rem / 1.75rem 2.5rem 1.5rem 2.25rem;
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 4px var(--color-bg), inset 0 0 0 5px var(--color-line);
+}
+[data-style='biomimetic'] .ui-section:nth-child(even) { border-radius: 1.75rem 2.5rem 1.5rem 2.25rem / 2.5rem 1.5rem 2.25rem 1.75rem; }
+/* Light around the cell breathes. The cell and its text do not. */
+[data-style='biomimetic'] .ui-section::before {
+  content: ''; position: absolute; inset: -1.5px; z-index: -1; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--color-accent) 26%, transparent); opacity: 0.55;
+  animation: biomimetic-glow 12s ease-in-out infinite;
+}
+[data-style='biomimetic'] .ui-section:nth-child(even)::before { animation-delay: -5s; }
+[data-style='biomimetic'] .ui-split { gap: var(--space-4); }
+@keyframes biomimetic-glow { 50% { opacity: 1; } }
+
+/* A lipid bilayer under the title and along the navigation, with one channel through it */
+[data-style='biomimetic'] .ui-page-head { position: relative; padding-bottom: calc(var(--space-5) + 38px); border: 0; }
+[data-style='biomimetic'] .ui-page-head::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 38px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-control) 45%, var(--color-line));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='38'%3E%3Ccircle cx='4.5' cy='4.5' r='4'/%3E%3Ccircle cx='4.5' cy='33.5' r='4'/%3E%3Cpath stroke='black' fill='none' d='M2.7 8q-1.4 2.6 0 5t0 5M6.3 8q-1.4 2.6 0 5t0 5M2.7 30q1.4-2.6 0-5t0-5M6.3 30q1.4-2.6 0-5t0-5'/%3E%3C/svg%3E") 0 0 / 9px 38px repeat-x;
+}
+[data-style='biomimetic'] .ui-page-head::before {
+  content: ''; position: absolute; z-index: 1; left: 8.5rem; bottom: -5px; width: 36px; height: 48px;
+  border: 1.5px solid var(--color-accent); border-radius: 14px; outline: 3px solid var(--color-bg);
+  background: linear-gradient(90deg, var(--color-accent-soft) 14px, var(--color-bg) 14px 19px, var(--color-accent-soft) 19px);
+}
+[data-style='biomimetic'] .ui-nav { padding-right: calc(var(--space-3) + 28px); }
+[data-style='biomimetic'] .ui-nav::after {
+  content: ''; position: absolute; inset: 0 -4px 0 auto; width: 38px; background: var(--color-control); opacity: 0.6; pointer-events: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='9'%3E%3Ccircle cx='4.5' cy='4.5' r='4'/%3E%3Ccircle cx='33.5' cy='4.5' r='4'/%3E%3Cpath stroke='black' fill='none' d='M8 2.7q2.6-1.4 5 0t5 0M8 6.3q2.6-1.4 5 0t5 0M30 2.7q-2.6 1.4-5 0t-5 0M30 6.3q-2.6 1.4-5 0t-5 0'/%3E%3C/svg%3E") 0 0 / 38px 9px repeat-y;
+}
+[data-style='biomimetic'] .ui-nav a[aria-current] { box-shadow: inset 0 0 0 1.5px var(--color-control); }
+
+/* Key figures float free as small round cells */
+[data-style='biomimetic'] .ui-stats { gap: var(--space-3); margin-bottom: var(--space-4); }
+[data-style='biomimetic'] .ui-stat {
+  justify-content: center; align-items: center; min-width: 9.5rem; min-height: 6.5rem; padding: var(--space-3) var(--space-5); text-align: center;
+  border: 1.5px solid var(--color-control); border-radius: 54% 46% 50% 50% / 52% 56% 44% 48%; background: var(--color-bg);
+  box-shadow: inset 0 0 0 4px var(--color-bg), inset 0 0 0 5px var(--color-line);
+}
+[data-style='biomimetic'] .ui-stat:nth-child(even) { border-radius: 47% 53% 46% 54% / 55% 48% 52% 45%; }
+
+/* Controls: light gathers at the edge and nothing changes place */
+[data-style='biomimetic'] .ui-button { transition: background var(--motion), border-color var(--motion), box-shadow var(--motion); }
+[data-style='biomimetic'] .ui-button.is-primary:enabled { box-shadow: inset 0 0 0 2px var(--color-accent), inset 0 0 0 3px var(--color-on-accent); }
+[data-style='biomimetic'] .ui-button:not(.is-text):hover:enabled { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 22%, transparent); }
+[data-style='biomimetic'] .ui-choice { margin-bottom: var(--space-2); border-width: var(--border); border-radius: var(--radius-control); }
+[data-style='biomimetic'] .ui-choice:has(:checked) { border-color: var(--color-accent); }
+[data-style='biomimetic'] .ui-choice.is-good:has(:disabled) { border-color: var(--color-good); }
+[data-style='biomimetic'] .ui-choice.is-bad:has(:disabled) { border-color: var(--color-bad); }
+[data-style='biomimetic'] .ui-table th:first-child { border-radius: 0.875rem 0 0; }
+[data-style='biomimetic'] .ui-table th:last-child { border-radius: 0 0.875rem 0 0; }
+[data-style='biomimetic'] .ui-table tbody tr:last-child td { border-bottom: 0; }
+[data-style='biomimetic'] .ui-message {
+  padding-inline: var(--space-5); border-width: 1.5px; border-style: solid;
+  border-radius: 1.75rem 1.25rem 1.5rem 1.125rem / 1.25rem 1.75rem 1.125rem 1.5rem;
+}
+[data-style='biomimetic'] .ui-message.is-plain { border-color: var(--color-control); }
+
+@media (max-width: 680px) {
+  [data-style='biomimetic'] .ui-nav { position: relative; padding: var(--space-3) var(--space-3) 2.75rem; }
+  [data-style='biomimetic'] .ui-nav::after {
+    inset: auto 0 -4px; width: auto; height: 38px;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='38'%3E%3Ccircle cx='4.5' cy='4.5' r='4'/%3E%3Ccircle cx='4.5' cy='33.5' r='4'/%3E%3Cpath stroke='black' fill='none' d='M2.7 8q-1.4 2.6 0 5t0 5M6.3 8q-1.4 2.6 0 5t0 5M2.7 30q1.4-2.6 0-5t0-5M6.3 30q1.4-2.6 0-5t0-5'/%3E%3C/svg%3E") 0 0 / 9px 38px repeat-x;
+  }
+  [data-style='biomimetic'] .ui-section,
+  [data-style='biomimetic'] .ui-page > .ui-form,
+  [data-style='biomimetic'] .ui-page:not(:has(.ui-section)) > :not(.ui-page-head) { padding-inline: var(--space-4); }
+  [data-style='biomimetic'] .ui-stats { gap: var(--space-2); }
+  [data-style='biomimetic'] .ui-stat { flex: 1; min-width: 6.5rem; padding-inline: var(--space-3); }
+}
