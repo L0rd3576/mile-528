@@ -32,6 +32,41 @@ export function lastWeek(now: string): Week {
   return { start: addDays(now, -sinceMonday - 7), end: addDays(now, -sinceMonday - 1) };
 }
 
+/** What is wrong with a start and end, if anything. With `now`, neither may lie after it. */
+export function rangeProblems(start: string, end: string, now?: string): { start?: string; end?: string } {
+  const problem = (d: string) => {
+    if (d && !isDate(d)) return 'Give at least a four-digit year, or clear this date.';
+    return d && now && firstDay(d) > now ? 'This is in the future.' : undefined;
+  };
+  const found = { start: problem(start), end: problem(end) };
+  if (!found.start && !found.end && start && end && lastDay(end) < firstDay(start)) found.end = 'This is before the start.';
+  return found;
+}
+
+/** A stretch of time. `going` means it has not ended yet. */
+export type Span = { start: string | null; end: string | null; going?: boolean };
+/** Days to draw. A rough piece only says the time lies somewhere inside it. */
+export type Piece = { from: string; to: string; rough: boolean };
+
+/** What is known about a span, as pieces to draw. Only a year without a month counts as rough. An unknown end is never made up. */
+export function pieces({ start, end, going }: Span, now: string): Piece[] {
+  const whole = (d: string): Piece[] => [{ from: firstDay(d), to: lastDay(d), rough: d.length === 4 }];
+  const until = end ?? (going ? now : null);
+  const one = start ?? end;
+  if (!one) return [];
+  if (!start || !until || start === until || lastDay(until) < firstDay(start)) return whole(one);
+  const [from, to] = [firstDay(start), lastDay(until)];
+  // The first and last day it surely covers.
+  const sureFrom = start.length === 4 ? lastDay(start) : from;
+  const sureTo = until.length === 4 ? firstDay(until) : to;
+  if (sureFrom >= sureTo) return [{ from, to, rough: true }];
+  return [{ from, to: sureFrom, rough: true }, { from: sureFrom, to: sureTo, rough: false }, { from: sureTo, to, rough: true }]
+    .filter((p) => !p.rough || p.from < p.to);
+}
+
+/** "Jan 2027 to Apr 2027", or one date. */
+export const showRange = (start: string, end: string | null) => (end && end !== start ? `${showDate(start)} to ${showDate(end)}` : showDate(start));
+
 export function showDate(date: string) {
   const parts = date.split('-').length;
   return new Intl.DateTimeFormat('en-US', {

@@ -1,0 +1,23 @@
+{
+  "amcas": {
+    "name": "AMCAS",
+    "source": "https://students-residents.aamc.org/media/18811/download",
+    "checked": "2026-12-21",
+    "cycles": [{ "entry": 2027, "dates": { "opens": "2026-05-05", "submit": "2026-05-28", "sent": "2026-06-26" } }]
+  },
+  "aacomas": {
+    "name": "AACOMAS",
+    "source": "https://www.aacom.org/become-a-doctor/apply-to-medical-school",
+    "checked": "2026-12-21",
+    "cycles": [{ "entry": 2027, "dates": { "opens": "2026-05-04" } }]
+  },
+  "mcat": {
+    "name": "MCAT",
+    "source": null,
+    "sourceNote": "From the S6 brief, which names no page.",
+    "checked": "2026-12-21",
+    "testMonths": ["01", "09"],
+    "scoreDays": [30, 35],
+    "scoreYears": [2, 3]
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "mcat-early", "kind": "mcat", "title": "MCAT, earlier window",
+    "why": "Leaves the summer to study, and time to take it again before you apply. Scores take {scoreDays} days.",
+    "start": { "years": -2, "month": "08" }, "end": { "years": -2, "month": "09" }, "onlyAhead": true
+  },
+  {
+    "id": "mcat-late", "kind": "mcat", "title": "MCAT, final window",
+    "why": "Scores take {scoreDays} days, so a test by April is scored around the time you can submit, and a retake is still possible.",
+    "start": { "years": -1, "month": "01" }, "end": { "years": -1, "month": "04" }
+  },
+  {
+    "id": "letters", "kind": "application", "title": "Ask for recommendation letters",
+    "why": "Gives your writers about two months or more before you can submit.",
+    "start": { "years": -1, "month": "01" }, "end": { "years": -1, "month": "03" }
+  },
+  {
+    "id": "writing", "kind": "application", "title": "Draft your personal statement and activities",
+    "why": "The first application asks for both, and good drafts take several rounds.",
+    "start": { "years": -1, "month": "02" }, "end": { "years": -1, "month": "04" }
+  },
+  {
+    "id": "aacomas-opens", "kind": "application", "title": "AACOMAS opens (DO schools)",
+    "why": "You can submit from this day, and schools receive applications from then on. Remove this if you are not applying to DO schools.",
+    "official": { "service": "aacomas", "date": "opens" }
+  },
+  {
+    "id": "amcas-opens", "kind": "application", "title": "AMCAS opens (MD schools)",
+    "why": "You can start filling it in. Submitting comes later.",
+    "official": { "service": "amcas", "date": "opens" }
+  },
+  {
+    "id": "amcas-submit", "kind": "application", "title": "First day to submit AMCAS",
+    "why": "Many schools offer places as applications arrive, so early helps, but only once yours is ready.",
+    "official": { "service": "amcas", "date": "submit" }
+  },
+  {
+    "id": "amcas-sent", "kind": "application", "title": "AMCAS first sends applications to schools",
+    "why": "Applications that are finished and checked by then go out in the first batch.",
+    "official": { "service": "amcas", "date": "sent" }
+  },
+  {
+    "id": "secondaries", "kind": "application", "title": "Secondary essays",
+    "why": "Schools send their own questions after they get your application. Keep time free to answer them.",
+    "start": { "years": -1, "month": "07" }, "end": { "years": -1, "month": "08" }
+  },
+  {
+    "id": "interviews", "kind": "application", "title": "Interviews",
+    "why": "Most take place in these months. Each school sets its own dates.",
+    "start": { "years": -1, "month": "09" }, "end": { "years": 0, "month": "02" }
+  },
+  {
+    "id": "entry", "kind": "school", "title": "Start medical school",
+    "why": "Most schools start in July or August.",
+    "start": { "years": 0, "month": "07" }, "end": { "years": 0, "month": "08" }
+  }
+]

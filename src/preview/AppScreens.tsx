@@ -3,8 +3,10 @@ import { Settings } from '../app/Settings';
 import type { BackupFile, DataStatus, SecondFolder } from '../core/data';
 import type { ListedModule } from '../core/module';
 import experiences, { CardView } from '../modules/experiences';
+import timeline, { CardView as TimelineCard } from '../modules/timeline';
 import { Section, Stats } from '../ui';
 import { actions, sampleLog } from './Experiences';
+import { sampleTimeline } from './Timeline';
 
 const backup = (madeAt: string, kind: BackupFile['kind'] = 'daily'): BackupFile => ({ name: madeAt, madeAt, kind });
 const offer = backup('2026-12-19T14:11:00Z');
@@ -26,6 +28,11 @@ const modules = (hasData: boolean, open?: string):ListedModule[] => [
     id: 'experiences', name: 'Experiences', Page: () => null, hasData: async () => hasData,
     start: experiences.start,
     cards: [() => <CardView log={sampleLog} actions={actions} open={open} />],
+  },
+  {
+    id: 'timeline', name: 'Timeline', Page: () => null, hasData: async () => hasData,
+    start: timeline.start,
+    cards: [() => <TimelineCard data={sampleTimeline} />],
   },
   {
     id: 'mcat', name: 'MCAT', Page: () => null, hasData: async () => hasData,

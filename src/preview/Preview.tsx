@@ -7,7 +7,7 @@ import { Components } from './Components';
 import { EXPERIENCES } from './Experiences';
 import { Mcat } from './Mcat';
 import './preview.css';
-import { Timeline } from './Timeline';
+import { TIMELINE } from './Timeline';
 import { Compare, Tune } from './Workbench';
 
 const SCREENS = {
@@ -21,7 +21,7 @@ const SCREENS = {
   'mcat-question': <Mcat key="question" start="question" />,
   'mcat-answered': <Mcat key="answered" start="answered" />,
   ...EXPERIENCES,
-  timeline: <Timeline />,
+  ...TIMELINE,
   components: <Components />,
   settings: <SettingsSample key="settings" />,
   'settings-problem': <SettingsSample key="problem" broken />,

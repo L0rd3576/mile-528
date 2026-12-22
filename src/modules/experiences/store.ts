@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { records } from '../../core/data';
-import type { ExperienceFields, HoursFields, Log, PeriodFields } from './log';
+import { dated, type ExperienceFields, type HoursFields, type Log, type PeriodFields } from './log';
 
 type Fields = { experiences: ExperienceFields; periods: PeriodFields; hours: HoursFields };
 type Table = keyof Fields;
@@ -27,6 +27,8 @@ async function readLog(): Promise<Log> {
   const belongs = (r: PeriodFields) => kept.has(r.experience_id);
   return { experiences, periods: periods.filter(belongs), hours: hours.filter(belongs) };
 }
+
+export const readDated = async () => dated(await readLog());
 
 export function useLog() {
   const [log, setLog] = useState<Log | null>(null);

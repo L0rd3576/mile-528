@@ -4,46 +4,8 @@ export const TODAY = '2026-12-21';
 const at = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const format = (iso: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(at(iso));
 export const day = (iso: string) => format(iso, { month: 'short', day: 'numeric' });
-export const month = (iso: string) => format(iso, { month: 'short', year: 'numeric' });
 export const longDay = (iso: string) => format(iso, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 export const daysBetween = (a: string, b: string) => Math.round((at(b).getTime() - at(a).getTime()) / 86_400_000);
-
-export type Experience = { id: string; role: string; place: string; type: string; start: string; end?: string; done: number; planned: number };
-export const experiences: Experience[] = [
-  { id: 'scribe', role: 'Medical scribe', place: 'Lakeside Family Clinic', type: 'Clinical work', start: '2026-06-08', done: 312, planned: 200 },
-  { id: 'lab', role: 'Research assistant', place: 'Okafor Lab, cell biology', type: 'Research', start: '2026-01-20', done: 264, planned: 180 },
-  { id: 'ed', role: 'Emergency department volunteer', place: 'Mercy Hospital', type: 'Clinical volunteering', start: '2025-09-13', done: 148, planned: 60 },
-  { id: 'pantry', role: 'Shift lead', place: 'Eastside Food Pantry', type: 'Community service', start: '2024-10-05', done: 121, planned: 30 },
-  { id: 'tutor', role: 'Organic chemistry tutor', place: 'Campus Learning Center', type: 'Teaching', start: '2026-01-26', done: 86, planned: 40 },
-  { id: 'shadow', role: 'Cardiology shadowing', place: 'Dr. Lena Ortiz', type: 'Shadowing', start: '2026-05-18', end: '2026-07-24', done: 32, planned: 0 },
-];
-
-export type Event = { label: string; note: string; start: string; end?: string };
-export const events: { group: string; items: Event[] }[] = [
-  {
-    group: 'MCAT',
-    items: [
-      { label: 'Study', note: 'Sep 2026 to Apr 2027', start: '2026-09-14', end: '2027-04-16' },
-      { label: 'Exam', note: 'Apr 17, 2027', start: '2027-04-17' },
-    ],
-  },
-  {
-    group: 'Application',
-    items: [
-      { label: 'Ask for letters', note: 'Feb 2027', start: '2027-02-01' },
-      { label: 'Submit primary', note: 'Jun 2027', start: '2027-06-01' },
-      { label: 'Secondary essays', note: 'Jul to Aug 2027', start: '2027-07-01', end: '2027-08-31' },
-      { label: 'Interviews', note: 'Sep 2027 to Feb 2028', start: '2027-09-01', end: '2028-02-28' },
-    ],
-  },
-];
-
-export const terms: { name: string; status: string; courses: [name: string, credits: number, grade?: string][] }[] = [
-  { name: 'Fall 2026', status: 'Finished', courses: [['Biochemistry I', 3, 'A'], ['Physics II', 4, 'B+'], ['Physics II lab', 1, 'A'], ['Medical ethics', 3, 'A-']] },
-  { name: 'Spring 2027', status: 'Next', courses: [['Biochemistry II', 3], ['Statistics', 3], ['Sociology of health', 3], ['Research credit', 2]] },
-  { name: 'Fall 2027', status: 'Planned', courses: [['Human physiology', 4], ['Genetics', 3], ['Spanish III', 3]] },
-  { name: 'Spring 2028', status: 'Planned', courses: [['Immunology', 3], ['Senior thesis', 4], ['Art history', 3]] },
-];
 
 export const exam = { date: '2027-04-17', target: 514 };
 export const tests = [

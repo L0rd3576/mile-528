@@ -1,6 +1,8 @@
 // What an experience is, and every calculation on it. No screens and no database here.
 import type { Saved } from '../../core/data';
-import { firstDay, isDate, lastDay, showDate, today, type Week } from '../../core/dates';
+import { firstDay, lastDay, showDate, today, type Span, type Week } from '../../core/dates';
+import type { Dated } from '../../core/module';
+import { href } from '../../core/navigation';
 import guides from './guides.json';
 import typeList from './types.json';
 
@@ -109,17 +111,6 @@ export function readHours(text: string) {
   return t && /^(\d+|\d{1,3}(,\d{3})+)?(\.\d+)?$/.test(t) ? Number(t.replaceAll(',', '')) : NaN;
 }
 
-/** What is wrong with a start and end, if anything. With `now`, neither may lie after it. */
-export function rangeProblems(start: string, end: string, now?: string): { start?: string; end?: string } {
-  const problem = (d: string) => {
-    if (d && !isDate(d)) return 'Give at least a four-digit year, or clear this date.';
-    return d && now && firstDay(d) > now ? 'This is in the future.' : undefined;
-  };
-  const found = { start: problem(start), end: problem(end) };
-  if (!found.start && !found.end && start && end && lastDay(end) < firstDay(start)) found.end = 'This is before the start.';
-  return found;
-}
-
 const order = (p: PeriodFields) => (p.start_on ? firstDay(p.start_on) : p.end_on ? firstDay(p.end_on) : '');
 export const inOrder = <T extends PeriodFields>(all: T[]) => [...all].sort((a, b) => order(a).localeCompare(order(b)));
 
@@ -128,6 +119,21 @@ export function hoursWhen({ kind, start_on: start, end_on: end }: HoursFields) {
   if (start && end && start !== end) return `${showDate(start)} to ${showDate(end)}`;
   if (end && !start) return `${kind === 'planned' ? 'By' : 'Until'} ${showDate(end)}`;
   return start ? showDate(start) : kind === 'planned' ? 'No date set' : 'Date unknown';
+}
+
+/** What the timeline shows, the earliest first and unknown dates last. */
+export function dated(log: Log): Dated[] {
+  const all = log.experiences.map((e) => {
+    const periods = periodTexts(e.status, log.periods.filter((p) => p.experience_id === e.id));
+    const received = e.received_on;
+    const texts = periods.map((p) => p.text);
+    if (received) texts.push(`${typeOf(e.type).received ?? 'Date received'}: ${showDate(received)}`);
+    const spans: Span[] = periods.map(({ period: p }, i) => ({ start: p.start_on, end: p.end_on, going: e.status === 'current' && i === periods.length - 1 }));
+    if (received) spans.push({ start: received, end: null });
+    const first = spans.flatMap((s) => s.start ?? s.end ?? []).map(firstDay).sort()[0] ?? '9999';
+    return { first, item: { id: e.id, title: e.title, text: texts.join('; ') || 'Dates unknown', href: href('experiences', e.id), spans } };
+  });
+  return all.sort((a, b) => a.first.localeCompare(b.first)).map((x) => x.item);
 }
 
 /** Each stretch of an experience in words, oldest first. Only the last one can still be going. */

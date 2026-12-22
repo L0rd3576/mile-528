@@ -1,5 +1,20 @@
 import { expect, test } from 'vitest';
-import { firstDay, isDate, lastDay, lastWeek, showDate, today } from './dates';
+import { firstDay, isDate, lastDay, lastWeek, pieces, showDate, today } from './dates';
+
+test('a span is drawn only as far as it is known', () => {
+  const now = '2026-12-22';
+  const drawn = (start: string | null, end: string | null, going = false) => pieces({ start, end, going }, now).map((p) => `${p.from} ${p.to}${p.rough ? ' rough' : ''}`);
+  expect(drawn(null, null, true)).toEqual([]);
+  expect(drawn('2025', null)).toEqual(['2025-01-01 2025-12-31 rough']);
+  expect(drawn(null, '2025-05')).toEqual(['2025-05-01 2025-05-31']);
+  expect(drawn('2025-06', null, true)).toEqual(['2025-06-01 2026-12-22']);
+  expect(drawn('2024', '2026-03')).toEqual(['2024-01-01 2024-12-31 rough', '2024-12-31 2026-03-31']);
+  expect(drawn('2024-05', '2026')).toEqual(['2024-05-01 2026-01-01', '2026-01-01 2026-12-31 rough']);
+  expect(drawn('2025', '2026')).toEqual(['2025-01-01 2025-12-31 rough', '2025-12-31 2026-01-01', '2026-01-01 2026-12-31 rough']);
+  expect(drawn('2026', null, true)).toEqual(['2026-01-01 2026-12-22 rough']);
+  // Starts in the future although it is called current.
+  expect(drawn('2027-02', null, true)).toEqual(['2027-02-01 2027-02-28']);
+});
 
 test('last week is the Monday to Sunday before this one, across months, years and clock changes', () => {
   const cases = {

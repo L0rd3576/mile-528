@@ -6,7 +6,7 @@ import { loadSettings } from '../core/settings';
 import { StyleRoot } from '../themes';
 import { Shell } from '../ui';
 import { Home } from './Home';
-import { modules } from './modules';
+import { dated, modules } from './modules';
 import { Settings, useLook } from './Settings';
 
 const HOUR = 60 * 60 * 1000;
@@ -60,7 +60,7 @@ export function App() {
             {modules.map((m) => m.Settings && <m.Settings key={`${m.id}.${version}`} />)}
           </Settings>
         ) : open ? (
-          <open.Page key={`${open.id}.${version}`} path={path} />
+          <open.Page key={`${open.id}.${version}`} path={path} dated={dated} />
         ) : (
           <Home key={version} {...shared} modules={modules} />
         )}

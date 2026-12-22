@@ -8,7 +8,7 @@ import { ExperienceForm } from './forms';
 import { List } from './List';
 import { showHours, totals, type Log } from './log';
 import { QuickLog, WeeklySetting, WeekPrompt } from './QuickLog';
-import { hasData, useLog, type Actions } from './store';
+import { hasData, readDated, useLog, type Actions } from './store';
 import { Week } from './Week';
 
 /** Addresses: nothing for the list, `new`, `week`, an id, and an id with `edit`. */
@@ -96,5 +96,6 @@ const module: Module = {
     action: 'Open experiences',
   },
   hasData,
+  dated: readDated,
 };
 export default module;

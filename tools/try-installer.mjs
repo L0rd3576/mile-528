@@ -176,6 +176,22 @@ try {
     expect('quick log message', await shows('Saved for Try barista'), true);
     expect('hours after the quick log', await shownHours(page), '43.5');
     console.log('hours logged from home with the keyboard only');
+
+    await page.evaluate("location.hash = '#/timeline'");
+    expect('timeline setup', await shows('Last term before you graduate'), true);
+    await page.evaluate(`(() => {
+      const last = [...document.querySelectorAll('select')].find((s) => s.options[0]?.text === 'Pick a term');
+      last.value = last.options[last.options.length - 1].value;
+      last.dispatchEvent(new Event('change', { bubbles: true }));
+    })()`);
+    expect('what follows from the setup', await shows('You would apply in summer'), true);
+    await page.evaluate("document.querySelector('button[type=submit]').click()");
+    expect('suggestions', await shows('First day to submit AMCAS'), true);
+    expect('experiences on the timeline', await shows('Try barista'), true);
+    await page.evaluate(`document.querySelector('[aria-label="Remove Interviews"]').click()`);
+    expect('removed suggestion', await shows('Removed Interviews'), true);
+    expect('saved timeline', [(await call(page, 'list_records', { table: 'timeline_plans' })).length, (await call(page, 'list_records', { table: 'timeline_events' })).length].join(), '1,1');
+    console.log('timeline set up, with experiences on it, and a suggestion removed');
   });
   if (!existsSync(path.join(dataDir, 'data', 'user.db'))) throw new Error('the data was not saved in the temporary folder');
   console.log('data saved, backed up, restored, and still there after a restart');

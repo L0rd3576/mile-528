@@ -1,0 +1,30 @@
+[
+  {
+    "id": "semester",
+    "name": "Semesters",
+    "terms": [
+      { "id": "spring", "name": "Spring", "short": "Spr", "start": "01", "end": "05" },
+      { "id": "summer", "name": "Summer", "short": "Sum", "start": "06", "end": "08", "optional": true },
+      { "id": "fall", "name": "Fall", "short": "Fall", "start": "08", "end": "12" }
+    ]
+  },
+  {
+    "id": "quarter",
+    "name": "Quarters",
+    "terms": [
+      { "id": "winter", "name": "Winter", "short": "Win", "start": "01", "end": "03" },
+      { "id": "spring", "name": "Spring", "short": "Spr", "start": "04", "end": "06" },
+      { "id": "summer", "name": "Summer", "short": "Sum", "start": "07", "end": "08", "optional": true },
+      { "id": "fall", "name": "Fall", "short": "Fall", "start": "09", "end": "12" }
+    ]
+  },
+  {
+    "id": "trimester",
+    "name": "Trimesters",
+    "terms": [
+      { "id": "winter", "name": "Winter", "short": "Win", "start": "01", "end": "04" },
+      { "id": "spring", "name": "Spring/summer", "short": "Spr", "start": "05", "end": "08" },
+      { "id": "fall", "name": "Fall", "short": "Fall", "start": "09", "end": "12" }
+    ]
+  }
+]

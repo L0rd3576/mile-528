@@ -82,3 +82,9 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D79 Quick log reuses the full hours form, and home lists the five experiences logged last with Alt+1 to Alt+5: any of them takes three actions, which a picker inside the form would not allow.
 - D80 The app is named MILE 528, user's choice. The internal identifier, package name and folder stay `premed`, so saved data is not lost (D19). Similar names exist (Route 528, Aim528, 528 AI): check again before any public release.
 - D81 `run-step.mjs --continue` starts on uncommitted work: a usage limit can stop a step halfway, and its files are worth keeping.
+- D82 Expected application dates show only the month, from the newest published year: the official days we have are for entry in 2027, whose applications already began, so an exact day for a later year would look official. (Objection raised in S6.)
+- D83 Untouched suggestions are calculated, not saved. Only changed or removed ones are saved, under the suggestion's id: a new setup can move the rest and can never overwrite the user's.
+- D84 After a last term that ends in July or later, no gap year means starting the next summer: medical schools start in July or August.
+- D85 Modules offer dated things through `dated` in the module contract, and the app passes them to every page: the timeline shows experiences without importing them.
+- D86 The timeline dashes years without a month, draws nothing for unknown dates, and never draws an unknown end: a guessed bar would look known.
+- D87 The MCAT score warning counts to the start of medical school and appears after two years, the shortest common limit: some schools count to the application instead, so it says to check.

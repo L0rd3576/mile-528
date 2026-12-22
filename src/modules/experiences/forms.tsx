@@ -1,7 +1,7 @@
-import { useId, useRef, useState, type ReactNode, type SubmitEvent } from 'react';
-import { firstDay, today } from '../../core/dates';
-import { Button, CheckField, DateField, Message, Segments, SelectField, TextArea, TextField } from '../../ui';
-import { rangeProblems, readHours, STATUSES, typeOf, TYPES, type Experience, type Hours, type Log, type Period, type Status } from './log';
+import { useId, useRef, useState } from 'react';
+import { firstDay, rangeProblems, today } from '../../core/dates';
+import { CheckField, DateField, Form, hasProblem, Segments, SelectField, TextArea, TextField } from '../../ui';
+import { readHours, STATUSES, typeOf, TYPES, type Experience, type Hours, type Log, type Period, type Status } from './log';
 import type { Actions } from './store';
 
 const PRIVACY = 'Leave out names, dates of birth and anything else that could identify a patient.';
@@ -9,37 +9,8 @@ export const NOT_HOURS = 'Enter hours as a number, such as 40 or 7.5.';
 const MOST = 99_999;
 
 const text = (value: string) => value.trim() || null;
-export const hasProblem = (problems: Record<string, string | undefined>) => Object.values(problems).some(Boolean);
 
 type FormProps = { save: Actions['save']; onDone: (id: string) => void; onCancel: () => void };
-
-/** Saves once at a time, and keeps what was typed when saving fails. */
-export function Form({ submit, action, onCancel, children }: { submit: () => Promise<void> | void; action: string; onCancel: () => void; children: ReactNode }) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const run = async (e: SubmitEvent) => {
-    e.preventDefault();
-    if (busy) return;
-    setBusy(true);
-    setError('');
-    try {
-      await submit();
-    } catch (reason) {
-      setError(String(reason));
-    }
-    setBusy(false);
-  };
-  return (
-    <form className="ui-form" noValidate onSubmit={run}>
-      {children}
-      <div className="ui-form-actions">
-        <Button kind="primary" type="submit" disabled={busy}>{action}</Button>
-        <Button kind="text" onClick={onCancel}>Cancel</Button>
-      </div>
-      {error && <div className="ui-form-actions"><Message tone="bad" title="This was not saved">{error} What you typed is still here. Try again.</Message></div>}
-    </form>
-  );
-}
 
 /** Adds an experience, or changes the details of one. Only the type and the name are needed. */
 export function ExperienceForm({ log, experience, save, onDone, onCancel }: FormProps & { log: Log; experience?: Experience }) {

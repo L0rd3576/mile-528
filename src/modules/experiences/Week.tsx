@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { lastWeek, showDate, today } from '../../core/dates';
 import { go } from '../../core/navigation';
-import { Button, CheckField, Message, Page, TextField } from '../../ui';
-import { Form, hasProblem, NOT_HOURS } from './forms';
+import { Button, CheckField, Form, hasProblem, Message, Page, TextField } from '../../ui';
+import { NOT_HOURS } from './forms';
 import { activeIn, hoursText, readHours, weekHours, type Log } from './log';
 import { useWeekly } from './QuickLog';
 import type { Actions } from './store';

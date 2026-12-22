@@ -341,6 +341,33 @@ fn experiences_survive_restart_export_and_restore() {
     assert_eq!(records::list(s.conn().unwrap(), "experiences").unwrap().len(), 2, "a delete can still be undone");
 }
 
+#[test]
+fn a_timeline_survives_restart_and_refuses_half_a_plan() {
+    let p = Place::new();
+    let s = p.open(MIGRATIONS);
+    let student = json!({ "id": "plan", "graduated": 0, "calendar": "quarter", "current_term": "2026-fall", "graduation_term": "2028-spring", "gap_years": 1 });
+    save(&s, "timeline_plans", student).unwrap();
+    // Changing the answers replaces them, and never adds a second plan.
+    let graduate = json!({ "id": "plan", "graduated": 1, "calendar": null, "current_term": null, "graduation_term": null, "gap_years": null, "graduated_on": "2024", "entry_year": 2028 });
+    save(&s, "timeline_plans", graduate).unwrap();
+    save(&s, "timeline_events", json!({ "id": "mcat-late", "kind": "mcat", "title": "MCAT", "start_on": "2027-03-13", "hidden": 0 })).unwrap();
+    save(&s, "timeline_events", json!({ "id": "letters", "kind": "application", "title": "Letters", "hidden": 1 })).unwrap();
+    for (table, bad) in [
+        ("timeline_plans", json!({ "graduated": 0, "calendar": "quarter" })),
+        ("timeline_plans", json!({ "graduated": 1 })),
+        ("timeline_events", json!({ "kind": "mcat", "title": "x" })),
+        ("timeline_events", json!({ "kind": "mcat", "title": "x", "start_on": "spring" })),
+        ("timeline_events", json!({ "kind": "party", "title": "x", "start_on": "2027" })),
+    ] {
+        assert!(save(&s, table, bad.clone()).is_err(), "{bad}");
+    }
+    let before = contents(s.conn().unwrap());
+    drop(s);
+    let s = p.open(MIGRATIONS);
+    assert_eq!(contents(s.conn().unwrap()), before);
+    assert_eq!(records::list(s.conn().unwrap(), "timeline_plans").unwrap().len(), 1);
+}
+
 fn names(folder: &Path) -> Vec<String> {
     let mut all: Vec<String> = fs::read_dir(folder).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
     all.sort();

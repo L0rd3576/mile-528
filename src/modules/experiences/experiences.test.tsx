@@ -1,12 +1,12 @@
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { lastWeek } from '../../core/dates';
+import { lastWeek, rangeProblems } from '../../core/dates';
 import { useAddress } from '../../core/navigation';
 import { loadSettings } from '../../core/settings';
 import module from '.';
 import guides from './guides.json';
-import { categories, periodTexts, rangeProblems, readHours, totals, typeOf, TYPES, weekHours, type Hours, type HoursFields, type Period } from './log';
+import { categories, periodTexts, readHours, totals, typeOf, TYPES, weekHours, type Hours, type HoursFields, type Period } from './log';
 
 type Row = Record<string, unknown> & { id: string; deleted_at: string | null };
 /** Stands in for the database, and outlives the screens, so a test can restart them. */
@@ -40,7 +40,7 @@ afterEach(() => {
   location.hash = '';
 });
 
-const App = () => <module.Page path={useAddress().slice(1)} />;
+const App = () => <module.Page path={useAddress().slice(1)} dated={async () => []} />;
 const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 5)); });
 async function open(...path: string[]) {
   cleanup();
@@ -108,6 +108,21 @@ describe('calculations', () => {
     const texts = (...all: Period[]) => periodTexts('current', all).map((t) => t.text);
     expect(texts(p('2026-05', null), p('2024', null), p(null, null))).toEqual(['Dates unknown', '2024, end unknown', 'May 2026 to now']);
   });
+});
+
+test('the timeline gets every experience with its dates as they are known', async () => {
+  const row = (id: string, more: object) => ({ id, created_at: id, updated_at: id, deleted_at: null, ...more });
+  db.experiences = [
+    row('a', { type: 'research', title: 'Lab', status: 'current' }),
+    row('b', { type: 'work', title: 'Barista', status: 'finished' }),
+    row('c', { type: 'award', title: 'Prize', status: 'finished', received_on: '2024' }),
+  ];
+  db.experience_periods = [row('p', { experience_id: 'a', start_on: '2025-06', end_on: null })];
+  expect((await module.dated!()).map((d) => [d.title, d.text, d.spans])).toEqual([
+    ['Prize', 'Date received: 2024', [{ start: '2024', end: null }]],
+    ['Lab', 'Jun 2025 to now', [{ start: '2025-06', end: null, going: true }]],
+    ['Barista', 'Dates unknown', []],
+  ]);
 });
 
 describe('types and application categories', () => {
