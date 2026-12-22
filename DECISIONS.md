@@ -80,3 +80,5 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D77 A week runs Monday to Sunday, and home asks only about the last one that is over: weekend shifts stay together, and the dates are always shown.
 - D78 Weekly hours are saved as one total per experience with the week's first and last day, not split over days: guessed days would look known. They count as exact unless the user ticks estimate.
 - D79 Quick log reuses the full hours form, and home lists the five experiences logged last with Alt+1 to Alt+5: any of them takes three actions, which a picker inside the form would not allow.
+- D80 The app is named MILE 528, user's choice. The internal identifier, package name and folder stay `premed`, so saved data is not lost (D19). Similar names exist (Route 528, Aim528, 528 AI): check again before any public release.
+- D81 `run-step.mjs --continue` starts on uncommitted work: a usage limit can stop a step halfway, and its files are worth keeping.

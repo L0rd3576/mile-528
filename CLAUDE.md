@@ -1,4 +1,4 @@
-# Premed App - rules for coding sessions
+# MILE 528 - rules for coding sessions
 Model: `claude-opus-5-6` for all work. One step per session.
 
 ## Start

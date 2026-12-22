@@ -115,7 +115,9 @@ try {
     console.log('no older installer to update from');
   }
   if (!noInstall) install(installer, productName);
-  if (!noInstall && previous && previous.name !== productName && existsSync(exeOf(previous.name))) throw new Error(`the app is still installed as ${previous.name} too`);
+  // The old uninstaller keeps working for a moment after the installer returns.
+  const renamed = !noInstall && previous && previous.name !== productName;
+  if (renamed && !(await until(() => !existsSync(exeOf(previous.name)), { ms: 20_000 }))) throw new Error(`the app is still installed as ${previous.name} too`);
   if (noInstall || !previous) await withApp(saveStyle);
   mkdirSync(path.join(dataDir, 'backups'), { recursive: true });
   writeFileSync(path.join(dataDir, 'backups', 'second-folder.txt'), noFolder);

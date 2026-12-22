@@ -1,9 +1,10 @@
-# Premed App - Design (working title)
+# MILE 528 - Design
 
 Status: design settled for the first release. No code yet. Later sections supersede earlier ones and say so.
 Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN] = needs an answer.
 
 ## 1. Purpose
+- [DECIDED] The name is MILE 528: a long road, and 528 is the top MCAT score. Written in capitals. Plain line under it where space allows: "MCAT prep and med school planning".
 - [DECIDED] One place for a premed to study for the MCAT, document experiences, and plan undergrad through application.
 - [DECIDED] For the user, maybe given free to friends later. Never sold.
 - [DECIDED] Clean, pleasing front end. Quality over speed; there is no deadline.
@@ -187,7 +188,6 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 See IMPLEMENTATION.md.
 
 ## 10. Open questions (none block step S0)
-- [OPEN] App name.
 - [OPEN] Which styles come after Light, Dark and Biomimetic.
 - [OPEN] How sync works between devices.
 

@@ -1,5 +1,6 @@
 // Runs one step in a fresh Claude Code session, then checks the result independently.
-// Usage: node tools/run-step.mjs S0 [--dry-run]
+// Usage: node tools/run-step.mjs S0 [--dry-run] [--continue]
+// --continue: an earlier session was cut off and its uncommitted files are still here.
 import { execFileSync, spawn } from 'node:child_process';
 import { createWriteStream, mkdirSync, readFileSync } from 'node:fs';
 import { makeBrief } from './brief.mjs';
@@ -17,7 +18,8 @@ let brief;
 try {
   brief = makeBrief(id, readFileSync('IMPLEMENTATION.md', 'utf8'), readFileSync('DESIGN.md', 'utf8'));
 } catch (e) { stop(e.message); }
-const prompt = `Complete step ${id} only, following CLAUDE.md. The brief is below, so do not run brief.mjs.
+const resume = process.argv.includes('--continue');
+const prompt = `Complete step ${id} only, following CLAUDE.md. The brief is below, so do not run brief.mjs.${resume ? '\nAn earlier session was cut off. Its uncommitted files are unfinished and unchecked: review them with git status, then keep, fix or replace them.' : ''}
 If you must ask the user something, write it under Concerns in PROGRESS.md, do not commit, and end.
 
 ${brief}`;
@@ -27,7 +29,7 @@ if (process.argv.includes('--dry-run')) {
   console.log(`claude ${args.join(' ')}\n\n${prompt}`);
   process.exit(0);
 }
-if (git('status', '--porcelain')) stop('uncommitted changes, commit or stash them first');
+if (!resume && git('status', '--porcelain')) stop('uncommitted changes, commit or stash them first');
 
 const before = git('rev-parse', 'HEAD');
 mkdirSync('.logs', { recursive: true });

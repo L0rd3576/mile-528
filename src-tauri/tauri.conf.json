@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Premed App",
+  "productName": "MILE 528",
   "version": "../package.json",
   "identifier": "app.premed.desktop",
   "build": {
