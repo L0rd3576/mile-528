@@ -17,3 +17,5 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D14 User is the only tester for now: recommend one or two premed friends before S24 ships.
 - D15 Replaces D14's timing: outside testers join once the app is polished and usable. User's choice.
 - D16 MCAT is the long-term priority; its known content gaps are handled later, but the question format supports passages from S8 because stored history is hard to change.
+- D17 Knowledge library plus plug-in study activities, not a giant question list: one checked concept serves many formats, and fixing it fixes them all.
+- D18 Passage reasoning and CARS stay hand-written and reviewed: templates cannot make them well.

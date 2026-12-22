@@ -55,10 +55,16 @@ Step ids never change. Insert new work as `S4b`.
 - Done when: User rates 20 questions and chooses: use, use only for basics, or drop. No app code depends on it yet.
 - Not included: Bulk import.
 
-### S8 - MCAT: one complete topic
-- Read: 5.1, 5.3, 5.5
-- Build: Topic list, content pack format and validator, one lesson, questions with confidence, attempt history, simple review queue.
-- Done when: A lucky guess returns early. Bad packs are rejected with a clear message. A sample passage set with a figure and a CARS-style passage both load and save attempts without format changes.
+### S8 - Knowledge library: one complete topic
+- Read: 5.1, 5.5, 5.9
+- Build: Topic list, concept types and links, content pack format and validator, one full topic of sourced concepts, a reader for it.
+- Done when: Bad packs, missing sources and broken links are rejected with a clear message. The topic uses at least four concept types. User checks its accuracy.
+- Not included: More topics, study activities.
+
+### S8b - Study activities from one library
+- Read: 5.1, 5.3, 5.9
+- Build: Activity plug-in system, three different activities running on the S8 topic, one written passage set, confidence, shared attempt history, simple review queue.
+- Done when: A fourth activity is added without touching content or core. A lucky guess returns early in a different activity. A passage with a figure and a CARS-style passage save attempts. User finds the generated items worth doing.
 - Not included: Mastery formula, more topics.
 
 ### S9 - Missed questions and outside scores
@@ -121,17 +127,17 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 - Done when: Matches the script. Thin data says so.
 - Not included: Predicted scores.
 
-### S17 - Flashcards
-- Read: 5.4
-- Build: FSRS review, card editor, link to topics.
-- Done when: Matches published FSRS test cases.
-- Not included: Anki import.
+### S17 - Flashcards and more activities
+- Read: 5.4, 5.9
+- Build: FSRS review, own cards, and further activities chosen from checkpoint A feedback.
+- Done when: Matches published FSRS test cases. New activities need no content changes.
+- Not included: Anki import, the feed.
 
-### S18 - Lesson production
-- Read: 5.5
-- Build: Template, source check, coverage report, first full content category.
-- Done when: User checks the first batch before more are made.
-- Not included: Test-style questions.
+### S18 - Knowledge library production
+- Read: 5.5, 5.9
+- Build: Writing template, source check, coverage report by topic and concept type, first full content category.
+- Done when: User checks the first batch before more are made. Every new concept works in at least two activities.
+- Not included: Written passages.
 
 ### S19 - Question packs
 - Read: 5.5, 5.6

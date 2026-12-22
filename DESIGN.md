@@ -99,6 +99,14 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 - Numeric answers are recomputed by script. Facts are checked against the cited source.
 - A person spot-checks each batch. Problem reports and odd answer statistics send a question back to draft.
 
+### 5.9 Knowledge library and study activities
+- [DECIDED] Build a large knowledge library first, then many ways to study from it. Do not hand-write a separate question for every format.
+- [DEFAULT] The library is made of small concepts. Each has a type (term, process, relationship, equation, comparison, structure, experiment), a plain explanation, a source, and links: needs, part of, often confused with.
+- [DEFAULT] A study activity is a plug-in that declares which concept types it can use. A new activity works at once on every suitable concept. Examples: flashcard, fill the gap, put steps in order, match, compare, label a diagram, solve with changing numbers, explain it yourself, feed card.
+- [DEFAULT] "Often confused with" links supply believable wrong answers. An activity refuses a concept that lacks what it needs instead of making a weak question.
+- [DEFAULT] Every activity reports the same result (concepts, correct, confidence, kind of thinking), so all of them feed one mastery record. Recognising an answer counts less than recalling it, and recall counts less than applying it.
+- Limit: generated activities teach recall, sequences, comparisons and calculation. They cannot produce good passage reasoning, and CARS tests no content. Passages, data questions and CARS are a smaller written collection, linked to concepts where relevant, under 5.8.
+
 ## 6. Experiences
 - [DECIDED] Cover every common premed experience type.
 - Types: clinical and non-clinical volunteering, clinical and non-clinical paid work, shadowing, research, teaching/tutoring, leadership, clubs, athletics, advocacy, military, arts, hobbies, conferences, presentations/posters, publications, awards/honors, other.
