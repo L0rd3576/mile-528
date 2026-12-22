@@ -1,48 +1,51 @@
 # Progress
 
 ## State
-S2 built: the app saves, backs up, exports and restores data. The user has not reviewed Biomimetic, or the new look of Light and Dark, yet.
+S3 built (version 0.2.0): modules, navigation, home, settings, a second backup folder. No real module exists yet, so home points to Settings. The user has not reviewed Biomimetic, or the new look of Light and Dark, yet.
 
-Data (`src-tauri/data`, a Rust crate without Tauri; the commands are in `src-tauri/src/lib.rs`):
+App (`src/app`, `src/core`):
+- Add a module: `src/modules/<id>/index.tsx` with a default export of type `Module` (`src/core/module.ts`), its id in `LISTED` in `src/app/modules.ts`, and its tables as a migration.
+- Addresses are `#/`, `#/settings`, `#/<module id>/...`. Use `href` and `go` from `src/core/navigation.ts`.
+- `useSetting(id, fallback)` in `src/core/settings.ts` reads and saves a setting. A module's ids start with its own id and a dot.
+- After a restore, module pages, cards and settings start over by themselves.
+- Home shows the cards of modules that have data. With none, it shows each module's `start` text.
+- The app's name is `productName` in `src-tauri/tauri.conf.json`, and nowhere else. Change it there and rebuild.
+- The window is hidden until the page calls `showWindow`, or for 8 seconds at most.
+
+Data (`src-tauri/data`, a Rust crate without Tauri; commands are in `src-tauri/src/lib.rs`):
 - One SQLite file, `%APPDATA%/app.premed.desktop/user.db`. Backups are in `%APPDATA%/app.premed.backups`. Development builds add `-dev` to both.
-- Migrations: add `src-tauri/migrations/000N_module_name.sql` and list it in `data/src/migrations.rs`. Tests check the order and that every table has `id`, `created_at`, `updated_at` and `deleted_at`.
-- Screens use `records(table)` from `src/core/data.ts`: `list`, `save`, `remove`. Ids, dates and soft deletes are automatic.
-- The only table so far is `settings` (id is the setting's name, value is JSON text). No screen uses it yet.
-- Backups: daily (checked at start and hourly), before an update, before a restore. The 30 newest are kept, plus the last of each month.
-- Restore takes any backup or exported file, checks and updates a copy, backs up the current data, then replaces it.
-- The app shows a "Your data" section (`src/app/YourData.tsx`), and explains when data cannot be opened. S3 moves it to settings. After a restore every screen must read its data again (`onRestored`).
+- Migrations: add `src-tauri/migrations/000N_module_name.sql` and list it in `data/src/migrations.rs`. Tests check the order and the four standard columns.
+- Screens use `records(table)` from `src/core/data.ts`. Ids, dates and soft deletes are automatic. The only table so far is `settings`.
+- The second folder's path is in `second-folder.txt` beside the backups. It is updated at start, hourly and after a restore.
 
-Styles and workbench are as in S1c: `src/themes/README.md`, `npm run preview`, `npm run shots`, `npm run scene -- biomimetic`.
+Styles and workbench: `src/themes/README.md`, `npm run preview`, `npm run shots`, `npm run scene -- biomimetic`.
 
-Verified in S2:
-- 12 Rust tests: new database, older database, failed migration, identical export and restore, damaged, cut-off, foreign and newer files, interrupted restore, clearing old backups, records.
-- `npm run installer`, then `npm run try-installer`: the installed app saved a setting, restored a backup, undid that, and still had the setting after a restart. It uses a temporary data folder.
-- `npm run shots`: 152 images, no page errors or overflow. The data screens were looked at in Light, Dark and Biomimetic.
-- `npm run check`, which now includes the Rust tests and lint.
+Verified in S3:
+- `npm run check`: includes a test that adds a module with one folder and one registry line, and 16 data tests.
+- `npm run installer`, then `npm run try-installer`: 0.1.0 was installed, saved a style, and was updated to 0.2.0. The style was kept, no other style showed in any frame after a page reload, the window opened with the right title, and a missing second folder only warned.
+- By hand: an installer with another name replaced the installed app, and the normal one replaced that again. Program, shortcut and Windows' app list each had one entry.
+- `npm run shots`: 198 images, no errors or overflow. A sample of home and settings was looked at in Light, Dark and Biomimetic.
 
 ## Next
-User reviews the three styles in `npm run preview`, best in a wide window. Then S3.
+User reviews the three styles in `npm run preview`. Then S4.
 
 ## Failed attempts
 - Taking screenshots in several tabs of one browser: hidden tabs draw no frames and hang. Each job has its own browser.
 
 ## Unverified
-- The Windows save and open file windows ("Save a copy", "Restore from a file"). The work behind them is tested; clicking through them is not.
-- Power loss during a save or restore. It relies on SQLite; only a restore stopped between its two file moves was tested.
-- That the uninstaller leaves the backup folder alone. Uninstalling, and installing over an older version on another computer, were not tried.
-- `npm run app`, the Copy button in "Tune colors", screen readers, and keyboard use by hand.
-- Smoothness on a slower computer or on battery.
+- Clicking through the Windows file and folder windows. The work behind them is tested.
+- The first moment of the window itself. Frames were checked inside the page, not on the screen.
+- The second folder on a real USB, network or synced drive. A missing, returning and refused folder were tested with ordinary folders.
+- Power loss during a save or restore; uninstalling; installing on another computer.
+- `npm run app`, screen readers, keyboard use by hand, and smoothness on a slower computer.
 - OpenStax questions: how many are usable, and whether answer keys are available (S7).
 
 ## Concerns
 - Waiting for the user: does Biomimetic feel right, and what should change in any style?
-- Automatic backups are on the same disk as the data, so a lost or broken computer loses both. Only "Save a copy" protects against that. Consider a reminder, or a second backup folder the user picks.
-- Backups and exports are not encrypted. Experience notes should not name patients (S4).
-- If the data file disappears, the app starts empty without a warning. The backups are still listed; S3 should offer them when the app is empty.
+- Backups are not encrypted, also in the second folder. Experience notes should not name patients (S4).
+- An empty app offers a backup only if it holds entries besides settings, so this cannot appear before S4 adds a table.
 - `records` lists whole tables. Large ones, such as question attempts, will need their own queries.
-- Biomimetic pauses about a third of a second the first time it opens.
-- The timeline's solid bars are too bright for Biomimetic until the real timeline is built.
-- The picked style and effects level are not saved, and the app has no control for them yet (S3).
+- Biomimetic pauses about a third of a second the first time it opens, and its timeline bars are too bright.
 - The sample enzyme question has not been checked by a second person. Do not reuse it as real content without review.
 - MCAT content accuracy and volume is the largest risk in the project.
 - The installer is unsigned, so Windows may warn when it is opened by hand (D21).

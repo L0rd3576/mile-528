@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { styles, StyleRoot, systemStyle } from '../themes';
 import { EFFECTS, type Effects } from '../themes/style';
 import { Button, SelectField, Shell } from '../ui';
+import { HomeSample, SettingsSample } from './AppScreens';
 import { Components } from './Components';
-import { Data } from './Data';
 import { Experiences } from './Experiences';
 import { Mcat } from './Mcat';
 import './preview.css';
@@ -11,6 +11,10 @@ import { Timeline } from './Timeline';
 import { Compare, Tune } from './Workbench';
 
 const SCREENS = {
+  home: <HomeSample key="filled" sample="filled" />,
+  'home-start': <HomeSample key="start" sample="start" />,
+  'home-none': <HomeSample key="none" sample="none" />,
+  'home-lost': <HomeSample key="lost" sample="lost" />,
   mcat: <Mcat key="today" />,
   'mcat-log': <Mcat key="log" start="log" />,
   'mcat-question': <Mcat key="question" start="question" />,
@@ -19,12 +23,12 @@ const SCREENS = {
   'experiences-log': <Experiences key="log" log />,
   timeline: <Timeline />,
   components: <Components />,
-  data: <Data key="data" />,
-  'data-problem': <Data key="problem" broken />,
+  settings: <SettingsSample key="settings" />,
+  'settings-problem': <SettingsSample key="problem" broken />,
 };
 type Screen = keyof typeof SCREENS | 'compare';
 
-const NAV: [Screen, string][] = [['mcat', 'MCAT'], ['experiences', 'Experiences'], ['timeline', 'Timeline'], ['components', 'Components'], ['data', 'Your data'], ['compare', 'All styles']];
+const NAV: [Screen, string][] = [['home', 'Home'], ['mcat', 'MCAT'], ['experiences', 'Experiences'], ['timeline', 'Timeline'], ['components', 'Components'], ['settings', 'Settings'], ['compare', 'All styles']];
 
 // The address holds the state, so tools/shots.mjs can open any screen: #timeline/dark/calm
 // A fourth part, "bare", leaves out the navigation. The comparison page uses it.

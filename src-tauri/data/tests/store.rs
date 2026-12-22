@@ -1,4 +1,4 @@
-use premed_data::{records, Kind, Store, MIGRATIONS};
+use premed_data::{records, second, Kind, Store, MIGRATIONS};
 use rusqlite::{types::Value as Sql, Connection};
 use serde_json::{json, Value};
 use std::{
@@ -269,6 +269,115 @@ fn old_backups_are_thinned_to_one_a_month() {
     assert_eq!(kept.len(), 31);
     assert_eq!(kept[30].made_at, "2020-01-28T10:00:00.000Z");
     assert!(p.at("backups").join("my own file.db").exists());
+}
+
+#[test]
+fn an_empty_app_offers_the_newest_backup_with_entries() {
+    let p = Place::new();
+    let old = |day: u32| p.at("backups").join(format!("premed-2020-01-{day:02}T10-00-00-000Z-daily.db"));
+    let s = p.open(&[V1]);
+    assert!(s.status().offer.is_none(), "a new user has only an empty backup");
+    s.export(&old(3)).unwrap();
+    fill(&s);
+    assert!(s.status().offer.is_none());
+    s.export(&old(1)).unwrap();
+    s.export(&old(2)).unwrap();
+    fs::write(old(4), "damaged").unwrap();
+    let before = contents(s.conn().unwrap());
+    drop(s);
+
+    fs::remove_file(p.file()).unwrap();
+    let mut s = p.open(&[V1]);
+    let offer = s.status().offer.unwrap();
+    assert_eq!(offer.made_at, "2020-01-02T10:00:00.000Z", "damaged and empty ones are passed over");
+    s.restore_backup(&offer.name).unwrap();
+    assert_eq!(contents(s.conn().unwrap()), before);
+    assert!(s.status().offer.is_none());
+}
+
+#[test]
+fn settings_alone_do_not_count_as_entries() {
+    let p = Place::new();
+    let s = p.open(&MIGRATIONS[..1]);
+    save(&s, "settings", json!({ "id": "style", "value": "\"dark\"" })).unwrap();
+    s.export(&p.at("backups").join("premed-2020-01-01T10-00-00-000Z-daily.db")).unwrap();
+    assert!(s.status().offer.is_none());
+}
+
+fn names(folder: &Path) -> Vec<String> {
+    let mut all: Vec<String> = fs::read_dir(folder).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
+    all.sort();
+    all
+}
+
+#[test]
+fn a_second_folder_gets_every_backup() {
+    let p = Place::new();
+    let (data, backups, usb) = (p.at("data"), p.at("backups"), p.at("usb"));
+    let mut s = p.open(&[V1]);
+    assert!(second::update(&backups).folder.is_none());
+    fs::create_dir(&usb).unwrap();
+    fs::write(usb.join("my own file.db"), "").unwrap();
+    second::choose(&data, &backups, &usb).unwrap();
+    assert_eq!(second::update(&backups).problem, None);
+    let daily = backup(&s, Kind::Daily);
+    assert_eq!(names(&usb), ["my own file.db", &daily]);
+    assert_eq!(fs::read(usb.join(&daily)).unwrap(), fs::read(backups.join(&daily)).unwrap());
+
+    // The drive is gone: a warning, and everything else still works.
+    fs::rename(&usb, p.at("unplugged")).unwrap();
+    let status = second::update(&backups);
+    assert_eq!(status.folder.as_ref(), Some(&usb));
+    assert!(status.problem.unwrap().contains("cannot be found"));
+    assert!(!usb.exists(), "it is not made again");
+    add(&s, json!({ "body": "still works" }));
+    s.restore_backup(&daily).unwrap();
+    drop(s);
+    let s = p.open(&[V1]);
+    assert_eq!((s.status().problem, s.status().backup_problem), (None, None));
+
+    // Back again: it catches up.
+    fs::rename(p.at("unplugged"), &usb).unwrap();
+    assert_eq!(second::update(&backups).problem, None);
+    assert!(usb.join(backup(&s, Kind::BeforeRestore)).exists());
+
+    for own in [&data, &backups] {
+        assert!(second::choose(&data, &backups, own).is_err());
+    }
+    assert_eq!(second::update(&backups).folder.as_ref(), Some(&usb), "a refused folder changes nothing");
+    second::stop(&backups).unwrap();
+    second::stop(&backups).unwrap();
+    assert!(second::update(&backups).folder.is_none());
+    assert_eq!(names(&usb).len(), 3, "stopping deletes nothing");
+}
+
+#[test]
+fn the_second_folder_is_thinned_too_and_outlives_the_first() {
+    let p = Place::new();
+    let (backups, usb) = (p.at("backups"), p.at("usb"));
+    for folder in [&p.at("data"), &backups, &usb] {
+        fs::create_dir_all(folder).unwrap();
+    }
+    second::choose(&p.at("data"), &backups, &usb).unwrap();
+    let make = |month: u32| {
+        for day in 1..=28 {
+            fs::write(backups.join(format!("premed-2020-{month:02}-{day:02}T10-00-00-000Z-daily.db")), "x").unwrap();
+        }
+    };
+    make(1);
+    second::update(&backups);
+    assert_eq!(names(&usb).len(), 28);
+    make(2);
+    second::update(&backups);
+    let kept = names(&usb);
+    assert_eq!(kept.len(), 30, "28 of February and the last two of January");
+
+    // Losing the first folder's backups never empties the second.
+    for name in names(&backups).iter().filter(|n| n.ends_with(".db")) {
+        fs::remove_file(backups.join(name)).unwrap();
+    }
+    assert_eq!(second::update(&backups).problem, None);
+    assert_eq!(names(&usb), kept);
 }
 
 #[test]

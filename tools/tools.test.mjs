@@ -30,6 +30,13 @@ test('placeholders, AI services and private data', () => {
   fails({ 'private/deck.txt': '' }, /private data/);
 });
 
+test('the app name is written once', () => {
+  const config = { 'src-tauri/tauri.conf.json': '{"productName":"Some Name"}' };
+  fails({ ...config, 'src/app/a.tsx': '<h1>Some Name</h1>' }, /app's name/);
+  fails({ ...config, 'index.html': '<title>Some Name</title>' }, /app's name/);
+  passes({ ...config, 'src/app/a.tsx': '<h1>{APP_NAME}</h1>', 'DESIGN.md': 'Some Name' });
+});
+
 test('handoff file', () => {
   fails({ 'PROGRESS.md': '# Progress\n' }, /missing "## Next"/);
   fails({ 'CLAUDE.md': 'x\n'.repeat(46) }, /over 45 lines/);

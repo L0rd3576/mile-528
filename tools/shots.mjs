@@ -7,7 +7,7 @@ import { withPage } from './browser.mjs';
 import { until } from './cdp.mjs';
 
 const OUT = '.logs/shots';
-const SCREENS = ['mcat', 'mcat-log', 'mcat-question', 'mcat-answered', 'experiences', 'experiences-log', 'timeline', 'components', 'data', 'data-problem'];
+const SCREENS = ['home', 'home-start', 'home-none', 'home-lost', 'mcat', 'mcat-log', 'mcat-question', 'mcat-answered', 'experiences', 'experiences-log', 'timeline', 'components', 'settings', 'settings-problem'];
 const LOOKS = readdirSync('src/themes').filter((d) => existsSync(`src/themes/${d}/style.ts`));
 const SIZES = [[1200, 800], [420, 800]];
 

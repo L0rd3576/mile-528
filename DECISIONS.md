@@ -59,3 +59,11 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D56 Development builds use their own data folders, and `try-installer` a temporary one: tests and unfinished code must never open real data.
 - D57 Replaces D23: `npm run check` runs the data tests and Rust lint.
 - D58 The app shows a plain "Your data" section now, before settings exist: a failed update or damaged file must be explained and fixable from the first version that saves anything. S3 moves it into settings.
+- D59 The app's name is only `productName` in `tauri.conf.json`, and the installer removes installs of this program under another name: Windows would otherwise keep the old app beside the renamed one. (Objection raised in S3.)
+- D60 The registry is a list of folder names in `src/app/modules.ts`: one line per module, and the list sets the order. Styles are found by folder, but modules need an order.
+- D61 The window stays hidden until the page is drawn in the saved style: a wrong style or white flash at every start would spoil the look.
+- D62 The second folder's path is kept beside the backups, not in the data: it belongs to one computer, and restoring an old backup must not change it.
+- D63 The second folder keeps the same number of backups as the first, counted over both folders together: copies survive losing the first folder. Two computers sharing one folder would share that number.
+- D64 A missing second folder is never created: a new folder would hide that the drive is gone.
+- D65 An empty app offers the newest backup that has entries, not the newest one: a lost data file is followed by empty daily backups. Settings do not count as entries.
+- D66 Every step that changes the app raises the version, starting with 0.2.0: `try-installer` then tests a real update.

@@ -92,6 +92,7 @@ legend.ui-field-label { margin-bottom: var(--space-1); }
   align-items: start; padding-block: var(--space-4) var(--space-5); margin-bottom: var(--space-6);
   border-block: var(--border) solid var(--color-line);
 }
+.ui-section > .ui-form:last-child { margin-bottom: 0; }
 .ui-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 /* Checkboxes and radios, lined up with the first line of the text beside them. */
 .ui-check {

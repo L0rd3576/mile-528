@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { exportData, restoreData, type BackupFile, type DataStatus } from '../core/data';
+import { APP_NAME } from '../core/name';
 import { Button, Message, Section, Table } from '../ui';
 
 const KINDS: Record<BackupFile['kind'], string> = {
@@ -8,7 +9,7 @@ const KINDS: Record<BackupFile['kind'], string> = {
   'before-restore': 'Before a restore',
 };
 const FEW = 5;
-const when = (b: BackupFile) => new Date(b.madeAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+export const when = (b: BackupFile) => new Date(b.madeAt).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 
 type Result = { tone: 'good' | 'bad'; title: string; text: string };
 
@@ -31,7 +32,7 @@ export function YourData({ status, onRestored }: { status: DataStatus; onRestore
     setAsking(null);
   };
   const save = () => run(
-    () => exportData(`Premed App ${new Date().toLocaleDateString('sv')}.db`),
+    () => exportData(`${APP_NAME} ${new Date().toLocaleDateString('sv')}.db`),
     { tone: 'good', title: 'Copy saved', text: 'Keep it somewhere other than this computer. It holds everything you have entered.' },
     'The copy was not saved',
   );

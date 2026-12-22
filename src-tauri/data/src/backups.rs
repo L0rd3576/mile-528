@@ -1,6 +1,6 @@
 //! Backup files, named premed-<UTC time>-<kind>.db. Each is a complete copy of the data.
 use crate::{copy, records::NOW, text, Result};
-use rusqlite::Connection;
+use rusqlite::{Connection, OpenFlags};
 use serde::Serialize;
 use std::{collections::HashSet, fs, path::Path};
 
@@ -64,6 +64,43 @@ pub(crate) fn make(conn: &Connection, folder: &Path, kind: Kind) -> Result<()> {
     copy(conn, &folder.join(format!("premed-{}-{end}.db", stamp()?)))
 }
 
+/// The backups that can go: all but the newest ones and the last of every month. Give it the newest first.
+pub(crate) fn extra(list: &[BackupFile]) -> Vec<&BackupFile> {
+    let mut months = HashSet::new();
+    let mut extra = Vec::new();
+    for (i, b) in list.iter().enumerate() {
+        let last_of_month = months.insert(b.made_at.get(..7));
+        if i >= KEEP && !last_of_month {
+            extra.push(b);
+        }
+    }
+    extra
+}
+
+/// Whether the user has entered anything. Settings do not count, and deleted records do.
+pub(crate) fn has_entries(conn: &Connection) -> rusqlite::Result<bool> {
+    let mut s = conn.prepare(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name <> 'settings' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\'",
+    )?;
+    let tables: Vec<String> = s.query_map([], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
+    for table in tables {
+        if conn.prepare(&format!("SELECT 1 FROM \"{table}\""))?.exists([])? {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+/// The newest backup with entries in it. An app that lost its data soon has empty backups too, so those are passed over.
+pub(crate) fn newest_with_entries(folder: &Path, list: &[BackupFile]) -> Option<BackupFile> {
+    let filled = |b: &&BackupFile| {
+        Connection::open_with_flags(folder.join(&b.name), OpenFlags::SQLITE_OPEN_READ_ONLY)
+            .and_then(|c| has_entries(&c))
+            .unwrap_or(false)
+    };
+    list.iter().find(filled).cloned()
+}
+
 /// Makes today's backup if there is none, then clears out old ones.
 pub(crate) fn daily(conn: &Connection, folder: &Path) -> Result<()> {
     let now = stamp()?;
@@ -71,12 +108,8 @@ pub(crate) fn daily(conn: &Connection, folder: &Path) -> Result<()> {
         return Ok(());
     }
     make(conn, folder, Kind::Daily)?;
-    let mut months = HashSet::new();
-    for (i, b) in list(folder)?.iter().enumerate() {
-        let last_of_month = months.insert(b.made_at.get(..7).map(String::from));
-        if i >= KEEP && !last_of_month {
-            fs::remove_file(folder.join(&b.name)).map_err(text)?;
-        }
+    for b in extra(&list(folder)?) {
+        fs::remove_file(folder.join(&b.name)).map_err(text)?;
     }
     Ok(())
 }

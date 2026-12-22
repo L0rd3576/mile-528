@@ -1,8 +1,10 @@
-// Installs the built installer for this user, opens the installed app, and checks that the page rendered with its fonts
+// Installs the previous version when its installer is still in the build folder, saves a style in it, and updates it to the new one.
+// Then checks that the saved style shows from the first frame, that the page rendered with its fonts, that the window opens,
+// that a missing second backup folder blocks nothing,
 // and that data is saved, backed up, restored and still there after a restart. It uses a temporary data folder, never the real one.
 // Windows only. Run `npm run installer` first. The app stays installed.
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { connect, until } from './cdp.mjs';
@@ -10,19 +12,27 @@ import { connect, until } from './cdp.mjs';
 const PORT = 9333;
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 const { productName } = JSON.parse(readFileSync('src-tauri/tauri.conf.json', 'utf8'));
-const installer = path.resolve(`src-tauri/target/release/bundle/nsis/${productName}_${version}_x64-setup.exe`);
-const exe = path.join(process.env.LOCALAPPDATA, productName, 'premed-app.exe');
+const built = path.resolve('src-tauri/target/release/bundle/nsis');
+const versions = readdirSync(built).map((f) => /^(.+)_(\d+\.\d+\.\d+)_x64-setup\.exe$/.exec(f)).filter(Boolean)
+  .map(([file, name, v]) => ({ file: path.join(built, file), name, v }));
+const installer = versions.find((i) => i.name === productName && i.v === version)?.file;
+const byVersion = (a, b) => a.v.localeCompare(b.v, 'en', { numeric: true });
+const previous = versions.filter((i) => byVersion(i, { v: version }) < 0).sort(byVersion).at(-1);
+const exeOf = (name) => path.join(process.env.LOCALAPPDATA, name, 'premed-app.exe');
+const exe = exeOf(productName);
 
-if (!existsSync(installer)) throw new Error(`no installer at ${installer}`);
-execFileSync(installer, ['/S'], { timeout: 60_000 });
-if (!existsSync(exe)) throw new Error(`installer ran but ${exe} is missing`);
-console.log(`installed ${exe}`);
+if (!installer) throw new Error(`no installer for ${productName} ${version} in ${built}`);
+function install(file, name) {
+  execFileSync(file, ['/S'], { timeout: 60_000 });
+  if (!existsSync(exeOf(name))) throw new Error(`installer ran but ${exeOf(name)} is missing`);
+  console.log(`installed ${path.basename(file)}`);
+}
 
 const dataDir = mkdtempSync(path.join(tmpdir(), 'premed-try-'));
 
-/** Opens the app, waits for the data section, runs `work(page)`, and closes the app. */
-async function withApp(work) {
-  const app = spawn(exe, [], {
+/** Opens the app, waits for its first screen, runs `work(page, app)`, and closes the app. */
+async function withApp(work, program = exe) {
+  const app = spawn(program, [], {
     stdio: 'ignore',
     env: { ...process.env, PREMED_DATA_DIR: dataDir, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT}` },
   });
@@ -35,12 +45,12 @@ async function withApp(work) {
     const page = await until(async () => {
       const p = await connect(PORT);
       if (!p) return null;
-      if (await p.evaluate("!!document.querySelector('#root h1') && !!document.querySelector('#root h2')")) return p;
+      if (await p.evaluate("!!document.querySelector('#root h1')")) return p;
       p.close();
       return null;
     }, { stop: () => exited });
     if (!page) throw new Error(exited ? 'the app closed by itself' : 'the page did not render within 30 seconds');
-    const result = await work(page);
+    const result = await work(page, app);
     page.close();
     return result;
   } finally {
@@ -52,13 +62,63 @@ async function withApp(work) {
 }
 
 const call = (page, command, args = {}) => page.evaluate(`window.__TAURI_INTERNALS__.invoke('${command}', ${JSON.stringify(args)})`);
-const setting = async (page) => (await call(page, 'list_records', { table: 'settings' }))?.map((r) => r.value).join();
+const setting = async (page, id = 'try') => (await call(page, 'list_records', { table: 'settings' })).find((r) => r.id === id)?.value ?? '';
+const styleNow = (page) => page.evaluate('document.documentElement.dataset.style');
+/** The title of the program's visible window. Hidden windows have none. */
+const windowTitle = (app) => execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${app.pid}).MainWindowTitle`], { encoding: 'utf8' }).trim();
+/** Loads the page again and lists every style seen in a frame, in order. "none" is a frame with content but no style. */
+async function stylesFromFirstFrame(page) {
+  await page.send('Page.enable');
+  await page.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    window.seen = [];
+    const look = () => {
+      const style = document.documentElement?.dataset.style;
+      const drawn = !!document.querySelector('#root > *');
+      const now = style ?? (drawn ? 'none' : null);
+      if (now && window.seen.at(-1) !== now) window.seen.push(now);
+      requestAnimationFrame(look);
+    };
+    look();` });
+  await page.send('Page.reload');
+  await until(() => page.evaluate("window.seen?.length > 0 && !!document.querySelector('#root h1')"), { ms: 10_000 });
+  await new Promise((r) => setTimeout(r, 1000));
+  return page.evaluate('window.seen.join()');
+}
 const expect = (what, seen, wanted) => {
   if (seen !== wanted) throw new Error(`${what}: expected ${wanted}, got ${seen}`);
 };
 
+// Not either system style, so it can only come from the saved data.
+const STYLE = 'biomimetic';
+const noFolder = path.join(dataDir, 'unplugged');
+const saveStyle = (page) => call(page, 'save_record', { table: 'settings', fields: { id: 'style', value: JSON.stringify(STYLE) } });
+
 try {
-  await withApp(async (page) => {
+  if (previous) {
+    install(previous.file, previous.name);
+    await withApp(saveStyle, exeOf(previous.name));
+  } else {
+    console.log('no older installer to update from');
+  }
+  install(installer, productName);
+  if (previous && previous.name !== productName && existsSync(exeOf(previous.name))) throw new Error(`the app is still installed as ${previous.name} too`);
+  if (!previous) await withApp(saveStyle);
+  mkdirSync(path.join(dataDir, 'backups'), { recursive: true });
+  writeFileSync(path.join(dataDir, 'backups', 'second-folder.txt'), noFolder);
+
+  await withApp(async (page, app) => {
+    expect('style saved before the update', await styleNow(page), STYLE);
+    expect('window title', await until(() => windowTitle(app), { ms: 10_000 }), productName);
+    expect('styles from the first frame on', await stylesFromFirstFrame(page), STYLE);
+    const second = await call(page, 'second_folder');
+    expect('missing second folder', second.problem, `${noFolder} cannot be found.`);
+    expect('its warning on home', await page.evaluate("document.body.innerText.includes('second backup folder')"), true);
+    console.log(`style kept${previous ? ` through the update from ${previous.v}` : ''} and right from the first frame, missing second folder reported`);
+
+    mkdirSync(noFolder);
+    expect('second folder once it is back', (await call(page, 'second_folder')).problem, null);
+    expect('copies in it', readdirSync(noFolder).length, readdirSync(path.join(dataDir, 'backups')).filter((f) => f.endsWith('.db')).length);
+
     // Loads the font by name, which fails if the app's security policy blocks it.
     if (!await page.evaluate("document.fonts.load('16px Figtree').then((f) => f.length, () => 0)")) throw new Error('the bundled font did not load');
     const { data } = await page.send('Page.captureScreenshot');
@@ -69,8 +129,8 @@ try {
     expect('saved setting', await setting(page), '1');
     const { backups, problem, backupProblem } = await call(page, 'data_status');
     expect('data problem', problem ?? backupProblem, null);
-    expect('backups', backups.length, 1);
-    await call(page, 'restore_data', { backup: backups[0].name });
+    const daily = backups.find((b) => b.kind === 'daily');
+    await call(page, 'restore_data', { backup: daily.name });
     expect('setting after restoring the earlier backup', await setting(page), '');
     const undo = (await call(page, 'data_status')).backups.find((b) => b.kind === 'before-restore');
     await call(page, 'restore_data', { backup: undo.name });

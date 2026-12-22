@@ -3,6 +3,7 @@
 mod backups;
 mod migrations;
 pub mod records;
+pub mod second;
 
 pub use backups::{BackupFile, Kind};
 pub use migrations::MIGRATIONS;
@@ -45,6 +46,8 @@ pub struct Status {
     pub backup_problem: Option<String>,
     pub backup_folder: PathBuf,
     pub backups: Vec<BackupFile>,
+    /// The newest backup with entries in it, when the app has none. The data file may have been lost.
+    pub offer: Option<BackupFile>,
 }
 
 impl Store {
@@ -65,7 +68,9 @@ impl Store {
             Ok(list) => (list, None),
             Err(e) => (Vec::new(), Some(e)),
         };
+        let empty = self.conn.as_ref().is_ok_and(|c| matches!(backups::has_entries(c), Ok(false)));
         Status {
+            offer: if empty { backups::newest_with_entries(&self.backups, &backups) } else { None },
             problem: self.conn.as_ref().err().cloned(),
             backup_problem: self.backup_problem.clone().or(unlisted),
             backup_folder: self.backups.clone(),

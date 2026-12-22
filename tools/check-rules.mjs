@@ -23,9 +23,12 @@ function resolveImport(file, spec) {
   return spec.replace(/^[@~]\//, 'src/');
 }
 
+const CONFIG = 'src-tauri/tauri.conf.json';
+
 /** files: { path: text }. Returns a list of problems. */
 export function checkFiles(files) {
   const out = [];
+  const { productName } = JSON.parse(files[CONFIG] ?? '{}');
   for (const [file, text] of Object.entries(files)) {
     if (PRIVATE.test(file)) out.push(`${file}: private data must not be in git`);
 
@@ -35,6 +38,10 @@ export function checkFiles(files) {
       for (const h of HEADINGS) if (!text.includes(`## ${h}\n`)) out.push(`${file}: missing "## ${h}"`);
     }
     if (/(^|\/)(package\.json|Cargo\.toml)$/.test(file) && AI.test(text)) out.push(`${file}: AI service dependency (D3)`);
+
+    if (productName && file !== CONFIG && /^src|^[^/]+\.html$/.test(file) && text.includes(productName)) {
+      out.push(`${file}: writes out the app's name, which will change. Use APP_NAME, or package_info() in Rust`);
+    }
 
     if (!file.startsWith('src/') || !CODE.test(file)) continue;
     const mine = moduleOf(file);
@@ -85,7 +92,7 @@ function main() {
     problems = checkMessage(readFileSync(process.argv[i + 1], 'utf8'), git('diff', '--cached', '--name-only'));
   } else {
     const names = git('ls-files', '--cached', '--others', '--exclude-standard').filter((f) => existsSync(f));
-    const readable = (f) => CODE.test(f) || /\.(md|json|toml)$/.test(f);
+    const readable = (f) => CODE.test(f) || /\.(md|json|toml|html|rs|nsh)$/.test(f);
     problems = checkFiles(Object.fromEntries(names.map((f) => [f, readable(f) ? readFileSync(f, 'utf8') : ''])));
     let hasHead = true;
     try { execFileSync('git', ['rev-parse', '--verify', 'HEAD'], { stdio: 'ignore' }); } catch { hasHead = false; }

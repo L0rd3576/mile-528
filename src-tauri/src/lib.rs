@@ -1,6 +1,7 @@
 // Shared by the desktop binary and a later phone build.
 use premed_data::{
     records::{self, Record},
+    second::{self, Second},
     Status, Store, MIGRATIONS,
 };
 use std::{
@@ -9,7 +10,7 @@ use std::{
     thread,
     time::Duration,
 };
-use tauri::{AppHandle, Manager, State};
+use tauri::{window::Color, AppHandle, Manager, State, WebviewWindow};
 use tauri_plugin_dialog::{DialogExt, FilePath};
 
 type Result<T> = std::result::Result<T, String>;
@@ -19,6 +20,20 @@ impl Data {
     fn lock(&self) -> MutexGuard<'_, Store> {
         self.0.lock().unwrap_or_else(PoisonError::into_inner)
     }
+}
+
+/// The data folder and the backup folder, for copying to the second folder. That can be slow, so it has its own lock
+/// and never makes the data wait.
+struct Folders(Mutex<(PathBuf, PathBuf)>);
+impl Folders {
+    fn lock(&self) -> MutexGuard<'_, (PathBuf, PathBuf)> {
+        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
+/// How file windows name the app's files.
+fn file_kind(app: &AppHandle) -> String {
+    format!("{} data", app.package_info().name)
 }
 
 /// The data folder and the backup folder.
@@ -49,7 +64,7 @@ fn data_status(data: State<Data>) -> Status {
 /// False when the user closes the dialog without choosing.
 #[tauri::command(async)]
 fn export_data(app: AppHandle, data: State<Data>, name: String) -> Result<bool> {
-    let dialog = app.dialog().file().add_filter("Premed App data", &["db"]).set_file_name(name);
+    let dialog = app.dialog().file().add_filter(file_kind(&app), &["db"]).set_file_name(name);
     let Some(file) = dialog.blocking_save_file() else { return Ok(false) };
     data.lock().export(&path(file)?)?;
     Ok(true)
@@ -62,10 +77,38 @@ fn restore_data(app: AppHandle, data: State<Data>, backup: Option<String>) -> Re
         data.lock().restore_backup(&name)?;
         return Ok(true);
     }
-    let dialog = app.dialog().file().add_filter("Premed App data", &["db"]);
+    let dialog = app.dialog().file().add_filter(file_kind(&app), &["db"]);
     let Some(file) = dialog.blocking_pick_file() else { return Ok(false) };
     data.lock().restore(&path(file)?)?;
     Ok(true)
+}
+
+/// Copies any missing backups to the second folder first, so the answer is current. Slow when the folder is.
+#[tauri::command(async)]
+fn second_folder(folders: State<Folders>) -> Second {
+    second::update(&folders.lock().1)
+}
+
+/// None when the user closes the dialog without choosing.
+#[tauri::command(async)]
+fn choose_second_folder(app: AppHandle, folders: State<Folders>) -> Result<Option<Second>> {
+    let Some(folder) = app.dialog().file().blocking_pick_folder() else { return Ok(None) };
+    let folders = folders.lock();
+    second::choose(&folders.0, &folders.1, &path(folder)?)?;
+    Ok(Some(second::update(&folders.1)))
+}
+
+#[tauri::command(async)]
+fn stop_second_folder(folders: State<Folders>) -> Result<Second> {
+    let folders = folders.lock();
+    second::stop(&folders.1)?;
+    Ok(second::update(&folders.1))
+}
+
+/// The window starts hidden, and the page calls this once it is drawn in the user's style.
+#[tauri::command]
+fn show_window(window: WebviewWindow, background: Color) -> Result<()> {
+    window.set_background_color(Some(background)).and_then(|()| window.show()).map_err(|e| e.to_string())
 }
 
 #[tauri::command(async)]
@@ -90,11 +133,23 @@ pub fn run() {
         .setup(|app| {
             let (folder, backups) = folders(app.handle())?;
             app.manage(Data(Mutex::new(Store::open(&folder, &backups, MIGRATIONS))));
+            app.manage(Folders(Mutex::new((folder, backups))));
+            if let Some(window) = app.get_webview_window("main") {
+                window.set_title(&app.package_info().name)?;
+                // If the page fails before it can ask, a broken window is better than none.
+                thread::spawn(move || {
+                    thread::sleep(Duration::from_secs(8));
+                    if !window.is_visible().unwrap_or(false) {
+                        let _ = window.show();
+                    }
+                });
+            }
             // The app may stay open for days.
             let handle = app.handle().clone();
             thread::spawn(move || loop {
                 thread::sleep(Duration::from_secs(60 * 60));
                 handle.state::<Data>().lock().daily_backup();
+                second::update(&handle.state::<Folders>().lock().1);
             });
             Ok(())
         })
@@ -102,6 +157,10 @@ pub fn run() {
             data_status,
             export_data,
             restore_data,
+            second_folder,
+            choose_second_folder,
+            stop_second_folder,
+            show_window,
             list_records,
             save_record,
             remove_record

@@ -11,7 +11,12 @@ export type DataStatus = {
   backupFolder: string;
   /** Newest first. */
   backups: BackupFile[];
+  /** The newest backup with entries in it, when the app has none. */
+  offer: BackupFile | null;
 };
+
+/** `folder` is null when none was chosen. */
+export type SecondFolder = { folder: string | null; problem: string | null };
 
 export const dataStatus = () => invoke<DataStatus>('data_status');
 
@@ -20,6 +25,18 @@ export const exportData = (name: string) => invoke<boolean>('export_data', { nam
 
 /** Replaces all data. Without a backup name it asks for a file, and gives false if the user cancels. */
 export const restoreData = (backup?: string) => invoke<boolean>('restore_data', { backup });
+
+/** Copies any missing backups to the second folder, then says how it went. Can be slow. */
+export const secondFolder = () => invoke<SecondFolder>('second_folder');
+
+/** Null if the user cancels. */
+export const chooseSecondFolder = () => invoke<SecondFolder | null>('choose_second_folder');
+
+/** Copies already made stay. */
+export const stopSecondFolder = () => invoke<SecondFolder>('stop_second_folder');
+
+/** The window is hidden until this is called. The background is a six-digit hex color. */
+export const showWindow = (background: string) => invoke<void>('show_window', { background });
 
 type Value = string | number | boolean | null;
 
