@@ -3,6 +3,8 @@
 // that a missing second backup folder blocks nothing,
 // and that data is saved, backed up, restored and still there after a restart. It uses a temporary data folder, never the real one.
 // Windows only. Run `npm run installer` first. The app stays installed.
+// `npm run try-installer -- --no-install` tests the program from `npx tauri build --no-bundle` and leaves the installed app alone.
+// Use it for work that is not committed yet: its tables may still change, and an installed copy would update the real data.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -19,9 +21,10 @@ const installer = versions.find((i) => i.name === productName && i.v === version
 const byVersion = (a, b) => a.v.localeCompare(b.v, 'en', { numeric: true });
 const previous = versions.filter((i) => byVersion(i, { v: version }) < 0).sort(byVersion).at(-1);
 const exeOf = (name) => path.join(process.env.LOCALAPPDATA, name, 'premed-app.exe');
-const exe = exeOf(productName);
+const noInstall = process.argv.includes('--no-install');
+const exe = noInstall ? path.resolve('src-tauri/target/release/premed-app.exe') : exeOf(productName);
 
-if (!installer) throw new Error(`no installer for ${productName} ${version} in ${built}`);
+if (!installer && !noInstall) throw new Error(`no installer for ${productName} ${version} in ${built}`);
 function install(file, name) {
   execFileSync(file, ['/S'], { timeout: 60_000 });
   if (!existsSync(exeOf(name))) throw new Error(`installer ran but ${exeOf(name)} is missing`);
@@ -84,6 +87,15 @@ async function stylesFromFirstFrame(page) {
   await new Promise((r) => setTimeout(r, 1000));
   return page.evaluate('window.seen.join()');
 }
+/** Loads the page again at the experiences screen and reads its total of completed hours, or "none" when it is empty. */
+async function shownHours(page) {
+  await page.evaluate("location.hash = '#/experiences'");
+  // Marks the old page, so it is never read by mistake.
+  await page.evaluate('window.old = true');
+  await page.send('Page.reload');
+  return until(() => page.evaluate(`window.old ? null : document.querySelector('.ui-stat dd')?.textContent
+    ?? (document.body.innerText.includes('No experiences yet') ? 'none' : null)`), { ms: 10_000 });
+}
 const expect = (what, seen, wanted) => {
   if (seen !== wanted) throw new Error(`${what}: expected ${wanted}, got ${seen}`);
 };
@@ -94,15 +106,17 @@ const noFolder = path.join(dataDir, 'unplugged');
 const saveStyle = (page) => call(page, 'save_record', { table: 'settings', fields: { id: 'style', value: JSON.stringify(STYLE) } });
 
 try {
-  if (previous) {
+  if (noInstall) {
+    console.log(`testing ${exe} without installing it`);
+  } else if (previous) {
     install(previous.file, previous.name);
     await withApp(saveStyle, exeOf(previous.name));
   } else {
     console.log('no older installer to update from');
   }
-  install(installer, productName);
-  if (previous && previous.name !== productName && existsSync(exeOf(previous.name))) throw new Error(`the app is still installed as ${previous.name} too`);
-  if (!previous) await withApp(saveStyle);
+  if (!noInstall) install(installer, productName);
+  if (!noInstall && previous && previous.name !== productName && existsSync(exeOf(previous.name))) throw new Error(`the app is still installed as ${previous.name} too`);
+  if (noInstall || !previous) await withApp(saveStyle);
   mkdirSync(path.join(dataDir, 'backups'), { recursive: true });
   writeFileSync(path.join(dataDir, 'backups', 'second-folder.txt'), noFolder);
 
@@ -113,7 +127,7 @@ try {
     const second = await call(page, 'second_folder');
     expect('missing second folder', second.problem, `${noFolder} cannot be found.`);
     expect('its warning on home', await page.evaluate("document.body.innerText.includes('second backup folder')"), true);
-    console.log(`style kept${previous ? ` through the update from ${previous.v}` : ''} and right from the first frame, missing second folder reported`);
+    console.log(`style kept${previous && !noInstall ? ` through the update from ${previous.v}` : ''} and right from the first frame, missing second folder reported`);
 
     mkdirSync(noFolder);
     expect('second folder once it is back', (await call(page, 'second_folder')).problem, null);
@@ -127,16 +141,24 @@ try {
 
     await call(page, 'save_record', { table: 'settings', fields: { id: 'try', value: '1' } });
     expect('saved setting', await setting(page), '1');
+    const { id } = await call(page, 'save_record', { table: 'experiences', fields: { type: 'work', title: 'Try barista', status: 'current' } });
+    await call(page, 'save_record', { table: 'experience_hours', fields: { experience_id: id, kind: 'done', hours: 40, estimated: 1, start_on: '2025' } });
+    expect('experiences on screen', await shownHours(page), '40');
     const { backups, problem, backupProblem } = await call(page, 'data_status');
     expect('data problem', problem ?? backupProblem, null);
     const daily = backups.find((b) => b.kind === 'daily');
     await call(page, 'restore_data', { backup: daily.name });
     expect('setting after restoring the earlier backup', await setting(page), '');
+    expect('experiences after restoring the earlier backup', await shownHours(page), 'none');
     const undo = (await call(page, 'data_status')).backups.find((b) => b.kind === 'before-restore');
     await call(page, 'restore_data', { backup: undo.name });
     expect('setting after undoing the restore', await setting(page), '1');
+    expect('experiences after undoing the restore', await shownHours(page), '40');
   });
-  await withApp(async (page) => expect('setting after a restart', await setting(page), '1'));
+  await withApp(async (page) => {
+    expect('setting after a restart', await setting(page), '1');
+    expect('experiences after a restart', await shownHours(page), '40');
+  });
   if (!existsSync(path.join(dataDir, 'data', 'user.db'))) throw new Error('the data was not saved in the temporary folder');
   console.log('data saved, backed up, restored, and still there after a restart');
 } finally {

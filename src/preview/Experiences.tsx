@@ -1,101 +1,66 @@
-import { useState, type SubmitEvent } from 'react';
-import { Bars, Button, Page, Section, Segments, SelectField, Split, Stats, Table, TextField } from '../ui';
-import { day, experiences, hourEntries, month, TODAY, type HourEntry } from './sample';
+import { Detail } from '../modules/experiences/Detail';
+import { ExperienceForm } from '../modules/experiences/forms';
+import { List } from '../modules/experiences/List';
+import type { Experience, ExperienceFields, Hours, HoursFields, Log, Period } from '../modules/experiences/log';
+import type { Actions } from '../modules/experiences/store';
+import { Button, Message, Page } from '../ui';
 
-const byId = Object.fromEntries(experiences.map((e) => [e.id, e]));
+const stamps = { created_at: '2026-12-01T18:00:00Z', updated_at: '2026-12-01T18:00:00Z', deleted_at: null };
+const blank = { organization: null, status: 'finished', location: null, contact_name: null, contact_details: null, issuer: null, received_on: null, expires_on: null, notes: null } as const;
+const e = (id: string, type: string, title: string, more: Partial<ExperienceFields> = {}): Experience => ({ ...stamps, ...blank, id, type, title, ...more });
+const p = (experience_id: string, start_on: string | null, end_on: string | null = null): Period => ({ ...stamps, id: `${experience_id}.${start_on}`, experience_id, start_on, end_on });
+const h = (experience_id: string, hours: number, start_on: string | null, more: Partial<HoursFields> = {}): Hours =>
+  ({ ...stamps, id: `${experience_id}.${hours}.${start_on}`, experience_id, kind: 'done', hours, estimated: 0, start_on, end_on: null, note: null, ...more });
 
-function HoursForm({ onSave, onClose }: { onSave: (h: HourEntry) => void; onClose: () => void }) {
-  const [experience, setExperience] = useState('scribe');
-  const [date, setDate] = useState(TODAY);
-  const [hours, setHours] = useState('');
-  const [error, setError] = useState('');
-  const submit = (e: SubmitEvent) => {
-    e.preventDefault();
-    const n = Number(hours);
-    if (!(n > 0 && n <= 24)) return setError('Enter hours between 0 and 24.');
-    onSave({ id: crypto.randomUUID(), experience, date, hours: n });
-  };
-  return (
-    <form className="ui-form" onSubmit={submit}>
-      <SelectField
-        label="Experience" autoFocus value={experience} onChange={(e) => setExperience(e.target.value)}
-        options={experiences.filter((e) => !e.end).map((e) => ({ value: e.id, label: `${e.role}, ${e.place}` }))}
-      />
-      <TextField label="Hours" inputMode="decimal" value={hours} error={error} onChange={(e) => setHours(e.target.value)} />
-      <TextField label="Date" type="date" required max={TODAY} value={date} onChange={(e) => setDate(e.target.value)} />
-      <div className="ui-form-actions">
-        <Button kind="primary" type="submit">Save hours</Button>
-        <Button kind="text" onClick={onClose}>Cancel</Button>
-      </div>
-    </form>
-  );
-}
+const log: Log = {
+  experiences: [
+    e('scribe', 'clinical-work', 'Medical scribe', {
+      organization: 'Lakeside Family Clinic', status: 'current', location: 'Lakeside', contact_name: 'Priya Raman, clinic manager', contact_details: 'priya.raman@lakeside-family-clinic.example',
+      notes: 'Write visit notes for two physicians.\nLearned to ask before assuming why someone missed a visit.',
+    }),
+    e('lab', 'research', 'Research assistant', { organization: 'Okafor Lab, cell biology', status: 'current' }),
+    e('ed', 'clinical-volunteering', 'Emergency department volunteer', { organization: 'Mercy Hospital', status: 'current' }),
+    e('coordinator', 'leadership', 'Volunteer coordinator', { organization: 'Mercy Hospital', status: 'planned' }),
+    e('hospital-lab', 'clinical-work', 'Hospital lab assistant', { organization: 'Mercy Hospital' }),
+    e('emt', 'certification', 'EMT certification', { organization: 'City College', issuer: 'State EMS office', received_on: '2025-05', expires_on: '2027-05-31' }),
+    e('shadow', 'shadowing', 'Cardiology shadowing', { organization: 'Dr. Lena Ortiz' }),
+    e('award', 'award', 'Dean’s list', { received_on: '2026' }),
+  ],
+  periods: [
+    p('scribe', '2025-06', '2025-08'), p('scribe', '2026-06-08'), p('lab', '2026-01'), p('ed', '2025-09-13'),
+    p('hospital-lab', '2025'), p('emt', '2025-01', '2025-05'), p('shadow', '2026-05', '2026-07'),
+  ],
+  hours: [
+    h('scribe', 8, '2026-12-19'), h('scribe', 7.5, '2026-12-16', { note: 'First day with the new physician. Slower notes, better questions.' }),
+    h('scribe', 296, '2025-06', { end_on: '2026-11', estimated: 1 }), h('scribe', 200, null, { kind: 'planned', estimated: 1 }), h('scribe', 24, null, { kind: 'planned', estimated: 1, end_on: '2026-11' }),
+    h('lab', 264, '2026-01', { end_on: '2026-12' }), h('lab', 180, null, { kind: 'planned', estimated: 1 }), h('ed', 148, null, { estimated: 1 }),
+    h('hospital-lab', 40, '2025', { estimated: 1 }), h('emt', 150, '2025-01', { end_on: '2025-05' }), h('shadow', 32, '2026-05', { end_on: '2026-07' }),
+  ],
+};
 
-export function Experiences({ log = false }: { log?: boolean }) {
-  const [added, setAdded] = useState<HourEntry[]>([]);
-  const [logging, setLogging] = useState(log);
-  const [show, setShow] = useState<'all' | 'current' | 'finished'>('all');
+/** Saving only works in the app. */
+const refuse = () => Promise.reject(new Error('Samples cannot be saved.'));
+const actions: Actions = { save: refuse, remove: refuse };
+const nothing = () => {};
+const scribe = log.experiences[0]!;
+const emt = log.experiences.find((x) => x.id === 'emt')!;
 
-  const all = experiences.map((e) => ({ ...e, done: e.done + added.filter((a) => a.experience === e.id).reduce((s, a) => s + a.hours, 0) }));
-  const sum = (key: 'done' | 'planned') => all.reduce((s, e) => s + e[key], 0).toLocaleString('en-US');
-  const shown = all.filter((e) => show === 'all' || (show === 'current') === !e.end);
-  const recent = [...added, ...hourEntries].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
-
-  return (
-    <Page
-      title="Experiences"
-      summary="Everything you may put on your application."
-      action={<Button kind="primary" onClick={() => setLogging(true)}>Log hours</Button>}
-    >
-      {logging && <HoursForm onClose={() => setLogging(false)} onSave={(h) => { setAdded((a) => [h, ...a]); setLogging(false); }} />}
-      <Stats
-        items={[
-          { label: 'hours completed', value: sum('done') },
-          { label: 'more hours planned', value: sum('planned') },
-          { label: 'experiences', value: all.length },
-        ]}
-      />
-      <Split
-        aside={
-          <>
-            <Section title="Hours by type" note="Filled is completed. Outlined is planned.">
-              <Bars
-                max={Math.max(...all.map((e) => e.done + e.planned)) * 1.05}
-                items={all.map((e) => ({ label: e.type, value: e.done, extra: e.planned, text: String(e.done) }))}
-              />
-            </Section>
-            <Section title="Recently logged">
-              <Table
-                label="Recently logged hours" stack={false} rows={recent} rowKey={(h) => h.id}
-                columns={[
-                  { head: 'Date', kind: 'nowrap', cell: (h) => day(h.date) },
-                  { head: 'Experience', cell: (h) => byId[h.experience]?.role },
-                  { head: 'Hours', kind: 'number', cell: (h) => h.hours },
-                ]}
-              />
-            </Section>
-          </>
-        }
-      >
-        <Section
-          title="Your experiences"
-          action={
-            <Segments
-              label="Show experiences" hideLabel value={show} onChange={setShow}
-              options={[{ value: 'all', label: 'All' }, { value: 'current', label: 'Current' }, { value: 'finished', label: 'Finished' }]}
-            />
-          }
-        >
-          <Table
-            label="Your experiences" rows={shown} rowKey={(e) => e.id}
-            columns={[
-              { head: 'Role', cell: (e) => <><div className="ui-title">{e.role}</div><div className="ui-muted">{e.place}</div></> },
-              { head: 'Type and dates', cell: (e) => <><div>{e.type}</div><div className="ui-muted">{month(e.start)} to {e.end ? month(e.end) : 'now'}</div></> },
-              { head: 'Hours', kind: 'number', stackLabel: 'Hours', cell: (e) => <span className="ui-title">{e.done}</span> },
-            ]}
-          />
-        </Section>
-      </Split>
+/** The app's own experience screens with sample entries. */
+export const EXPERIENCES = {
+  experiences: <List log={log} notice={<Message tone="good" title="Deleted Barista" action={<Button>Undo</Button>}>Undo works until you change something else or leave Experiences.</Message>} />,
+  'experiences-empty': <List log={{ experiences: [], periods: [], hours: [] }} />,
+  'experiences-new': (
+    <Page title="New experience" summary="Only a type and a name are needed. Everything else can wait.">
+      <ExperienceForm log={log} save={refuse} onDone={nothing} onCancel={nothing} />
     </Page>
-  );
-}
+  ),
+  'experiences-edit': (
+    <Page title="Edit EMT certification">
+      <ExperienceForm log={log} experience={emt} save={refuse} onDone={nothing} onCancel={nothing} />
+    </Page>
+  ),
+  'experiences-detail': <Detail log={log} experience={scribe} actions={actions} />,
+  'experiences-certification': <Detail log={log} experience={emt} actions={actions} />,
+  'experiences-log': <Detail log={log} experience={scribe} actions={actions} open={{ form: 'hours', entry: log.hours[2] }} />,
+};
+export const sampleLog = log;

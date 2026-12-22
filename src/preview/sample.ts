@@ -18,15 +18,6 @@ export const experiences: Experience[] = [
   { id: 'shadow', role: 'Cardiology shadowing', place: 'Dr. Lena Ortiz', type: 'Shadowing', start: '2026-05-18', end: '2026-07-24', done: 32, planned: 0 },
 ];
 
-export type HourEntry = { id: string; experience: string; date: string; hours: number };
-export const hourEntries: HourEntry[] = [
-  { id: 'h1', experience: 'scribe', date: '2026-12-19', hours: 8 },
-  { id: 'h2', experience: 'lab', date: '2026-12-18', hours: 4.5 },
-  { id: 'h3', experience: 'ed', date: '2026-12-16', hours: 4 },
-  { id: 'h4', experience: 'tutor', date: '2026-12-15', hours: 2 },
-  { id: 'h5', experience: 'pantry', date: '2026-12-12', hours: 3 },
-];
-
 export type Event = { label: string; note: string; start: string; end?: string };
 export const events: { group: string; items: Event[] }[] = [
   {

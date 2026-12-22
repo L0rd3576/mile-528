@@ -35,6 +35,15 @@ export function Stats({ items }: { items: { label: string; value: ReactNode }[] 
   );
 }
 
+/** Labelled details. Ones without a value are left out. */
+export function Facts({ items }: { items: { label: string; value: ReactNode }[] }) {
+  return (
+    <dl className="ui-facts">
+      {items.filter((i) => i.value).map((i) => <div key={i.label}><dt>{i.label}</dt><dd>{i.value}</dd></div>)}
+    </dl>
+  );
+}
+
 type Bar = { label: string; value: number; text: string; note?: string; extra?: number };
 
 /** Horizontal bars. `track` shows the full scale behind each bar, for shares of 100%. `extra` is an outlined part after the filled one. */

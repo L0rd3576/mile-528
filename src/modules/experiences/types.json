@@ -1,0 +1,22 @@
+[
+  { "id": "clinical-volunteering", "name": "Clinical volunteering", "amcas": "Community Service/Volunteer – Medical/Clinical", "aacomas": "Healthcare Experience" },
+  { "id": "volunteering", "name": "Non-clinical volunteering", "amcas": "Community Service/Volunteer – Not Medical/Clinical", "aacomas": "Non-Healthcare Volunteer or Community Enrichment" },
+  { "id": "clinical-work", "name": "Clinical paid work", "amcas": "Paid Employment – Medical/Clinical", "aacomas": "Healthcare Experience" },
+  { "id": "work", "name": "Non-clinical paid work", "amcas": "Paid Employment – Not Medical/Clinical", "aacomas": "Non-Healthcare Employment" },
+  { "id": "shadowing", "name": "Shadowing", "amcas": "Physician Shadowing/Clinical Observation", "aacomas": "Healthcare Experience" },
+  { "id": "research", "name": "Research", "amcas": "Research/Lab", "aacomas": "Research" },
+  { "id": "teaching", "name": "Teaching or tutoring", "amcas": "Teaching/Tutoring/Teaching Assistant", "aacomas": "Teaching Experience" },
+  { "id": "leadership", "name": "Leadership", "amcas": "Leadership – Not Listed Elsewhere", "aacomas": "Extracurricular Activities" },
+  { "id": "club", "name": "Club", "amcas": "Extracurricular Activities", "aacomas": "Extracurricular Activities" },
+  { "id": "athletics", "name": "Athletics", "amcas": "Intercollegiate Athletics", "aacomas": "Extracurricular Activities" },
+  { "id": "advocacy", "name": "Advocacy", "amcas": "Community Health Advocacy", "aacomas": "Non-Healthcare Volunteer or Community Enrichment" },
+  { "id": "military", "name": "Military service", "amcas": "Military Service", "aacomas": "Non-Healthcare Employment" },
+  { "id": "arts", "name": "Arts", "amcas": "Artistic Endeavors", "aacomas": "Extracurricular Activities" },
+  { "id": "hobby", "name": "Hobby", "amcas": "Hobbies", "aacomas": "Extracurricular Activities" },
+  { "id": "conference", "name": "Conference", "amcas": "Conferences Attended", "aacomas": "Extracurricular Activities" },
+  { "id": "presentation", "name": "Presentation or poster", "amcas": "Presentations/Posters", "aacomas": "Presentations", "received": "Date presented", "once": true },
+  { "id": "publication", "name": "Publication", "amcas": "Publications", "aacomas": "Publications", "received": "Date published", "once": true },
+  { "id": "award", "name": "Award or honor", "amcas": "Honors/Awards/Recognition", "aacomas": "Awards", "received": "Date received", "once": true },
+  { "id": "certification", "name": "Certification or training", "amcas": "Other", "aacomas": "Extracurricular Activities", "received": "Date earned", "expires": true },
+  { "id": "other", "name": "Other", "amcas": "Other", "aacomas": "Extracurricular Activities" }
+]

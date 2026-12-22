@@ -2,6 +2,7 @@ import type { ListedModule, Module } from '../core/module';
 
 /** The modules in the app, by folder name, in the order they are shown. */
 const LISTED: string[] = [
+  'experiences',
 ];
 
 const found = import.meta.glob<{ default: Module }>('../modules/*/index.tsx', { eager: true });

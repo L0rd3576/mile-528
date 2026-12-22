@@ -67,3 +67,12 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D64 A missing second folder is never created: a new folder would hide that the drive is gone.
 - D65 An empty app offers the newest backup that has entries, not the newest one: a lost data file is followed by empty daily backups. Settings do not count as entries.
 - D66 Every step that changes the app raises the version, starting with 0.2.0: `try-installer` then tests a real update.
+- D67 An experience has any number of date ranges, not one start and end: work that stopped and started again would otherwise need a second entry. (Objection raised in S4.)
+- D68 Dates are saved as '2025', '2025-06' or '2025-06-14', and unknown is empty: a guessed day would look like a known one later.
+- D69 Day sessions, past totals and planned hours share one table: totals are one sum, and a total needs no invented sessions.
+- D70 Planned hours are never added to completed ones, and stop counting once their date passes until the user says what happened: old plans would otherwise look like real hours. (Objection raised in S4.)
+- D71 Two roles at one place are two experiences linked by the organization's name: each role has its own hours, type and contact, and there is no separate list of organizations to maintain.
+- D72 Deleting an experience keeps its hours and dates in the file, hidden: undo brings everything back in one step.
+- D73 Category names stay hidden, and a test fails, until each guide has a checked date in `guides.json`: names from memory must not reach an application.
+- D74 `try-installer -- --no-install` tests uncommitted work: an installed copy would update the real data to tables that may still change.
+- D75 AACOMAS has no category for shadowing, military service or certifications, so types.json holds our closest match: the user must be able to change it before S11 shows any category.

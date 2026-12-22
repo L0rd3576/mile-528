@@ -4,7 +4,7 @@ import { EFFECTS, type Effects } from '../themes/style';
 import { Button, SelectField, Shell } from '../ui';
 import { HomeSample, SettingsSample } from './AppScreens';
 import { Components } from './Components';
-import { Experiences } from './Experiences';
+import { EXPERIENCES } from './Experiences';
 import { Mcat } from './Mcat';
 import './preview.css';
 import { Timeline } from './Timeline';
@@ -19,8 +19,7 @@ const SCREENS = {
   'mcat-log': <Mcat key="log" start="log" />,
   'mcat-question': <Mcat key="question" start="question" />,
   'mcat-answered': <Mcat key="answered" start="answered" />,
-  experiences: <Experiences key="list" />,
-  'experiences-log': <Experiences key="log" log />,
+  ...EXPERIENCES,
   timeline: <Timeline />,
   components: <Components />,
   settings: <SettingsSample key="settings" />,

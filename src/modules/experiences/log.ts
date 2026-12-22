@@ -1,0 +1,116 @@
+// What an experience is, and every calculation on it. No screens and no database here.
+import type { Saved } from '../../core/data';
+import { firstDay, isDate, lastDay, showDate } from '../../core/dates';
+import guides from './guides.json';
+import typeList from './types.json';
+
+export type Status = 'planned' | 'current' | 'finished';
+export const STATUSES: { value: Status; label: string }[] = [
+  { value: 'planned', label: 'Not started' },
+  { value: 'current', label: 'Current' },
+  { value: 'finished', label: 'Finished' },
+];
+
+export type ExperienceFields = {
+  type: string;
+  title: string;
+  organization: string | null;
+  status: Status;
+  location: string | null;
+  contact_name: string | null;
+  contact_details: string | null;
+  issuer: string | null;
+  received_on: string | null;
+  expires_on: string | null;
+  notes: string | null;
+};
+export type PeriodFields = { experience_id: string; start_on: string | null; end_on: string | null };
+export type HoursFields = PeriodFields & { kind: 'done' | 'planned'; hours: number; estimated: number; note: string | null };
+
+export type Experience = Saved<ExperienceFields>;
+export type Period = Saved<PeriodFields>;
+export type Hours = Saved<HoursFields>;
+export type Log = { experiences: Experience[]; periods: Period[]; hours: Hours[] };
+
+export type Type = {
+  id: string;
+  name: string;
+  amcas: string | null;
+  aacomas: string | null;
+  /** The label of its one date, for things that are received or finished on a day. */
+  received?: string;
+  /** Can run out, and can be granted by someone other than the teacher. */
+  expires?: boolean;
+  /** Happens once, so it has no hours, status or start and end. */
+  once?: boolean;
+};
+export const TYPES: Type[] = typeList;
+/** A type that was removed from the list keeps its id as its name. */
+export const typeOf = (id: string): Type => TYPES.find((t) => t.id === id) ?? { id, name: id, amcas: null, aacomas: null };
+
+type Guides = Record<'amcas' | 'aacomas', { name: string; checked: string | null }>;
+/** Application categories, only from guides whose names were checked. */
+export const categories = (type: Type, from: Guides = guides) =>
+  (['amcas', 'aacomas'] as const).flatMap((g) => {
+    const category = type[g];
+    return from[g].checked && category ? [{ guide: from[g].name, category }] : [];
+  });
+
+/** Hours still to come whose time has passed. They are not counted until the user says what happened. */
+export const isOverdue = (h: HoursFields, now: string) => {
+  const by = h.end_on ?? h.start_on;
+  return h.kind === 'planned' && !!by && lastDay(by) < now;
+};
+
+/** Completed and planned are never added together. `estimated` is the part of `done` that is an estimate. */
+export function totals(hours: HoursFields[], now: string) {
+  const sum = (use: (h: HoursFields) => boolean) => Math.round(hours.filter(use).reduce((s, h) => s + h.hours, 0) * 100) / 100;
+  return {
+    done: sum((h) => h.kind === 'done'),
+    estimated: sum((h) => h.kind === 'done' && !!h.estimated),
+    planned: sum((h) => h.kind === 'planned' && !isOverdue(h, now)),
+  };
+}
+
+export const showHours = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+/** Accepts 40, 7.5 and 1,200. A comma used as a decimal point is refused, not read as ten times more. */
+export function readHours(text: string) {
+  const t = text.trim();
+  return t && /^(\d+|\d{1,3}(,\d{3})+)?(\.\d+)?$/.test(t) ? Number(t.replaceAll(',', '')) : NaN;
+}
+
+/** What is wrong with a start and end, if anything. With `now`, neither may lie after it. */
+export function rangeProblems(start: string, end: string, now?: string): { start?: string; end?: string } {
+  const problem = (d: string) => {
+    if (d && !isDate(d)) return 'Give at least a four-digit year, or clear this date.';
+    return d && now && firstDay(d) > now ? 'This is in the future.' : undefined;
+  };
+  const found = { start: problem(start), end: problem(end) };
+  if (!found.start && !found.end && start && end && lastDay(end) < firstDay(start)) found.end = 'This is before the start.';
+  return found;
+}
+
+const order = (p: PeriodFields) => (p.start_on ? firstDay(p.start_on) : p.end_on ? firstDay(p.end_on) : '');
+export const inOrder = <T extends PeriodFields>(all: T[]) => [...all].sort((a, b) => order(a).localeCompare(order(b)));
+
+/** When hours happened, or by when they are planned. */
+export function hoursWhen({ kind, start_on: start, end_on: end }: HoursFields) {
+  if (start && end && start !== end) return `${showDate(start)} to ${showDate(end)}`;
+  if (end && !start) return `${kind === 'planned' ? 'By' : 'Until'} ${showDate(end)}`;
+  return start ? showDate(start) : kind === 'planned' ? 'No date set' : 'Date unknown';
+}
+
+/** Each stretch of an experience in words, oldest first. Only the last one can still be going. */
+export function periodTexts(status: Status, periods: Period[]) {
+  return inOrder(periods).map((period, i, all) => {
+    const start = period.start_on && showDate(period.start_on);
+    const end = period.end_on && showDate(period.end_on);
+    const going = status === 'current' && i === all.length - 1;
+    let text = 'Dates unknown';
+    if (start && end) text = start === end ? start : `${start} to ${end}`;
+    else if (end) text = `Until ${end}`;
+    else if (start) text = going ? `${start} to now` : status === 'planned' ? `From ${start}` : `${start}, end unknown`;
+    return { period, text };
+  });
+}

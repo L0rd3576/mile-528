@@ -1,0 +1,46 @@
+{
+  "amcas": {
+    "name": "AMCAS",
+    "source": "https://students-residents.aamc.org/media/14376/download",
+    "checked": "2026-12-21",
+    "categories": [
+      "Artistic Endeavors",
+      "Community Health Advocacy",
+      "Community Service/Volunteer – Medical/Clinical",
+      "Community Service/Volunteer – Not Medical/Clinical",
+      "Conferences Attended",
+      "Extracurricular Activities",
+      "Hobbies",
+      "Honors/Awards/Recognition",
+      "Intercollegiate Athletics",
+      "Leadership – Not Listed Elsewhere",
+      "Military Service",
+      "Other",
+      "Paid Employment – Medical/Clinical",
+      "Paid Employment – Not Medical/Clinical",
+      "Physician Shadowing/Clinical Observation",
+      "Presentations/Posters",
+      "Publications",
+      "Research/Lab",
+      "Teaching/Tutoring/Teaching Assistant"
+    ]
+  },
+  "aacomas": {
+    "name": "AACOMAS",
+    "source": "https://help.liaisonedu.com/AACOMAS_Applicant_Help_Center/Filling_Out_Your_AACOMAS_Application/Supporting_Information",
+    "checked": "2026-12-21",
+    "categories": [
+      "Extracurricular Activities",
+      "Healthcare Experience",
+      "Non-Healthcare Employment",
+      "Research",
+      "Teaching Experience",
+      "Non-Healthcare Volunteer or Community Enrichment",
+      "Awards",
+      "Honors",
+      "Presentations",
+      "Publications",
+      "Scholarships"
+    ]
+  }
+}

@@ -304,6 +304,43 @@ fn settings_alone_do_not_count_as_entries() {
     assert!(s.status().offer.is_none());
 }
 
+#[test]
+fn experiences_survive_restart_export_and_restore() {
+    let p = Place::new();
+    let s = p.open(MIGRATIONS);
+    let id = |r: records::Record| r["id"].as_str().unwrap().to_owned();
+    let lab = id(save(&s, "experiences", json!({ "type": "clinical-work", "title": "Hospital lab", "status": "finished" })).unwrap());
+    save(&s, "experience_periods", json!({ "experience_id": lab, "start_on": "2024", "end_on": "2025-06-14" })).unwrap();
+    save(&s, "experience_periods", json!({ "experience_id": lab, "start_on": "2026-01" })).unwrap();
+    save(&s, "experience_hours", json!({ "experience_id": lab, "kind": "done", "hours": 40, "estimated": 1 })).unwrap();
+    save(&s, "experience_hours", json!({ "experience_id": lab, "kind": "planned", "hours": 12.5, "end_on": "2027" })).unwrap();
+    let award = id(save(&s, "experiences", json!({ "type": "award", "title": "Award", "status": "finished", "received_on": "2026" })).unwrap());
+    records::remove(s.conn().unwrap(), "experiences", &award).unwrap();
+
+    for (table, bad) in [
+        ("experiences", json!({ "type": "work", "title": " ", "status": "current" })),
+        ("experiences", json!({ "type": "work", "title": "x", "status": "gone" })),
+        ("experience_periods", json!({ "experience_id": lab, "start_on": "last year" })),
+        ("experience_periods", json!({ "experience_id": "nobody", "start_on": "2025" })),
+        ("experience_hours", json!({ "experience_id": lab, "kind": "done", "hours": 0 })),
+    ] {
+        assert!(save(&s, table, bad.clone()).is_err(), "{bad}");
+    }
+
+    let before = contents(s.conn().unwrap());
+    let copy = p.at("copy.db");
+    s.export(&copy).unwrap();
+    assert_eq!(contents_of(&copy), before);
+    drop(s);
+    let mut s = p.open(MIGRATIONS);
+    assert_eq!(contents(s.conn().unwrap()), before, "restart");
+    records::remove(s.conn().unwrap(), "experiences", &lab).unwrap();
+    s.restore(&copy).unwrap();
+    assert_eq!(contents(s.conn().unwrap()), before, "restore");
+    save(&s, "experiences", json!({ "id": award })).unwrap();
+    assert_eq!(records::list(s.conn().unwrap(), "experiences").unwrap().len(), 2, "a delete can still be undone");
+}
+
 fn names(folder: &Path) -> Vec<String> {
     let mut all: Vec<String> = fs::read_dir(folder).unwrap().map(|e| e.unwrap().file_name().into_string().unwrap()).collect();
     all.sort();

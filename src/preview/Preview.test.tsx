@@ -1,7 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { styles, StyleRoot } from '../themes';
-import { Experiences } from './Experiences';
 import { Mcat } from './Mcat';
 import { Preview } from './Preview';
 
@@ -53,17 +52,6 @@ describe.each(styles.map((s) => s.id))('MCAT screen in %s', (id) => {
     click('button', 'Save');
     expect(rows()).toBe(8);
   });
-});
-
-test('logging hours rejects nonsense, then updates the total', () => {
-  render(<Experiences />);
-  click('button', 'Log hours');
-  fireEvent.change(screen.getByLabelText('Hours'), { target: { value: 'x' } });
-  click('button', 'Save hours');
-  expect(screen.getByText('Enter hours between 0 and 24.')).toBeTruthy();
-  fireEvent.change(screen.getByLabelText('Hours'), { target: { value: '7' } });
-  click('button', 'Save hours');
-  expect(screen.getByText('970')).toBeTruthy();
 });
 
 describe('effects', () => {

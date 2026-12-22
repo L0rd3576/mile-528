@@ -3,7 +3,10 @@ use crate::{text, Result};
 use rusqlite::{Connection, TransactionBehavior};
 
 /// Add new files at the end. Committed ones never change.
-pub const MIGRATIONS: &[&str] = &[include_str!("../../migrations/0001_settings.sql")];
+pub const MIGRATIONS: &[&str] = &[
+    include_str!("../../migrations/0001_settings.sql"),
+    include_str!("../../migrations/0002_experiences.sql"),
+];
 
 /// Marks a file as this app's data ("PMED").
 const APP_ID: i64 = 0x504D_4544;

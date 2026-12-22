@@ -2,7 +2,9 @@ import { Home } from '../app/Home';
 import { Settings } from '../app/Settings';
 import type { BackupFile, DataStatus, SecondFolder } from '../core/data';
 import type { ListedModule } from '../core/module';
+import experiences, { CardView } from '../modules/experiences';
 import { Section, Stats } from '../ui';
+import { sampleLog } from './Experiences';
 
 const backup = (madeAt: string, kind: BackupFile['kind'] = 'daily'): BackupFile => ({ name: madeAt, madeAt, kind });
 const offer = backup('2026-12-19T14:11:00Z');
@@ -22,8 +24,8 @@ const missing: SecondFolder = { folder: 'E:\\Backups', problem: 'E:\\Backups can
 const modules = (hasData: boolean): ListedModule[] => [
   {
     id: 'experiences', name: 'Experiences', Page: () => null, hasData: async () => hasData,
-    start: { title: 'Add your first experience', text: 'Volunteering, shadowing, research or work. Rough dates are fine.', action: 'Open experiences' },
-    cards: [() => <Section title="Experiences"><Stats items={[{ label: 'hours this month', value: 18 }, { label: 'active experiences', value: 3 }]} /></Section>],
+    start: experiences.start,
+    cards: [() => <CardView log={sampleLog} />],
   },
   {
     id: 'mcat', name: 'MCAT', Page: () => null, hasData: async () => hasData,
