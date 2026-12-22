@@ -5,6 +5,9 @@ import type { DataStatus, SecondFolder } from '../core/data';
 import type { ListedModule } from '../core/module';
 import { APP_NAME } from '../core/name';
 import { loadSettings } from '../core/settings';
+import { dropDrafts, useDraft } from '../core/drafts';
+import { testDatabase } from '../testing/database';
+import { Page } from '../ui';
 import { App } from './App';
 import { modules } from './modules';
 
@@ -14,8 +17,10 @@ const good: DataStatus = { problem: null, backupProblem: null, backupFolder: 'C:
 /** Stands in for the saved data. It outlives the app, so a test can restart it. */
 let status: DataStatus;
 let second: SecondFolder;
-let saved: Record<string, string>;
+let db: ReturnType<typeof testDatabase>;
 let calls: [string, unknown][];
+/** What closing the window would ask about. */
+let unsaved: string[];
 let answer: (cmd: string) => unknown;
 /** The style on the page at the moment the window was shown. */
 let shownIn: (string | undefined)[];
@@ -23,8 +28,9 @@ let shownIn: (string | undefined)[];
 beforeEach(() => {
   status = good;
   second = { folder: null, problem: null };
-  saved = {};
+  db = testDatabase();
   calls = [];
+  unsaved = [];
   answer = () => true;
   shownIn = [];
   modules.length = 0;
@@ -32,6 +38,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  dropDrafts();
   clearMocks();
   location.hash = '';
 });
@@ -40,15 +47,14 @@ async function start(address = '') {
   cleanup();
   location.hash = address;
   mockIPC((cmd, args) => {
-    const { table, fields } = (args ?? {}) as { table?: string; fields?: { id: string; value: string } };
     if (cmd === 'data_status') return status;
     if (cmd === 'second_folder') return second;
     if (cmd === 'show_window') return void shownIn.push(document.documentElement.dataset.style);
-    if (cmd === 'list_records' && table === 'settings') return Object.entries(saved).map(([id, value]) => ({ id, value }));
+    if (cmd === 'list_records') return db.answer(cmd, args);
+    if (cmd === 'set_unsaved') return void (unsaved = (args as { names: string[] }).names);
     calls.push([cmd, args]);
     const result = answer(cmd);
-    if (cmd === 'save_record' && fields) saved[fields.id] = fields.value;
-    return result;
+    return cmd === 'save_record' ? db.answer(cmd, args) : result;
   });
   await loadSettings();
   render(<App />);
@@ -71,7 +77,7 @@ test('the app shows its name and moves between screens', async () => {
   modules.push(sample('log', false));
   await start();
   expect(screen.getByText(APP_NAME, { selector: 'span' })).toBeTruthy();
-  expect(document.title).toBe(APP_NAME);
+  expect(document.title).toBe(`Home - ${APP_NAME}`);
   expect(heading()).toBe('Home');
   const open = (name: string) => act(async () => {
     location.hash = screen.getByRole('link', { name }).getAttribute('href') ?? '';
@@ -79,8 +85,12 @@ test('the app shows its name and moves between screens', async () => {
   });
   await open('The log');
   expect(heading()).toBe('log page ');
+  document.documentElement.scrollTop = 600;
   await open('Settings');
   expect(heading()).toBe('Settings');
+  expect(document.title).toBe(`Settings - ${APP_NAME}`);
+  expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }));
+  expect(document.documentElement.scrollTop).toBe(0);
   expect(screen.getByText('log settings')).toBeTruthy();
   await start('#/no-such-place');
   expect(heading()).toBe('Home');
@@ -123,7 +133,8 @@ test('style and effects survive a restart, and the window opens in the right sty
 });
 
 test('a saved style that no longer exists follows the computer, and draft styles are not offered', async () => {
-  saved = { style: '"gone"', effects: '"loud"' };
+  db.save('settings', { id: 'style', value: '"gone"' });
+  db.save('settings', { id: 'effects', value: '"loud"' });
   await settings();
   expect(document.documentElement.dataset.style).toBe('light');
   expect(screen.getByLabelText<HTMLSelectElement>('Style').value).toBe('');
@@ -170,7 +181,7 @@ test('an empty app offers a backup, and restoring it reads everything again', as
   await start();
   answer = () => {
     status = good;
-    saved = { style: '"dark"' };
+    db.save('settings', { id: 'style', value: '"dark"' });
     modules[0]!.hasData = async () => true;
     return true;
   };
@@ -179,6 +190,13 @@ test('an empty app offers a backup, and restoring it reads everything again', as
   expect(calls).toEqual([['restore_data', { backup: daily.name }]]);
   expect(screen.queryByText(/The app is empty/)).toBeNull();
   expect(document.documentElement.dataset.style).toBe('dark');
+});
+
+test('Settings lists the backups there are when it is opened', async () => {
+  await start();
+  status = { ...good, backups: [{ name: 'premed-b-latest.db', madeAt: '2026-12-21T15:00:00.000Z', kind: 'latest' }] };
+  await act(async () => { location.hash = '#/settings'; window.dispatchEvent(new Event('hashchange')); });
+  expect(screen.getByText('Latest of the day')).toBeTruthy();
 });
 
 test('a backup is restored only after confirming', async () => {
@@ -217,6 +235,56 @@ test('data that cannot be opened is explained everywhere, with backups to restor
   expect(screen.getByRole('status').textContent).toContain('The file is damaged (page 3).');
   expect(screen.getByRole('button', { name: /^Restore Dec/ })).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Save a copy' })).toBeNull();
+});
+
+test('a new screen of the same module starts at its top, unless a field already has the keyboard', async () => {
+  modules.push({ ...sample('log', true), Page: ({ path }) => <Page key={path[0]} title={path[0] ?? 'list'}>{path[0] === 'form' && <input autoFocus aria-label="Name" />}</Page> });
+  await start('#/log');
+  const open = (address: string) => act(async () => { location.hash = address; window.dispatchEvent(new Event('hashchange')); });
+  document.documentElement.scrollTop = 600;
+  await open('#/log/one');
+  expect(document.documentElement.scrollTop).toBe(0);
+  expect(document.activeElement?.textContent).toBe('one');
+  await open('#/log/form');
+  expect(document.activeElement).toBe(screen.getByLabelText('Name'));
+});
+
+test('a screen that cannot be drawn leaves the others, Settings and restoring within reach', async () => {
+  const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const broken = () => { throw new RangeError('Invalid time value'); };
+  modules.push({ ...sample('log', true), Page: broken, Settings: broken, cards: [broken] }, sample('exam', true));
+  await start('#/log');
+  expect(screen.getByRole('status').textContent).toContain('Invalid time value');
+  await click('Open settings');
+  await act(async () => { window.dispatchEvent(new Event('hashchange')); });
+  expect(heading()).toBe('Settings');
+  expect(screen.getByText('exam settings')).toBeTruthy();
+  expect(screen.getByRole('button', { name: /^Restore Dec/ })).toBeTruthy();
+  await start();
+  expect(heading()).toBe('Home');
+  expect(screen.getByText('exam card')).toBeTruthy();
+  quiet.mockRestore();
+});
+
+test('the window knows what is not saved yet, and a restore clears it', async () => {
+  function Draft() {
+    const draft = useDraft('log/new', 'New entry', { text: '' });
+    return <input aria-label="Text" value={draft.values.text} onChange={(e) => draft.set({ text: e.target.value })} />;
+  }
+  modules.push({ ...sample('log', true), Page: Draft });
+  await start('#/log');
+  const type = (value: string) => act(async () => { fireEvent.change(screen.getByLabelText('Text'), { target: { value } }); });
+  await type('a');
+  expect(unsaved).toEqual(['New entry']);
+  await type('');
+  expect(unsaved).toEqual([]);
+  await type('b');
+  await settings();
+  expect(unsaved).toEqual(['New entry']);
+  await click(/^Restore Dec/);
+  await click('Restore');
+  await screen.findByText('Data restored');
+  expect(unsaved).toEqual([]);
 });
 
 test('failing backups are reported on home and in settings', async () => {

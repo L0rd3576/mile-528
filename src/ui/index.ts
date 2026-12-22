@@ -4,4 +4,4 @@ export { Button, CheckField, Choices, DateField, Segments, SelectField, TextArea
 export { Bars, Facts, LineChart, Stats, Table } from './data';
 export { Form, hasProblem } from './form';
 export { Lanes, type Lane } from './lanes';
-export { Message, Page, Section, Shell, Split } from './layout';
+export { Guard, Message, Page, Section, Shell, Split } from './layout';

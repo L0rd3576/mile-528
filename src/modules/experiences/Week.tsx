@@ -1,25 +1,24 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { lastWeek, showDate, today } from '../../core/dates';
+import { useDraft } from '../../core/drafts';
 import { go } from '../../core/navigation';
 import { Button, CheckField, Form, hasProblem, Message, Page, TextField } from '../../ui';
 import { NOT_HOURS } from './forms';
 import { activeIn, hoursText, readHours, weekHours, type Log } from './log';
 import { useWeekly } from './QuickLog';
-import type { Actions } from './store';
+import { tables, type Actions } from './store';
 
 const WEEK_HOURS = 7 * 24;
 
 /** Last week's hours for every current experience, on one screen. Each filled-in field becomes one total for that week. */
-export function Week({ log: latest, actions: { save, remove } }: { log: Log; actions: Actions }) {
-  // Both stay as they were on opening: midnight must not change the week, nor a half-finished save what was logged before.
-  const [week] = useState(() => lastWeek(today()));
+export function Week({ log: latest, actions: { saveAll } }: { log: Log; actions: Actions }) {
+  // The week stays as it was when the first hours were typed, also past midnight or after leaving the page.
+  const draft = useDraft('experiences/week', 'Hours for last week', { week: lastWeek(today()), typed: {} as Record<string, string>, estimated: false });
+  const { week, typed, estimated } = draft.values;
+  // What was logged before, so the hints do not count what is being saved.
   const [log] = useState(latest);
-  const [typed, setTyped] = useState<Record<string, string>>({});
-  const [estimated, setEstimated] = useState(false);
   const [problems, setProblems] = useState<Record<string, string | undefined>>({});
   const [added, setAdded] = useState<number>();
-  // What a failed attempt already saved, so trying again does not add it twice.
-  const saved = useRef<Record<string, string>>({});
   const { setAnswered } = useWeekly();
 
   const active = activeIn(log, week);
@@ -50,16 +49,10 @@ export function Week({ log: latest, actions: { save, remove } }: { log: Log; act
     setProblems(found);
     if (hasProblem(found)) return;
 
-    for (const [id, record] of Object.entries(saved.current)) {
-      if (filled.some((f) => f.id === id)) continue;
-      await remove('hours', record, 'hours');
-      delete saved.current[id];
-    }
-    for (const { id, hours } of filled) {
-      saved.current[id] = await save('hours', {
-        id: saved.current[id], experience_id: id, kind: 'done', hours, estimated: Number(estimated), start_on: week.start, end_on: week.end,
-      });
-    }
+    await saveAll(filled.map(({ id, hours }) => tables.hours.change({
+      experience_id: id, kind: 'done', hours, estimated: Number(estimated), start_on: week.start, end_on: week.end,
+    })));
+    draft.clear();
     // The hours are safe by now. If this fails, home only asks once more.
     await setAnswered(week.start).catch(() => {});
     setAdded(filled.reduce((sum, f) => sum + f.hours, 0));
@@ -74,14 +67,14 @@ export function Week({ log: latest, actions: { save, remove } }: { log: Log; act
   };
   return (
     <Page title="Last week" summary={`${dates}. Enter only hours you have not logged yet, and leave the rest empty.`}>
-      <Form submit={submit} action="Add these hours" onCancel={() => go()}>
+      <Form submit={submit} action="Add these hours" restored={draft.restored} onCancel={() => { draft.clear(); go(); }}>
         {active.map((e, i) => (
           <TextField
             key={e.id} label={[e.title, e.organization].filter(Boolean).join(', ')} hint={hint(e.id)} placeholder="Hours" inputMode="decimal" autoFocus={i === 0}
-            value={typed[e.id] ?? ''} error={problems[e.id]} onChange={(x) => setTyped((all) => ({ ...all, [e.id]: x.target.value }))}
+            value={typed[e.id] ?? ''} error={problems[e.id]} onChange={(x) => draft.set({ typed: { ...typed, [e.id]: x.target.value } })}
           />
         ))}
-        <CheckField label="These hours are an estimate" checked={estimated} onChange={setEstimated} />
+        <CheckField label="These hours are an estimate" checked={estimated} onChange={(v) => draft.set({ estimated: v })} />
       </Form>
     </Page>
   );

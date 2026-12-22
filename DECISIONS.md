@@ -90,3 +90,12 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D87 The MCAT score warning counts to the start of medical school and appears after two years, the shortest common limit: some schools count to the application instead, so it says to check.
 - D88 S7 rates only multiple-choice questions with an answer and no figure, from fixed versions of the books: the app can score nothing else, and the same questions come out every time.
 - D89 Every few steps a fresh session that did not write the code reviews it: the first review found data-loss gaps that tests and acceptance checks had passed.
+- D90 Replaces D53: each day keeps its first and its latest backup, and the 60 newest files plus the last of every month stay. Changes are backed up every 10 minutes, on closing and on opening, not only on closing: Windows can shut down without telling the app. (Objection raised in S6b.)
+- D91 Whether anything changed is found by comparing the new copy with the newest backup, byte for byte: it also notices work from before a crash and a restored file. The app has megabytes of data, so this is quick.
+- D92 A lock file in the data folder keeps a second copy of the app out, not a plug-in: it works on every system, belongs to the data and not to the program, and the system frees it after a crash.
+- D93 Closing waits up to 20 seconds for the second folder, with the window already gone. A slower drive catches up at the next start.
+- D94 Clarifies D70: only a plan's "Done by" date can pass. A plan with only a start stays open, because work that began is not over.
+- D95 Records that belong together are saved with `saveAll`, in one transaction, for any tables. Their ids come from `newId`, so later ones can point to earlier ones.
+- D96 Unsaved entries are kept in memory, not in the data file: half a form is not a record, and backups should not hold it. Closing the window asks first, from Rust, so a page that stopped working can still be closed.
+- D97 Screen tests run on Node's SQLite with the real migrations. `src/testing/database.ts` repeats the rules of `records.rs`, so change both together.
+- D98 Dates before 1950 are refused: nobody using the app has any, and a mistyped year would count in the totals.

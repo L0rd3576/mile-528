@@ -12,7 +12,7 @@ const COLOR = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|\b(?:rgba?|hsla?|okl
 const FONT = /font-?family\s*:\s*(?!\s*['"]?var\()/i;
 const PLACEHOLDER = /lorem ipsum|coming soon|\bTODO\b|\bFIXME\b/i;
 const AI = /openai|anthropic|generativelanguage|ollama|@google\/genai|langchain/i;
-const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"]+)['"]/g;
+const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*|\bimport\.meta\.glob\b[^('"]*\(\s*\[?\s*)['"]([^'"]+)['"]/g;
 const HEADINGS = ['State', 'Next', 'Failed attempts', 'Unverified', 'Concerns'];
 const LIMITS = { 'CLAUDE.md': 45, 'PROGRESS.md': 60 };
 
@@ -46,7 +46,11 @@ export function checkFiles(files) {
     if (!file.startsWith('src/') || !CODE.test(file)) continue;
     const mine = moduleOf(file);
     for (const [, spec] of text.matchAll(IMPORT)) {
-      const theirs = moduleOf(resolveImport(file, spec));
+      const target = resolveImport(file, spec);
+      // These know every module, so importing them would be a way around the rule below.
+      const top = /^src\/(app|preview)\//.exec(target)?.[1];
+      if (top && /^src\/(core|ui|modules)\//.test(file)) out.push(`${file}: imports src/${top}, which only the app itself may do`);
+      const theirs = moduleOf(target);
       if (!theirs) continue;
       if (mine && theirs !== mine) out.push(`${file}: module "${mine}" imports module "${theirs}"`);
       if (/^src\/(core|ui)\//.test(file)) out.push(`${file}: shared code imports module "${theirs}"`);

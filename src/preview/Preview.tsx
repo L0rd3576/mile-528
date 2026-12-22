@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { NotDrawn } from '../app/NotDrawn';
 import { styles, StyleRoot, systemStyle } from '../themes';
 import { EFFECTS, type Effects } from '../themes/style';
 import { Button, SelectField, Shell } from '../ui';
@@ -25,6 +26,7 @@ const SCREENS = {
   components: <Components />,
   settings: <SettingsSample key="settings" />,
   'settings-problem': <SettingsSample key="problem" broken />,
+  'not-drawn': <NotDrawn error="RangeError: Invalid time value (sample)" />,
 };
 type Screen = keyof typeof SCREENS | 'compare';
 

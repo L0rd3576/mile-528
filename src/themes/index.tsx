@@ -1,4 +1,5 @@
 import { useInsertionEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { Guard } from '../ui/layout';
 import './base/fonts.css';
 import './base/tokens.css';
 import './base/effects.css';
@@ -49,7 +50,8 @@ export function StyleRoot({ id, effects = 'full', children }: { id?: string; eff
   const { Scene } = style;
   return (
     <StyleContext value={current}>
-      {Scene && level !== 'off' && <div className="st-scene" aria-hidden="true"><Scene moving={level === 'full'} /></div>}
+      {/* A background that cannot be drawn is left out. */}
+      {Scene && level !== 'off' && <Guard at={style.id} instead={() => null}><div className="st-scene" aria-hidden="true"><Scene moving={level === 'full'} /></div></Guard>}
       {children}
     </StyleContext>
   );

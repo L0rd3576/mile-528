@@ -1,7 +1,7 @@
 //! An optional second folder that gets a copy of every backup, for another drive or a synced folder.
 //! It may be slow or missing, so nothing here holds the data, and a failure is only reported.
 use crate::{
-    backups::{extra, list},
+    backups::{extra, list, parse},
     text, with_end, Result,
 };
 use serde::Serialize;
@@ -62,6 +62,7 @@ fn copy_missing(backups: &Path, folder: &Path) -> Result<()> {
     if !folder.is_dir() {
         return Err(format!("{} cannot be found.", folder.display()));
     }
+    clear_parts(folder)?;
     let there = list(folder)?;
     let mut all = list(backups)?;
     all.extend(there.iter().cloned());
@@ -78,6 +79,17 @@ fn copy_missing(backups: &Path, folder: &Path) -> Result<()> {
             _ => Ok(()),
         };
         result.map_err(|e| format!("Copying to {} failed ({e}).", folder.display()))?;
+    }
+    Ok(())
+}
+
+/// Removes copies that were cut off, such as when the computer was switched off. One that is still in use stays.
+fn clear_parts(folder: &Path) -> Result<()> {
+    for entry in fs::read_dir(folder).map_err(text)? {
+        let entry = entry.map_err(text)?;
+        if entry.file_name().to_str().and_then(|n| n.strip_suffix(".part")).and_then(parse).is_some() {
+            let _ = fs::remove_file(entry.path());
+        }
     }
     Ok(())
 }

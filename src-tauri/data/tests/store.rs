@@ -1,4 +1,4 @@
-use premed_data::{records, second, Kind, Store, MIGRATIONS};
+use premed_data::{claim, records, second, Kind, Store, MIGRATIONS};
 use rusqlite::{types::Value as Sql, Connection};
 use serde_json::{json, Value};
 use std::{
@@ -91,7 +91,94 @@ fn new_database() {
     drop(s);
     let s = p.open(MIGRATIONS);
     assert_eq!(records::list(s.conn().unwrap(), "settings").unwrap()[0]["value"], "\"dark\"");
-    assert_eq!(kinds(&s), [Kind::Daily], "one backup a day, however often the app opens");
+    assert_eq!(kinds(&s), [Kind::Latest, Kind::Daily], "the setting was not in the first backup");
+    drop(s);
+    assert_eq!(kinds(&p.open(MIGRATIONS)), [Kind::Latest, Kind::Daily], "nothing changed, so nothing new");
+}
+
+#[test]
+fn todays_work_is_in_todays_latest_backup_and_the_second_folder() {
+    let p = Place::new();
+    let (backups, usb) = (p.at("backups"), p.at("usb"));
+    let mut s = p.open(&[V1]);
+    fs::create_dir(&usb).unwrap();
+    second::choose(&p.at("data"), &backups, &usb).unwrap();
+    let empty = contents(s.conn().unwrap());
+    let daily = backup(&s, Kind::Daily);
+
+    s.back_up();
+    assert_eq!(kinds(&s), [Kind::Daily], "nothing changed");
+    let mut earlier = String::new();
+    for body in ["morning", "evening"] {
+        add(&s, json!({ "body": body }));
+        s.back_up();
+        second::update(&backups);
+        assert_eq!(kinds(&s), [Kind::Latest, Kind::Daily], "{body}: a day has one latest backup");
+        let latest = backup(&s, Kind::Latest);
+        assert_ne!(latest, earlier);
+        for folder in [&backups, &usb] {
+            assert_eq!(contents_of(&folder.join(&latest)), contents(s.conn().unwrap()), "{body}");
+        }
+        assert_eq!(names(&usb), [daily.clone(), latest.clone()], "{body}");
+        s.back_up();
+        assert_eq!(backup(&s, Kind::Latest), latest, "{body}: not made again without a change");
+        earlier = latest;
+    }
+    assert_eq!(contents_of(&backups.join(&daily)), empty, "the first one of the day stays");
+    assert_eq!(names(&backups).len(), 3, "no leftovers beside the choice of folder");
+
+    // The computer was switched off before the app could make a backup: the next start does it.
+    add(&s, json!({ "body": "last" }));
+    drop(s);
+    let s = p.open(&[V1]);
+    assert_eq!(contents_of(&backups.join(backup(&s, Kind::Latest))), contents(s.conn().unwrap()));
+}
+
+#[test]
+fn a_copy_that_was_cut_off_is_cleared_away() {
+    let p = Place::new();
+    let s = p.open(&[V1]);
+    let usb = p.at("usb");
+    fs::create_dir(&usb).unwrap();
+    fs::write(usb.join("premed-2020-01-01T10-00-00-000Z-latest.db.part"), "half").unwrap();
+    fs::write(usb.join("my own file.db.part"), "").unwrap();
+    second::choose(&p.at("data"), &p.at("backups"), &usb).unwrap();
+    assert_eq!(second::update(&p.at("backups")).problem, None);
+    assert_eq!(names(&usb), ["my own file.db.part", &backup(&s, Kind::Daily)]);
+}
+
+#[test]
+fn only_one_copy_of_the_app_gets_the_data() {
+    let p = Place::new();
+    let first = claim(&p.at("data"));
+    assert!(first.is_some());
+    assert!(claim(&p.at("data")).is_none());
+    assert!(claim(&p.at("other data")).is_some());
+    drop(first);
+    assert!(claim(&p.at("data")).is_some(), "free again once it closes");
+}
+
+#[test]
+fn several_records_are_saved_together_or_not_at_all() {
+    let p = Place::new();
+    let s = p.open(&[V1, V2, V3]);
+    let conn = s.conn().unwrap();
+    let change = |table: &str, fields: Value| -> records::Change { serde_json::from_value(json!({ "table": table, "fields": fields })).unwrap() };
+    let id = records::new_id();
+    let all = |bad: Value| vec![change("note", json!({ "id": id, "body": "one" })), change("tag", json!({ "note": id })), change("tag", bad)];
+
+    for bad in [json!({ "note": "nobody" }), json!({ "nope": 1 })] {
+        assert!(records::save_all(conn, all(bad)).is_err());
+        assert_eq!((notes(&s).len(), records::list(conn, "tag").unwrap().len()), (0, 0));
+    }
+    let saved = records::save_all(conn, all(json!({ "note": id }))).unwrap();
+    assert_eq!((&saved[0]["body"], &saved[2]["note"]), (&json!("one"), &json!(id)));
+    assert_eq!((notes(&s).len(), records::list(conn, "tag").unwrap().len()), (1, 2));
+
+    // Changes to records that exist are taken back too.
+    let failing = vec![change("note", json!({ "id": id, "body": "two" })), change("tag", json!({ "note": "nobody" }))];
+    assert!(records::save_all(conn, failing).is_err());
+    assert_eq!(notes(&s)[0]["body"], "one");
 }
 
 #[test]
@@ -257,7 +344,7 @@ fn an_interrupted_restore_finishes_at_the_next_start() {
 fn old_backups_are_thinned_to_one_a_month() {
     let p = Place::new();
     fs::create_dir_all(p.at("backups")).unwrap();
-    for month in 1..=3 {
+    for month in 1..=4 {
         for day in 1..=28 {
             let name = format!("premed-2020-{month:02}-{day:02}T10-00-00-000Z-daily.db");
             fs::write(p.at("backups").join(name), "").unwrap();
@@ -265,9 +352,9 @@ fn old_backups_are_thinned_to_one_a_month() {
     }
     fs::write(p.at("backups").join("my own file.db"), "").unwrap();
     let kept = p.open(&[V1]).status().backups;
-    // The 30 newest are today, all 28 of March, and February 28. January 28 stays as the last of its month.
-    assert_eq!(kept.len(), 31);
-    assert_eq!(kept[30].made_at, "2020-01-28T10:00:00.000Z");
+    // The 60 newest are today, April, March, and three of February. January 28 stays as the last of its month.
+    assert_eq!(kept.len(), 61);
+    assert_eq!(kept[60].made_at, "2020-01-28T10:00:00.000Z");
     assert!(p.at("backups").join("my own file.db").exists());
 }
 
@@ -412,7 +499,7 @@ fn a_second_folder_gets_every_backup() {
     second::stop(&backups).unwrap();
     second::stop(&backups).unwrap();
     assert!(second::update(&backups).folder.is_none());
-    assert_eq!(names(&usb).len(), 3, "stopping deletes nothing");
+    assert_eq!(names(&usb).len(), 4, "stopping deletes nothing");
 }
 
 #[test]
@@ -432,9 +519,10 @@ fn the_second_folder_is_thinned_too_and_outlives_the_first() {
     second::update(&backups);
     assert_eq!(names(&usb).len(), 28);
     make(2);
+    make(3);
     second::update(&backups);
     let kept = names(&usb);
-    assert_eq!(kept.len(), 30, "28 of February and the last two of January");
+    assert_eq!(kept.len(), 60, "March, February and the last four of January");
 
     // Losing the first folder's backups never empties the second.
     for name in names(&backups).iter().filter(|n| n.ends_with(".db")) {

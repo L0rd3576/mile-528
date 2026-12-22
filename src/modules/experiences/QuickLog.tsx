@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { lastWeek, showDate, today } from '../../core/dates';
+import { hasDraft } from '../../core/drafts';
 import { go, href } from '../../core/navigation';
 import { useSetting } from '../../core/settings';
 import { Button, CheckField, Message, Section, Table } from '../../ui';
-import { HoursForm } from './forms';
+import { draftOf, HoursForm } from './forms';
 import { activeIn, hoursText, hoursWhen, inOrder, recent, type Log } from './log';
 import type { Actions } from './store';
 
@@ -18,7 +19,8 @@ export function useWeekly() {
 
 /** Logs hours for a recent experience without leaving home. `open` starts with the form of that experience showing. */
 export function QuickLog({ log, actions: { save, remove }, open: first }: { log: Log; actions: Actions; open?: string }) {
-  const [openId, setOpen] = useState(first);
+  // Hours that were left half-filled are open again.
+  const [openId, setOpen] = useState(() => first ?? recent(log).find((e) => hasDraft(draftOf(e.id, 'hours')))?.id);
   // Where the keyboard returns to when the form closes.
   const [last, setLast] = useState<string>();
   const [savedId, setSaved] = useState<string>();

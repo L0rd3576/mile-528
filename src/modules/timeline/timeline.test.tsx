@@ -2,7 +2,9 @@ import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import type { DatedGroup } from '../../core/module';
+import { dropDrafts, unsavedNames } from '../../core/drafts';
 import { useAddress } from '../../core/navigation';
+import { testDatabase } from '../../testing/database';
 import module from '.';
 import official from './official.json';
 import { CALENDARS, cycleStarted, entryYear, KINDS, milestones, planTerms, scoreWarning, suggestionsFor, termAt, type Milestone, type PlanFields } from './plan';
@@ -94,32 +96,18 @@ describe('dates', () => {
   });
 });
 
-type Row = Record<string, unknown> & { id: string; deleted_at: string | null };
-let db: Record<string, Row[]>;
-let full: boolean;
+let db: ReturnType<typeof testDatabase>;
 let groups: () => Promise<DatedGroup[]>;
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 22, 12) });
-  db = { timeline_plans: [], timeline_events: [] };
-  full = false;
+  db = testDatabase();
   groups = async () => [];
-  let last = 0;
-  mockIPC((cmd, args) => {
-    const { table, fields, id } = args as { table: string; fields: Partial<Row>; id: string };
-    const rows = db[table];
-    if (!rows) throw `no table ${table}`;
-    if (cmd === 'list_records') return rows.filter((r) => !r.deleted_at).map((r) => ({ ...r }));
-    if (full) throw 'The disk is full.';
-    if (cmd === 'remove_record') return void (rows.find((r) => r.id === id)!.deleted_at = 'now');
-    let row = rows.find((r) => r.id === fields.id);
-    if (!row) rows.push(row = { id: fields.id ?? `event-${++last}`, deleted_at: null });
-    Object.assign(row, { ...fields, id: row.id, deleted_at: null });
-    return { ...row };
-  });
+  mockIPC(db.answer);
 });
 afterEach(() => {
   cleanup();
+  dropDrafts();
   clearMocks();
   vi.useRealTimers();
   location.hash = '';
@@ -179,7 +167,7 @@ describe('screens', () => {
     expect(screen.getByLabelText<HTMLSelectElement>('Start medical school in').value).toBe('2028');
     date(/^Graduated/, '2024');
     await click('Make my timeline');
-    expect(db.timeline_plans).toMatchObject([{ id: 'plan', graduated: 1, graduated_on: '2024', entry_year: 2028, calendar: null }]);
+    expect(db.live('timeline_plans')).toMatchObject([{ id: 'plan', graduated: 1, graduated_on: '2024', entry_year: 2028, calendar: null }]);
     expect(screen.getByText('Graduated').textContent).toBe('Graduated2024');
   });
 
@@ -256,7 +244,7 @@ describe('screens', () => {
 
   test('a failed save keeps what was typed, and a failed removal says so', async () => {
     await setUp();
-    full = true;
+    db.failing = (action) => action !== 'list';
     await click('Remove Interviews');
     expect(page()).toContain('The disk is full. Nothing was changed.');
     await open('new');
@@ -289,6 +277,26 @@ describe('screens', () => {
     await setUp();
     expect(page()).toContain('Some entries are missing here');
     expect(row('Interviews')).toBeTruthy();
+  });
+
+  test('half-filled forms survive leaving, and a removed event takes its form along', async () => {
+    await open();
+    fill('Last term before you graduate', '2028-spring');
+    await open();
+    expect(screen.getByLabelText<HTMLSelectElement>('Last term before you graduate').value).toBe('2028-spring');
+    await click('Make my timeline');
+    await open('new');
+    fill('Name', 'Trip');
+    await open();
+    await open('new');
+    expect(screen.getByLabelText<HTMLInputElement>('Name').value).toBe('Trip');
+    await click('Cancel');
+    await click('Change Interviews');
+    fill('Name', 'My interviews');
+    expect(unsavedNames()).toEqual(['Interviews']);
+    await open();
+    await click('Remove Interviews');
+    expect(unsavedNames()).toEqual([]);
   });
 
   test('an unknown address says so', async () => {

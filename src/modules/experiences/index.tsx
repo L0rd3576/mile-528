@@ -37,7 +37,7 @@ function Experiences({ path: [id, part] }: { path: string[] }) {
   if (id === 'new') {
     return (
       <Page title="New experience" summary="Only a type and a name are needed. Everything else can wait.">
-        <ExperienceForm log={log} save={actions.save} onDone={show} onCancel={() => go('experiences')} />
+        <ExperienceForm log={log} saveAll={actions.saveAll} onDone={show} onCancel={() => go('experiences')} />
       </Page>
     );
   }
@@ -45,7 +45,7 @@ function Experiences({ path: [id, part] }: { path: string[] }) {
   if (open && part === 'edit') {
     return (
       <Page title={`Edit ${open.title}`}>
-        <ExperienceForm key={open.id} log={log} experience={open} save={actions.save} onDone={show} onCancel={() => show(open.id)} />
+        <ExperienceForm key={open.id} log={log} experience={open} saveAll={actions.saveAll} onDone={show} onCancel={() => show(open.id)} />
       </Page>
     );
   }

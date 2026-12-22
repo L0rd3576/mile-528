@@ -42,6 +42,8 @@ h3 { font-size: var(--text-md); }
   padding: var(--space-6) var(--space-3) var(--space-4);
   background: var(--color-nav); color: var(--color-nav-text);
 }
+/* Places the app moves the keyboard to, which do nothing themselves. */
+[tabindex='-1']:focus-visible { outline: none; }
 .ui-nav :focus-visible { outline-color: var(--color-nav-text); }
 .ui-nav-name { padding: 0 var(--space-3); font-weight: var(--weight-heading); }
 .ui-nav-items { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -77,7 +79,7 @@ h3 { font-size: var(--text-md); }
 .ui-button.is-primary:hover:enabled { background: var(--color-accent-strong); border-color: var(--color-accent-strong); color: var(--color-on-accent); }
 .ui-button.is-text { padding-inline: 0; border-color: transparent; background: none; box-shadow: none; color: var(--color-accent); }
 .ui-button.is-text:hover:enabled { text-decoration: underline; }
-.ui-button:disabled { background: none; border: var(--border) dashed var(--color-control); box-shadow: none; color: var(--color-muted); cursor: not-allowed; }
+.ui-button:disabled, .ui-button[aria-disabled='true'] { background: none; border: var(--border) dashed var(--color-control); box-shadow: none; color: var(--color-muted); cursor: not-allowed; }
 
 /* Fields */
 .ui-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }

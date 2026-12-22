@@ -12,6 +12,11 @@ test('module boundaries', () => {
   fails({ 'src/modules/mcat/a.ts': "import x from '@/modules/timeline'" }, /imports module "timeline"/);
   fails({ 'src/core/a.ts': "const x = import('../modules/mcat/b')" }, /shared code/);
   passes({ 'src/modules/mcat/a.ts': "import x from './b'\nimport y from '../../core/db'" });
+  // The app and the workbench know every module, so importing them would be a way around.
+  fails({ 'src/core/a.ts': "import { modules } from '../app/modules'" }, /imports src\/app/);
+  fails({ 'src/ui/a.tsx': "import x from '../preview/Experiences'" }, /imports src\/preview/);
+  fails({ 'src/modules/mcat/a.ts': "export { modules } from '../../app/modules'" }, /imports src\/app/);
+  fails({ 'src/ui/a.ts': "const all = import.meta.glob<Module>('../modules/*/index.tsx')" }, /shared code/);
   passes({ 'src/app/registry.ts': "import x from '../modules/mcat'" });
 });
 

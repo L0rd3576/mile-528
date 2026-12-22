@@ -45,3 +45,7 @@ test('a vague date covers its whole year or month', () => {
   expect([firstDay('2025-06-14'), lastDay('2025-06-14')]).toEqual(['2025-06-14', '2025-06-14']);
   expect(['2025', '2025-06', '2025-06-14'].map(showDate)).toEqual(['2025', 'Jun 2025', 'Jun 14, 2025']);
 });
+
+test('a date that cannot exist is shown as it is saved', () => {
+  expect(showDate('2026-19-39')).toBe('2026-19-39');
+});

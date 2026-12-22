@@ -2,39 +2,26 @@ import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { lastWeek, rangeProblems } from '../../core/dates';
+import { dropDrafts, unsavedNames } from '../../core/drafts';
 import { useAddress } from '../../core/navigation';
 import { loadSettings } from '../../core/settings';
+import { testDatabase, type Row } from '../../testing/database';
 import module from '.';
 import guides from './guides.json';
-import { categories, periodTexts, readHours, totals, typeOf, TYPES, weekHours, type Hours, type HoursFields, type Period } from './log';
+import { categories, hoursWhen, isOverdue, periodTexts, readHours, totals, typeOf, TYPES, weekHours, type Hours, type HoursFields, type Period } from './log';
 
-type Row = Record<string, unknown> & { id: string; deleted_at: string | null };
-/** Stands in for the database, and outlives the screens, so a test can restart them. */
-let db: Record<string, Row[]>;
-let failing: (cmd: string, table: string) => boolean;
+/** Outlives the screens, so a test can restart them. */
+let db: ReturnType<typeof testDatabase>;
 
 beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 21, 12) });
-  db = { settings: [], experiences: [], experience_periods: [], experience_hours: [] };
-  failing = () => false;
-  let last = 0;
-  mockIPC((cmd, args) => {
-    const { table, fields, id } = args as { table: string; fields: Partial<Row>; id: string };
-    const rows = db[table];
-    if (!rows) throw `no table ${table}`;
-    if (failing(cmd, table)) throw 'The disk is full.';
-    if (cmd === 'list_records') return rows.filter((r) => !r.deleted_at).map((r) => ({ ...r }));
-    if (cmd === 'remove_record') return void (rows.find((r) => r.id === id)!.deleted_at = 'now');
-    let row = rows.find((r) => r.id === fields.id);
-    // Only settings bring their own id. The counter keeps the order of records made in the same instant.
-    if (!row) rows.push(row = { id: table === 'settings' ? fields.id! : `${table}-${++last}`, created_at: `${new Date().toISOString()}.${String(last).padStart(4, '0')}`, deleted_at: null });
-    Object.assign(row, { ...fields, id: row.id, updated_at: new Date().toISOString(), deleted_at: null });
-    return { ...row };
-  });
+  db = testDatabase();
+  mockIPC(db.answer);
   await loadSettings();
 });
 afterEach(() => {
   cleanup();
+  dropDrafts();
   clearMocks();
   vi.useRealTimers();
   location.hash = '';
@@ -64,7 +51,7 @@ const date = (label: RegExp, value: string) => {
 };
 const page = () => document.querySelector('main')!.textContent!;
 const stat = (label: RegExp) => screen.getByText(label, { selector: 'dt' }).nextSibling?.textContent;
-const live = (table: string) => (db[table] ?? []).filter((r) => !r.deleted_at);
+const live = (table: string) => db.live(table);
 
 async function add(type: string, name: string, more: () => void = () => {}) {
   await open('new');
@@ -91,6 +78,16 @@ describe('calculations', () => {
     expect(totals(plan, '2027-01-01')).toEqual({ done: 0, estimated: 0, planned: 0 });
   });
 
+  test('a plan with only a start never counts as past', () => {
+    const plan = h('planned', 100, { start_on: '2027-01-10' });
+    for (const now of ['2027-01-10', '2027-01-11', '2030-01-01']) {
+      expect(isOverdue(plan, now), now).toBe(false);
+      expect(totals([plan], now).planned, now).toBe(100);
+    }
+    expect(hoursWhen(plan)).toBe('From Jan 10, 2027');
+    expect(hoursWhen({ ...plan, kind: 'done' })).toBe('Jan 10, 2027');
+  });
+
   test('hours are read as typed or refused', () => {
     expect(['40', ' 7.5 ', '.5', '1,200', '1,200.5'].map(readHours)).toEqual([40, 7.5, 0.5, 1200, 1200.5]);
     for (const bad of ['', '1,5', 'ten', '-3', '1e3', '5h']) expect(readHours(bad), bad).toBeNaN();
@@ -111,18 +108,24 @@ describe('calculations', () => {
 });
 
 test('the timeline gets every experience with its dates as they are known', async () => {
-  const row = (id: string, more: object) => ({ id, created_at: id, updated_at: id, deleted_at: null, ...more });
-  db.experiences = [
-    row('a', { type: 'research', title: 'Lab', status: 'current' }),
-    row('b', { type: 'work', title: 'Barista', status: 'finished' }),
-    row('c', { type: 'award', title: 'Prize', status: 'finished', received_on: '2024' }),
-  ];
-  db.experience_periods = [row('p', { experience_id: 'a', start_on: '2025-06', end_on: null })];
+  db.save('experiences', { id: 'a', type: 'research', title: 'Lab', status: 'current' });
+  db.save('experiences', { id: 'b', type: 'work', title: 'Barista', status: 'finished' });
+  db.save('experiences', { id: 'c', type: 'award', title: 'Prize', status: 'finished', received_on: '2024' });
+  db.save('experience_periods', { experience_id: 'a', start_on: '2025-06' });
   expect((await module.dated!()).map((d) => [d.title, d.text, d.spans])).toEqual([
     ['Prize', 'Date received: 2024', [{ start: '2024', end: null }]],
     ['Lab', 'Jun 2025 to now', [{ start: '2025-06', end: null, going: true }]],
     ['Barista', 'Dates unknown', []],
   ]);
+});
+
+test('a deleted experience is not on the timeline, though its dates stay in the file', async () => {
+  await add('research', 'Lab', () => date(/^Started/, '2025-06'));
+  await click('Delete this experience');
+  expect(live('experience_periods')).toHaveLength(1);
+  expect(await module.dated!()).toEqual([]);
+  await click('Undo');
+  expect((await module.dated!()).map((d) => d.title)).toEqual(['Lab']);
 });
 
 describe('types and application categories', () => {
@@ -284,7 +287,7 @@ describe('screens', () => {
   test('a plan whose time has passed stops counting until the user says it happened', async () => {
     await add('research', 'Assistant');
     const [{ id }] = live('experiences') as [Row];
-    db.experience_hours!.push({ id: 'old', deleted_at: null, experience_id: id, kind: 'planned', hours: 30, estimated: 1, start_on: null, end_on: '2026-11', note: null, updated_at: '2026-01-01T00:00:00Z' });
+    db.save('experience_hours', { experience_id: id, kind: 'planned', hours: 30, estimated: 1, end_on: '2026-11' });
     await open(id);
     expect([stat(/hours completed/), stat(/planned/)]).toEqual(['0', '0']);
     await click('Count as completed');
@@ -302,22 +305,107 @@ describe('screens', () => {
     expect(page()).toContain('Renewed once.');
   });
 
-  test('trying again after a failed save keeps what was typed and adds nothing twice', async () => {
-    failing = (cmd, table) => cmd === 'save_record' && table === 'experience_hours';
+  test('a save that fails halfway leaves nothing behind, and trying again adds everything once', async () => {
+    const counts = () => ['experiences', 'experience_periods', 'experience_hours'].map((t) => live(t).length);
+    db.failing = (action, table) => action === 'save' && table === 'experience_hours';
     await add('work', 'Barista', () => { date(/^Started/, '2024'); fill(/^Hours so far/, '40'); });
     expect(page()).toContain('The disk is full.');
-    failing = () => false;
+    expect(document.activeElement?.textContent).toContain('This was not saved');
+    expect(counts()).toEqual([0, 0, 0]);
+    db.failing = () => false;
     await click('Save experience');
-    expect([live('experiences').length, live('experience_periods').length, live('experience_hours').length]).toEqual([1, 1, 1]);
+    expect(counts()).toEqual([1, 1, 1]);
     expect(stat(/hours completed/)).toBe('40');
   });
 
+  test('a refused form moves the keyboard to its first problem', async () => {
+    await open('new');
+    screen.getByRole('button', { name: 'Save experience' }).focus();
+    await click('Save experience');
+    expect(document.activeElement).toBe(screen.getByLabelText('Type'));
+    fill('Type', 'work');
+    await click('Save experience');
+    expect(document.activeElement).toBe(screen.getByLabelText('Your role'));
+  });
+
+  test('a day needs a year that can be right', async () => {
+    await add('work', 'Barista');
+    await click('Log hours');
+    fill('Hours', '4');
+    fill('Date', '0026-12-20');
+    await click('Save hours');
+    expect(page()).toContain('Type the year with four digits.');
+    fill('Date', '1926-12-20');
+    await click('Save hours');
+    expect(page()).toContain('This is before 1950.');
+    expect(live('experience_hours')).toEqual([]);
+    fill('Date', '2026-12-20');
+    await click('Save hours');
+    expect(live('experience_hours')).toMatchObject([{ start_on: '2026-12-20' }]);
+  });
+
+  const value = (label: string | RegExp) => screen.getByLabelText<HTMLInputElement>(label, { selector: 'input, select, textarea' }).value;
+
+  test('a half-filled form is still there after leaving the page, until it is saved or cancelled', async () => {
+    await open('new');
+    fill('Type', 'work');
+    fill('Your role', 'Barista');
+    fill(/^Notes/, 'Long notes');
+    await open();
+    await open('new');
+    expect([value('Type'), value('Your role'), value(/^Notes/)]).toEqual(['work', 'Barista', 'Long notes']);
+    expect(page()).toContain('not saved yet');
+    await click('Cancel');
+    await open('new');
+    expect(value('Your role')).toBe('');
+    await add('work', 'Barista');
+    await open('new');
+    expect(value('Your role')).toBe('');
+  });
+
+  test('half-filled hours survive leaving, and another form in between', async () => {
+    await add('work', 'Barista');
+    const { id } = live('experiences')[0]!;
+    await click('Log hours');
+    fill('Hours', '4');
+    await open();
+    // The form is open again, and midnight does not move the day it was started on.
+    on(2026, 12, 22);
+    await open(id);
+    expect([value('Hours'), value('Date')]).toEqual(['4', '2026-12-21']);
+    await click('Add dates');
+    date(/^Started/, '2024');
+    await click('Save dates');
+    await click('Log hours');
+    expect(value('Hours')).toBe('4');
+    await click('Save hours');
+    await click('Log hours');
+    expect(value('Hours')).toBe('');
+  });
+
+  test('an edit kept from before changes only what was typed, and goes away with its entry', async () => {
+    await add('work', 'Barista');
+    const { id } = live('experiences')[0]!;
+    await open(id, 'edit');
+    fill(/^Location/, 'Main Street');
+    await open();
+    db.save('experiences', { id, notes: 'Added meanwhile' });
+    await open(id, 'edit');
+    await click('Save changes');
+    expect(live('experiences')).toMatchObject([{ location: 'Main Street', notes: 'Added meanwhile' }]);
+    await click('Log hours');
+    fill('Hours', '4');
+    expect(unsavedNames()).toEqual(['Hours for Barista']);
+    await click('Delete this experience');
+    expect(unsavedNames()).toEqual([]);
+  });
+
   test('data that cannot be read says so, and does not look empty', async () => {
-    failing = () => true;
+    db.failing = () => true;
     await open();
     expect(page()).toContain('The disk is full.');
     expect(page()).not.toContain('No experiences yet');
-    failing = () => false;
+    db.failing = () => false;
     await click('Try again');
     expect(page()).toContain('No experiences yet');
     await open('gone');
@@ -484,21 +572,30 @@ describe('weekly catch-up', () => {
     expect(page()).toContain('A longer total you entered may already include this week.');
   });
 
-  test('trying again after a save that failed halfway adds nothing twice', async () => {
+  test('a week that fails halfway adds nothing, and trying again adds everything once', async () => {
     await add('work', 'Barista');
     await add('research', 'Assistant');
     await open('week');
     fill('Assistant', '5');
     fill('Barista', '7');
     let saves = 0;
-    failing = (cmd, table) => cmd === 'save_record' && table === 'experience_hours' && ++saves === 2;
+    db.failing = (action, table) => action === 'save' && table === 'experience_hours' && ++saves === 2;
     await click('Add these hours');
     expect(page()).toContain('The disk is full.');
-    expect(live('experience_hours')).toHaveLength(1);
-    expect(page()).not.toContain('already logged');
+    expect(live('experience_hours')).toEqual([]);
     fill('Assistant', '');
     await click('Add these hours');
     expect(live('experience_hours')).toMatchObject([{ experience_id: idOf('Barista'), hours: 7 }]);
     expect(page()).toContain('Added 7 hours');
+  });
+
+  test('a half-filled week keeps its hours and its dates into the next week', async () => {
+    await add('work', 'Barista');
+    await open('week');
+    fill('Barista', '7');
+    on(2026, 12, 28);
+    await open('week');
+    await click('Add these hours');
+    expect(live('experience_hours')).toMatchObject([{ hours: 7, start_on: '2026-12-14', end_on: '2026-12-20' }]);
   });
 });

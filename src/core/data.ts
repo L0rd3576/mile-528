@@ -2,7 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 
 /** `madeAt` is UTC. */
-export type BackupFile = { name: string; madeAt: string; kind: 'daily' | 'before-update' | 'before-restore' };
+export type BackupFile = { name: string; madeAt: string; kind: 'daily' | 'latest' | 'before-update' | 'before-restore' };
 
 export type DataStatus = {
   /** Why the data could not be opened. Nothing can be read or saved while this is set. */
@@ -38,6 +38,9 @@ export const stopSecondFolder = () => invoke<SecondFolder>('stop_second_folder')
 /** The window is hidden until this is called. The background is a six-digit hex color. */
 export const showWindow = (background: string) => invoke<void>('show_window', { background });
 
+/** The names of forms with unsaved entries. Closing the window asks first while there are any. */
+export const reportUnsaved = (names: string[]) => invoke<void>('set_unsaved', { names });
+
 type Value = string | number | boolean | null;
 
 /** What the database adds to every record. Dates are UTC. */
@@ -49,6 +52,17 @@ export const records = <T extends Record<string, Value>>(table: string) => ({
   list: () => invoke<Saved<T>[]>('list_records', { table }),
   /** Adds a record, or changes the given fields of the one with this id. Saving a deleted record brings it back. */
   save: (fields: Partial<T> & { id?: string }) => invoke<Saved<T>>('save_record', { table, fields }),
+  /** The same as `save`, but for `saveAll`. */
+  change: (fields: Partial<T> & { id?: string }): Change => ({ table, fields }),
   /** Can be undone with `save({ id })`. */
   remove: (id: string) => invoke<void>('remove_record', { table, id }),
 });
+
+/** One record to save, made with `records(table).change(fields)`. */
+export type Change = { table: string; fields: Record<string, Value | undefined> };
+
+/** Saves several records of any tables, in order. Either all of them are saved or none. */
+export const saveAll = (changes: Change[]) => invoke<Saved<Record<string, Value>>[]>('save_records', { changes });
+
+/** An id for a new record, for when others saved together with it must point to it. */
+export const newId = () => invoke<string>('new_id');

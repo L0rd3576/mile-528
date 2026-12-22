@@ -58,11 +58,8 @@ export const categories = (type: Type, from: Guides = guides) =>
     return from[g].checked && category ? [{ guide: from[g].name, category }] : [];
   });
 
-/** Hours still to come whose time has passed. They are not counted until the user says what happened. */
-export const isOverdue = (h: HoursFields, now: string) => {
-  const by = h.end_on ?? h.start_on;
-  return h.kind === 'planned' && !!by && lastDay(by) < now;
-};
+/** Hours still to come whose last day has passed. They are not counted until the user says what happened. Without a last day, a plan stays open. */
+export const isOverdue = (h: HoursFields, now: string) => h.kind === 'planned' && !!h.end_on && lastDay(h.end_on) < now;
 
 /** Completed and planned are never added together. `estimated` is the part of `done` that is an estimate. */
 export function totals(hours: HoursFields[], now: string) {
@@ -118,7 +115,8 @@ export const inOrder = <T extends PeriodFields>(all: T[]) => [...all].sort((a, b
 export function hoursWhen({ kind, start_on: start, end_on: end }: HoursFields) {
   if (start && end && start !== end) return `${showDate(start)} to ${showDate(end)}`;
   if (end && !start) return `${kind === 'planned' ? 'By' : 'Until'} ${showDate(end)}`;
-  return start ? showDate(start) : kind === 'planned' ? 'No date set' : 'Date unknown';
+  if (start) return kind === 'planned' && !end ? `From ${showDate(start)}` : showDate(start);
+  return kind === 'planned' ? 'No date set' : 'Date unknown';
 }
 
 /** What the timeline shows, the earliest first and unknown dates last. */

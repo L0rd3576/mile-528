@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { records } from '../../core/data';
+import { dropDrafts } from '../../core/drafts';
 import type { Event, EventFields, Milestone, Plan, PlanFields } from './plan';
 
 const plans = records<PlanFields>('timeline_plans');
@@ -32,8 +33,10 @@ export function useTimeline() {
   );
   useEffect(() => { void load(); }, [load]);
 
-  const run = async (work: Promise<unknown>, undo: typeof last = null) => {
+  /** With the id of what is taken away, its half-filled form goes too. */
+  const run = async (work: Promise<unknown>, undo: typeof last = null, gone?: string) => {
     await work;
+    if (gone) dropDrafts(gone);
     setLast(undo);
     await load();
   };
@@ -42,12 +45,12 @@ export function useTimeline() {
     saveEvent: (fields) => run(events.save({ ...fields, hidden: 0 })),
     remove: ({ id, kind, title, basis }) => {
       const done = `Removed ${title}`;
-      if (basis === 'own') return run(events.remove(id), { title: done, undo: () => events.save({ id }) });
-      if (basis === 'changed') return run(events.save({ id, hidden: 1 }), { title: done, undo: () => events.save({ id, hidden: 0 }) });
+      if (basis === 'own') return run(events.remove(id), { title: done, undo: () => events.save({ id }) }, id);
+      if (basis === 'changed') return run(events.save({ id, hidden: 1 }), { title: done, undo: () => events.save({ id, hidden: 0 }) }, id);
       // Nothing of it was saved so far. Without dates, it is worked out again if it comes back.
-      return run(events.save({ id, kind, title, start_on: null, end_on: null, note: null, hidden: 1 }), { title: done, undo: () => events.remove(id) });
+      return run(events.save({ id, kind, title, start_on: null, end_on: null, note: null, hidden: 1 }), { title: done, undo: () => events.remove(id) }, id);
     },
-    reset: ({ id, title }) => run(events.remove(id), { title: `Your changes to ${title} are gone`, undo: () => events.save({ id }) }),
+    reset: ({ id, title }) => run(events.remove(id), { title: `Your changes to ${title} are gone`, undo: () => events.save({ id }) }, id),
     bringBack: ({ id, start_on }) => run(start_on ? events.save({ id, hidden: 0 }) : events.remove(id)),
   };
   const undo = async () => { if (last) await run(last.undo()); };

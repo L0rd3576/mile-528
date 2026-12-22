@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { restoreData, type BackupFile, type DataStatus, type SecondFolder } from '../core/data';
 import type { ListedModule } from '../core/module';
 import { go } from '../core/navigation';
-import { Button, Message, Page } from '../ui';
+import { Button, Guard, Message, Page } from '../ui';
 import { DataProblem } from './DataProblem';
+import { PartNotDrawn } from './NotDrawn';
 import { when } from './YourData';
 
 const settingsButton = (text: string) => <Button onClick={() => go('settings')}>{text}</Button>;
@@ -111,5 +112,5 @@ function Cards({ modules }: { modules: ListedModule[] }) {
 }
 
 function CardList({ modules }: { modules: ListedModule[] }) {
-  return modules.flatMap((m) => m.cards?.map((Card, i) => <Card key={`${m.id}.${i}`} />) ?? []);
+  return modules.flatMap((m) => m.cards?.map((Card, i) => <Guard key={`${m.id}.${i}`} instead={(e) => <PartNotDrawn name={m.name} error={e} />}><Card /></Guard>) ?? []);
 }

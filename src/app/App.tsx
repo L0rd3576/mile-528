@@ -1,19 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
 import { dataStatus, secondFolder, showWindow, type DataStatus, type SecondFolder } from '../core/data';
+import { dropDrafts } from '../core/drafts';
 import { APP_NAME } from '../core/name';
 import { href, useAddress } from '../core/navigation';
 import { loadSettings } from '../core/settings';
 import { StyleRoot } from '../themes';
-import { Shell } from '../ui';
+import { Guard, Shell } from '../ui';
 import { Home } from './Home';
 import { dated, modules } from './modules';
+import { NotDrawn, PartNotDrawn } from './NotDrawn';
 import { Settings, useLook } from './Settings';
 
-const HOUR = 60 * 60 * 1000;
+/** As often as src-tauri/src/lib.rs makes backups. */
+const REFRESH = 10 * 60 * 1000;
 
 export function App() {
   const { style, effects } = useLook();
-  const [place = '', ...path] = useAddress();
+  const address = useAddress();
+  const [place = '', ...path] = address;
+  const screen = address.join('/');
   const [status, setStatus] = useState<DataStatus | null>(null);
   const [error, setError] = useState('');
   const [second, setSecond] = useState<SecondFolder | null>(null);
@@ -26,10 +31,14 @@ export function App() {
   }, []);
   useEffect(() => {
     load();
-    const timer = setInterval(load, HOUR);
+    const timer = setInterval(load, REFRESH);
     return () => clearInterval(timer);
   }, [load]);
+  // A day's latest backup is replaced all the time, so the list is read again when it is shown.
+  useEffect(() => { if (place === 'settings') load(); }, [place, load]);
   const restored = async () => {
+    // They belong to the data that was replaced.
+    dropDrafts();
     // If this fails, the status says why.
     await loadSettings().catch(() => {});
     setVersion((v) => v + 1);
@@ -40,7 +49,7 @@ export function App() {
   useEffect(() => {
     showWindow(getComputedStyle(document.documentElement).getPropertyValue('--color-bg').trim()).catch(() => {});
   }, []);
-  useEffect(() => { document.documentElement.scrollTop = 0; }, [place]);
+  useEffect(() => { document.documentElement.scrollTop = 0; }, [screen]);
 
   const problem = error || status?.problem;
   const open = problem ? undefined : modules.find((m) => m.id === place);
@@ -53,17 +62,20 @@ export function App() {
 
   return (
     <StyleRoot id={style} effects={effects}>
-      <title>{APP_NAME}</title>
       <Shell name={APP_NAME} items={items}>
-        {place === 'settings' ? (
-          <Settings {...shared} onSecond={setSecond}>
-            {modules.map((m) => m.Settings && <m.Settings key={`${m.id}.${version}`} />)}
-          </Settings>
-        ) : open ? (
-          <open.Page key={`${open.id}.${version}`} path={path} dated={dated} />
-        ) : (
-          <Home key={version} {...shared} modules={modules} />
-        )}
+        <Guard at={`${screen}.${version}`} instead={(e) => <NotDrawn error={e} />}>
+          {place === 'settings' ? (
+            <Settings {...shared} onSecond={setSecond}>
+              {modules.map((m) => m.Settings && (
+                <Guard key={`${m.id}.${version}`} instead={(e) => <PartNotDrawn name={m.name} error={e} />}><m.Settings /></Guard>
+              ))}
+            </Settings>
+          ) : open ? (
+            <open.Page key={`${open.id}.${version}`} path={path} dated={dated} />
+          ) : (
+            <Home key={version} {...shared} modules={modules} />
+          )}
+        </Guard>
       </Shell>
     </StyleRoot>
   );

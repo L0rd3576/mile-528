@@ -32,11 +32,21 @@ export function lastWeek(now: string): Week {
   return { start: addDays(now, -sinceMonday - 7), end: addDays(now, -sinceMonday - 1) };
 }
 
+/** Nobody using this app did anything before this year, so an earlier one is a typing mistake. */
+const FIRST_YEAR = 1950;
+
+/** What is wrong with one date that is filled in, if anything. With `now`, it may not lie after it. */
+export function dateProblem(date: string, now?: string) {
+  if (!isDate(date)) return 'Type the year with four digits.';
+  if (+date.slice(0, 4) < FIRST_YEAR) return `This is before ${FIRST_YEAR}. Check the year.`;
+  return now && firstDay(date) > now ? 'This is in the future.' : undefined;
+}
+
 /** What is wrong with a start and end, if anything. With `now`, neither may lie after it. */
 export function rangeProblems(start: string, end: string, now?: string): { start?: string; end?: string } {
   const problem = (d: string) => {
     if (d && !isDate(d)) return 'Give at least a four-digit year, or clear this date.';
-    return d && now && firstDay(d) > now ? 'This is in the future.' : undefined;
+    return d ? dateProblem(d, now) : undefined;
   };
   const found = { start: problem(start), end: problem(end) };
   if (!found.start && !found.end && start && end && lastDay(end) < firstDay(start)) found.end = 'This is before the start.';
@@ -67,7 +77,9 @@ export function pieces({ start, end, going }: Span, now: string): Piece[] {
 /** "Jan 2027 to Apr 2027", or one date. */
 export const showRange = (start: string, end: string | null) => (end && end !== start ? `${showDate(start)} to ${showDate(end)}` : showDate(start));
 
+/** A date that cannot exist, from a file changed in another program, is shown as it is. */
 export function showDate(date: string) {
+  if (!isDate(date)) return date;
   const parts = date.split('-').length;
   return new Intl.DateTimeFormat('en-US', {
     timeZone: 'UTC', year: 'numeric', month: parts > 1 ? 'short' : undefined, day: parts > 2 ? 'numeric' : undefined,

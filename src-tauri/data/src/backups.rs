@@ -4,20 +4,27 @@ use rusqlite::{Connection, OpenFlags};
 use serde::Serialize;
 use std::{collections::HashSet, fs, path::Path};
 
-/// The newest files kept. The last one of every month is also kept, for good.
-const KEEP: usize = 30;
+/// The newest files kept, about a month of use with two a day. The last one of every month is also kept, for good.
+const KEEP: usize = 60;
 const TIME: usize = "2026-12-21T10-15-30-123Z".len();
 
 #[derive(Clone, Copy, PartialEq, Debug, Serialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Kind {
+    /// The first of a day, from before that day's work.
     Daily,
+    /// The newest of a day. The next one replaces it.
+    Latest,
     BeforeUpdate,
     BeforeRestore,
 }
 
-const KINDS: [(Kind, &str); 3] =
-    [(Kind::Daily, "daily"), (Kind::BeforeUpdate, "before-update"), (Kind::BeforeRestore, "before-restore")];
+const KINDS: [(Kind, &str); 4] = [
+    (Kind::Daily, "daily"),
+    (Kind::Latest, "latest"),
+    (Kind::BeforeUpdate, "before-update"),
+    (Kind::BeforeRestore, "before-restore"),
+];
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -35,7 +42,7 @@ pub(crate) fn stamp() -> Result<String> {
     Ok(now.replace([':', '.'], "-"))
 }
 
-fn parse(name: &str) -> Option<BackupFile> {
+pub(crate) fn parse(name: &str) -> Option<BackupFile> {
     let rest = name.strip_prefix("premed-")?.strip_suffix(".db")?;
     let (time, end) = (rest.get(..TIME)?, rest.get(TIME..)?.strip_prefix('-')?);
     let kind = KINDS.iter().find(|(_, n)| *n == end)?.0;
@@ -58,20 +65,29 @@ pub(crate) fn list(folder: &Path) -> Result<Vec<BackupFile>> {
     Ok(found)
 }
 
-pub(crate) fn make(conn: &Connection, folder: &Path, kind: Kind) -> Result<()> {
-    fs::create_dir_all(folder).map_err(text)?;
+fn new_name(kind: Kind) -> Result<String> {
     let end = KINDS.iter().find(|(k, _)| *k == kind).map_or("", |(_, n)| n);
-    copy(conn, &folder.join(format!("premed-{}-{end}.db", stamp()?)))
+    Ok(format!("premed-{}-{end}.db", stamp()?))
 }
 
-/// The backups that can go: all but the newest ones and the last of every month. Give it the newest first.
+pub(crate) fn make(conn: &Connection, folder: &Path, kind: Kind) -> Result<()> {
+    fs::create_dir_all(folder).map_err(text)?;
+    copy(conn, &folder.join(new_name(kind)?))
+}
+
+/// The backups that can go: a day's latest ones that were replaced, and of the rest all but the newest and the last of
+/// every month. Give it the newest first.
 pub(crate) fn extra(list: &[BackupFile]) -> Vec<&BackupFile> {
-    let mut months = HashSet::new();
+    let (mut days, mut months) = (HashSet::new(), HashSet::new());
     let mut extra = Vec::new();
-    for (i, b) in list.iter().enumerate() {
+    let mut kept = 0;
+    for b in list {
+        let replaced = b.kind == Kind::Latest && !days.insert(b.made_at.get(..10));
         let last_of_month = months.insert(b.made_at.get(..7));
-        if i >= KEEP && !last_of_month {
+        if replaced || (kept >= KEEP && !last_of_month) {
             extra.push(b);
+        } else {
+            kept += 1;
         }
     }
     extra
@@ -101,15 +117,29 @@ pub(crate) fn newest_with_entries(folder: &Path, list: &[BackupFile]) -> Option<
     list.iter().find(filled).cloned()
 }
 
-/// Makes today's backup if there is none, then clears out old ones.
-pub(crate) fn daily(conn: &Connection, folder: &Path) -> Result<()> {
+/// Backs up the data: the first time each day, and after that whenever it differs from the newest backup.
+/// Then clears out old ones.
+pub(crate) fn update(conn: &Connection, folder: &Path) -> Result<()> {
     let now = stamp()?;
-    if list(folder)?.iter().any(|b| b.kind == Kind::Daily && b.made_at.get(..10) == now.get(..10)) {
-        return Ok(());
+    let all = list(folder)?;
+    if all.iter().any(|b| b.kind == Kind::Daily && b.made_at.get(..10) == now.get(..10)) {
+        make_latest(conn, folder, all.first())?;
+    } else {
+        make(conn, folder, Kind::Daily)?;
     }
-    make(conn, folder, Kind::Daily)?;
     for b in extra(&list(folder)?) {
         fs::remove_file(folder.join(&b.name)).map_err(text)?;
     }
     Ok(())
+}
+
+/// Copies of the same data are the same byte for byte, so comparing files also notices changes from before a restart.
+fn make_latest(conn: &Connection, folder: &Path, newest: Option<&BackupFile>) -> Result<()> {
+    let new = folder.join("new.db");
+    copy(conn, &new)?;
+    let old = newest.and_then(|b| fs::read(folder.join(&b.name)).ok());
+    if old.is_some() && old == fs::read(&new).ok() {
+        return fs::remove_file(&new).map_err(text);
+    }
+    fs::rename(&new, folder.join(new_name(Kind::Latest)?)).map_err(text)
 }

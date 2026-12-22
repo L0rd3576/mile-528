@@ -15,7 +15,7 @@ use rusqlite::{
 use serde::Serialize;
 use std::{
     fmt::Display,
-    fs,
+    fs::{self, File, TryLockError},
     path::{Path, PathBuf},
 };
 
@@ -29,6 +29,22 @@ pub(crate) fn text(e: impl Display) -> String {
 const FILE: &str = "user.db";
 /// A checked copy about to become the data file. If the app stops halfway, the next start finishes the job.
 const INCOMING: &str = "incoming.db";
+
+/// Holds the data folder for one running copy of the app. The system frees it when that copy ends, however it ends.
+pub struct Claim(#[allow(dead_code)] Option<File>);
+
+/// None when another copy of the app has this data open: two would overwrite each other's changes.
+/// When the lock itself cannot be made, neither can the data be opened, and the store says why.
+pub fn claim(folder: &Path) -> Option<Claim> {
+    let _ = fs::create_dir_all(folder);
+    let Ok(file) = File::options().create(true).truncate(false).write(true).open(folder.join("in-use.lock")) else {
+        return Some(Claim(None));
+    };
+    match file.try_lock() {
+        Err(TryLockError::WouldBlock) => None,
+        _ => Some(Claim(Some(file))),
+    }
+}
 
 pub struct Store {
     folder: PathBuf,
@@ -55,7 +71,7 @@ impl Store {
     pub fn open(folder: &Path, backups: &Path, migrations: &'static [&'static str]) -> Store {
         let conn = open_data(folder, backups, migrations);
         let mut store = Store { folder: folder.into(), backups: backups.into(), migrations, conn, backup_problem: None };
-        store.daily_backup();
+        store.back_up();
         store
     }
 
@@ -78,10 +94,10 @@ impl Store {
         }
     }
 
-    /// Makes today's backup if there is none. A failure is shown in the status and does not stop the app.
-    pub fn daily_backup(&mut self) {
+    /// Backs up what changed. A failure is shown in the status and does not stop the app.
+    pub fn back_up(&mut self) {
         if let Ok(conn) = &self.conn {
-            self.backup_problem = backups::daily(conn, &self.backups).err();
+            self.backup_problem = backups::update(conn, &self.backups).err();
         }
     }
 
@@ -96,7 +112,7 @@ impl Store {
     pub fn restore_backup(&mut self, name: &str) -> Result<()> {
         // Only names from the list, so a name can never point outside the folder.
         let found = backups::list(&self.backups)?.into_iter().find(|b| b.name == name);
-        let file = found.ok_or("That backup no longer exists.")?;
+        let file = found.ok_or("That backup was replaced by a newer one. Leave Settings and come back to see the current ones.")?;
         self.restore(&self.backups.join(file.name))
     }
 

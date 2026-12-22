@@ -1,9 +1,17 @@
 //! Reading and writing records. Ids, dates and soft deletes are handled here so no module can forget them.
 use crate::{text, Result};
 use rusqlite::{params_from_iter, types::Value as Sql, types::ValueRef, Connection, OptionalExtension, Row};
+use serde::Deserialize;
 use serde_json::{Map, Value};
 
 pub type Record = Map<String, Value>;
+
+/// One record to save, in any table.
+#[derive(Deserialize)]
+pub struct Change {
+    pub table: String,
+    pub fields: Record,
+}
 
 /// Set by this file only.
 const STAMPS: [&str; 3] = ["created_at", "updated_at", "deleted_at"];
@@ -50,6 +58,11 @@ fn to_record(row: &Row, names: &[String]) -> rusqlite::Result<Record> {
     Ok(record)
 }
 
+/// Ids made later sort later.
+pub fn new_id() -> String {
+    uuid::Uuid::now_v7().to_string()
+}
+
 /// Every record that is not deleted, oldest first.
 pub fn list(conn: &Connection, table: &str) -> Result<Vec<Record>> {
     let names = columns(conn, table)?;
@@ -63,7 +76,7 @@ pub fn list(conn: &Connection, table: &str) -> Result<Vec<Record>> {
 pub fn save(conn: &Connection, table: &str, mut fields: Record) -> Result<Record> {
     let names = columns(conn, table)?;
     let id = match fields.remove("id") {
-        None | Some(Value::Null) => uuid::Uuid::now_v7().to_string(),
+        None | Some(Value::Null) => new_id(),
         Some(Value::String(s)) if !s.is_empty() => s,
         Some(_) => return Err("an id must be text".into()),
     };
@@ -91,6 +104,15 @@ pub fn save(conn: &Connection, table: &str, mut fields: Record) -> Result<Record
     };
     conn.execute(&sql, params_from_iter(values)).map_err(text)?;
     conn.query_row(&format!("SELECT * FROM \"{table}\" WHERE id = ?1"), [&id], |r| to_record(r, &names)).map_err(text)
+}
+
+/// Saves several records in order, in one transaction: a failure leaves nothing of any of them behind.
+pub fn save_all(conn: &Connection, changes: Vec<Change>) -> Result<Vec<Record>> {
+    // Dropping it without a commit takes everything back.
+    let all = conn.unchecked_transaction().map_err(text)?;
+    let saved = changes.into_iter().map(|c| save(&all, &c.table, c.fields)).collect::<Result<_>>()?;
+    all.commit().map_err(text)?;
+    Ok(saved)
 }
 
 /// Marks a record deleted. The row stays, so it can be brought back and a later sync can pass the deletion on.

@@ -5,7 +5,7 @@ import { List } from '../modules/experiences/List';
 import type { Experience, ExperienceFields, Hours, HoursFields, Log, Period } from '../modules/experiences/log';
 import type { Actions } from '../modules/experiences/store';
 import { Week } from '../modules/experiences/Week';
-import { Button, Message, Page } from '../ui';
+import { Button, Form, Message, Page, TextField } from '../ui';
 
 const stamps = { created_at: '2026-12-01T18:00:00Z', updated_at: '2026-12-01T18:00:00Z', deleted_at: null };
 const blank = { organization: null, status: 'finished', location: null, contact_name: null, contact_details: null, issuer: null, received_on: null, expires_on: null, notes: null } as const;
@@ -42,7 +42,7 @@ const log: Log = {
 
 /** Saving only works in the app. */
 const refuse = () => Promise.reject(new Error('Samples cannot be saved.'));
-export const actions: Actions = { save: refuse, remove: refuse };
+export const actions: Actions = { save: refuse, saveAll: refuse, remove: refuse };
 const nothing = () => {};
 /** Some of last week is logged, and one longer total may include it. */
 const week = lastWeek(today());
@@ -59,13 +59,20 @@ export const EXPERIENCES = {
   'experiences-empty': <List log={{ experiences: [], periods: [], hours: [] }} />,
   'experiences-new': (
     <Page title="New experience" summary="Only a type and a name are needed. Everything else can wait.">
-      <ExperienceForm log={log} save={refuse} onDone={nothing} onCancel={nothing} />
+      <ExperienceForm log={log} saveAll={refuse} onDone={nothing} onCancel={nothing} />
+    </Page>
+  ),
+  'experiences-restored': (
+    <Page title="Change a stretch of time">
+      <Form submit={refuse} action="Save dates" restored onCancel={nothing}>
+        <TextField label="Year it started" defaultValue="2024" />
+      </Form>
     </Page>
   ),
   'experiences-week': <Week log={weekLog} actions={actions} />,
   'experiences-edit': (
     <Page title="Edit EMT certification">
-      <ExperienceForm log={log} experience={emt} save={refuse} onDone={nothing} onCancel={nothing} />
+      <ExperienceForm log={log} experience={emt} saveAll={refuse} onDone={nothing} onCancel={nothing} />
     </Page>
   ),
   'experiences-detail': <Detail log={log} experience={scribe} actions={actions} />,

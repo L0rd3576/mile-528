@@ -15,7 +15,7 @@ const good: DataStatus = {
   backupProblem: null,
   backupFolder: 'C:\\Users\\sample\\AppData\\Roaming\\app.premed.backups',
   backups: [
-    backup('2026-12-20T15:02:00Z'), backup('2026-12-19T22:40:00Z', 'before-restore'), offer,
+    backup('2026-12-20T23:10:00Z', 'latest'), backup('2026-12-20T15:02:00Z'),backup('2026-12-19T22:40:00Z', 'before-restore'), offer,
     backup('2026-12-17T01:30:00Z', 'before-update'), backup('2026-12-16T16:05:00Z'), backup('2026-11-30T18:20:00Z'),
   ],
   offer: null,

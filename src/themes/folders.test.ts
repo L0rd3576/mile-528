@@ -68,7 +68,7 @@ test('a module is added by adding one folder and one registry line', async () =>
   const page = await app('#/added/one/two');
   expect(page).toContain('href="#/added" aria-current="page">Added module</a>');
   expect(page).toContain('<main>Added page one+two</main>');
-  expect(await app('#/')).toContain('<h1>Home</h1>');
+  expect(await app('#/')).toContain('>Home</h1>');
   writeFileSync(registry, before);
 }, 60_000);
 

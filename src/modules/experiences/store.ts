@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { records } from '../../core/data';
+import { records, saveAll, type Change } from '../../core/data';
+import { dropDrafts } from '../../core/drafts';
 import { dated, type ExperienceFields, type HoursFields, type Log, type PeriodFields } from './log';
 
 type Fields = { experiences: ExperienceFields; periods: PeriodFields; hours: HoursFields };
 type Table = keyof Fields;
 
-const tables = {
+export const tables = {
   experiences: records<ExperienceFields>('experiences'),
   periods: records<PeriodFields>('experience_periods'),
   hours: records<HoursFields>('experience_hours'),
@@ -14,6 +15,8 @@ const tables = {
 export type Actions = {
   /** Adds or changes one record and gives its id. */
   save: <T extends Table>(table: T, fields: Partial<Fields[T]> & { id?: string }) => Promise<string>;
+  /** Adds or changes several records, made with `tables`. Either all of them are saved or none. */
+  saveAll: (changes: Change[]) => Promise<void>;
   /** Deletes one record and offers to undo it. `what` names it for the user. */
   remove: (table: Table, id: string, what: string) => Promise<void>;
 };
@@ -44,13 +47,19 @@ export function useLog() {
     await load();
     return id;
   };
+  const saveSeveral: Actions['saveAll'] = async (changes) => {
+    await saveAll(changes);
+    setRemoved(null);
+    await load();
+  };
   const remove: Actions['remove'] = async (table, id, what) => {
     await tables[table].remove(id);
+    dropDrafts(id);
     setRemoved({ table, id, what });
     await load();
   };
   const undo = async () => {
     if (removed) await save(removed.table, { id: removed.id });
   };
-  return { log, error, load, removed, undo, actions: { save, remove } };
+  return { log, error, load, removed, undo, actions: { save, saveAll: saveSeveral, remove } };
 }

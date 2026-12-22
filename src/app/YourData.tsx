@@ -4,7 +4,8 @@ import { APP_NAME } from '../core/name';
 import { Button, Message, Section, Table } from '../ui';
 
 const KINDS: Record<BackupFile['kind'], string> = {
-  daily: 'Daily',
+  daily: 'First of the day',
+  latest: 'Latest of the day',
   'before-update': 'Before an app update',
   'before-restore': 'Before a restore',
 };
@@ -53,7 +54,7 @@ export function YourData({ status, onRestored }: { status: DataStatus; onRestore
   return (
     <Section
       title="Your data"
-      note={`Everything is saved on this computer and backed up every day you use the app. Backups are in ${status.backupFolder}`}
+      note={`Everything is saved on this computer. Changes are backed up while the app is open and when you close it, and each day keeps its first and its latest backup. Backups are in ${status.backupFolder}`}
       action={!status.problem && <Button disabled={busy} onClick={save}>Save a copy</Button>}
     >
       {status.backupProblem && (
