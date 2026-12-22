@@ -87,6 +87,7 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 ### S8 - Knowledge library: one complete topic
 - Read: 5.1, 5.5, 5.9, 5.11, 5.12
 - Build: Topic list, concept types and links, content pack format and validator, one full topic of sourced concepts from an approved content lab trial, a reader for it.
+- Notes: The topic is in `content-lab/trials/1`: `items.json`, `approvals.json`, `sources.json`. Convert it by script so trial 2 converts the same way. Improve the format where the app needs it, but never reword the content. Only items approved for a use are shown for that use; `c-kcat` is unverified and must stay hidden, along with links to it. The topic list comes from `docs/mcat-outline.json`. Design the format for thousands of concepts, figures, and passages with several questions. The reader is where a student learns the topic, so make it a pleasure to read: the explanation first, then what it is confused with, the common mistake, and sources last. Show which parts of the outline have content and which do not, honestly and without looking broken.
 - Done when: Bad packs, missing sources and broken links are rejected with a clear message. The topic uses at least four concept types, and one group of related concepts shares named features. User checks its accuracy.
 - Not included: More topics, study activities.
 

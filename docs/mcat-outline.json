@@ -1,0 +1,242 @@
+{
+ "source": "https://students-residents.aamc.org/media/9261/download",
+ "title": "What's on the MCAT Exam? (AAMC, 2020 edition, the one AAMC links in December 2026)",
+ "checked": "2026-12-22",
+ "note": "Names and approximate share of each section. Shares vary from test to test. CARS (Critical Analysis and Reasoning Skills) tests no content categories.",
+ "skills": [
+  {
+   "id": 1,
+   "name": "Knowledge of Scientific Concepts and Principles",
+   "percent": 35
+  },
+  {
+   "id": 2,
+   "name": "Scientific Reasoning and Problem-solving",
+   "percent": 45
+  },
+  {
+   "id": 3,
+   "name": "Reasoning about the Design and Execution of Research",
+   "percent": 10
+  },
+  {
+   "id": 4,
+   "name": "Data-based and Statistical Reasoning",
+   "percent": 10
+  }
+ ],
+ "sections": [
+  {
+   "id": "bb",
+   "name": "Biological and Biochemical Foundations of Living Systems",
+   "concepts": [
+    {
+     "id": 1,
+     "name": "Biomolecules have unique properties that determine how they contribute to the structure and function of cells and how they participate in the processes necessary to maintain life",
+     "percent": 55,
+     "categories": [
+      {
+       "id": "1A",
+       "name": "Structure and function of proteins and their constituent amino acids"
+      },
+      {
+       "id": "1B",
+       "name": "Transmission of genetic information from the gene to the protein"
+      },
+      {
+       "id": "1C",
+       "name": "Transmission of heritable information from generation to generation and the processes that increase genetic diversity"
+      },
+      {
+       "id": "1D",
+       "name": "Principles of bioenergetics and fuel molecule metabolism"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "Highly organized assemblies of molecules, cells, and organs interact to carry out the functions of living organisms",
+     "percent": 20,
+     "categories": [
+      {
+       "id": "2A",
+       "name": "Assemblies of molecules, cells, and groups of cells within single cellular and multicellular organisms"
+      },
+      {
+       "id": "2B",
+       "name": "The structure, growth, physiology, and genetics of prokaryotes and viruses"
+      },
+      {
+       "id": "2C",
+       "name": "Processes of cell division, differentiation, and specialization"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "name": "Complex systems of tissues and organs sense the internal and external environments of multicellular organisms, and through integrated functioning, maintain a stable internal environment within an ever-changing external environment",
+     "percent": 25,
+     "categories": [
+      {
+       "id": "3A",
+       "name": "Structure and functions of the nervous and endocrine systems and ways these systems coordinate the organ systems"
+      },
+      {
+       "id": "3B",
+       "name": "Structure and integrative functions of the main organ systems"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cp",
+   "name": "Chemical and Physical Foundations of Biological Systems",
+   "concepts": [
+    {
+     "id": 4,
+     "name": "Complex living organisms transport materials, sense their environment, process signals, and respond to changes using processes understood in terms of physical principles",
+     "percent": 40,
+     "categories": [
+      {
+       "id": "4A",
+       "name": "Translational motion, forces, work, energy, and equilibrium in living systems"
+      },
+      {
+       "id": "4B",
+       "name": "Importance of fluids for the circulation of blood, gas movement, and gas exchange"
+      },
+      {
+       "id": "4C",
+       "name": "Electrochemistry and electrical circuits and their elements"
+      },
+      {
+       "id": "4D",
+       "name": "How light and sound interact with matter"
+      },
+      {
+       "id": "4E",
+       "name": "Atoms, nuclear decay, electronic structure, and atomic chemical behavior"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "name": "The principles that govern chemical interactions and reactions form the basis for a broader understanding of the molecular dynamics of living systems",
+     "percent": 60,
+     "categories": [
+      {
+       "id": "5A",
+       "name": "Unique nature of water and its solutions"
+      },
+      {
+       "id": "5B",
+       "name": "Nature of molecules and intermolecular interactions"
+      },
+      {
+       "id": "5C",
+       "name": "Separation and purification methods"
+      },
+      {
+       "id": "5D",
+       "name": "Structure, function, and reactivity of biologically relevant molecules"
+      },
+      {
+       "id": "5E",
+       "name": "Principles of chemical thermodynamics and kinetics"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ps",
+   "name": "Psychological, Social, and Biological Foundations of Behavior",
+   "concepts": [
+    {
+     "id": 6,
+     "name": "Biological, psychological, and sociocultural factors influence the ways that individuals perceive, think about, and react to the world",
+     "percent": 25,
+     "categories": [
+      {
+       "id": "6A",
+       "name": "Sensing the environment"
+      },
+      {
+       "id": "6B",
+       "name": "Making sense of the environment"
+      },
+      {
+       "id": "6C",
+       "name": "Responding to the world"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "name": "Biological, psychological, and sociocultural factors influence behavior and behavior change",
+     "percent": 35,
+     "categories": [
+      {
+       "id": "7A",
+       "name": "Individual influences on behavior"
+      },
+      {
+       "id": "7B",
+       "name": "Social processes that influence human behavior"
+      },
+      {
+       "id": "7C",
+       "name": "Attitude and behavior change"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "name": "Psychological, sociocultural, and biological factors influence the way we think about ourselves and others, as well as how we interact with others",
+     "percent": 20,
+     "categories": [
+      {
+       "id": "8A",
+       "name": "Self-identity"
+      },
+      {
+       "id": "8B",
+       "name": "Social thinking"
+      },
+      {
+       "id": "8C",
+       "name": "Social interactions"
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "name": "Cultural and social differences influence well-being",
+     "percent": 15,
+     "categories": [
+      {
+       "id": "9A",
+       "name": "Understanding social structure"
+      },
+      {
+       "id": "9B",
+       "name": "Demographic characteristics and processes"
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "name": "Social stratification and access to resources influence well-being",
+     "percent": 5,
+     "categories": [
+      {
+       "id": "10A",
+       "name": "Social inequality"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

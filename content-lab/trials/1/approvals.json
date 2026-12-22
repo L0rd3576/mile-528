@@ -1,0 +1,137 @@
+{
+ "c-mm-equation": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "All nine quotes match their sources, both calculations recompute, and an uncited source gives the same equation.",
+  "checked": "2026-12-22",
+  "round": "final-check"
+ },
+ "c-km": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question",
+   "feed"
+  ],
+  "reason": "Definition confirmed in three sources. Affinity caveat follows from Km = (k-1 + kcat)/k1, which both cited papers print.",
+  "checked": "2026-12-22",
+  "round": "final-check"
+ },
+ "c-kcat": {
+  "status": "unverified",
+  "score": 2,
+  "uses": [],
+  "reason": "Condition 4 says rate ratio equals kcat ratio at equal Km; false when enzyme amounts differ, this concept's own scenario.",
+  "checked": "2026-12-22",
+  "round": "final-check3",
+  "note": "Reworded after the last check exactly as the checker asked. Hidden until a fresh check passes."
+ },
+ "c-double-reciprocal": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Slope and both intercepts confirmed in Wang and an uncited source; quotes match; all three calculations recompute.",
+  "checked": "2026-12-22",
+  "round": "final-check"
+ },
+ "c-competitive": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question",
+   "feed"
+  ],
+  "reason": "Sources directly state binding, Km, Vmax, plot pattern and malonate example; LibreTexts agrees; both calculations recomputed.",
+  "checked": "2026-12-22",
+  "round": "final-check3"
+ },
+ "c-uncompetitive": {
+  "status": "approved",
+  "score": 4,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "All cited claims confirmed. 'Rate is lower at every substrate concentration' is true but has no evidence entry.",
+  "checked": "2026-12-22",
+  "round": "final-check3"
+ },
+ "c-mixed": {
+  "status": "approved",
+  "score": 4,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Binding, Vmax and plot claims confirmed. Km direction follows from Eq 16, but no cited passage states it in words.",
+  "checked": "2026-12-22",
+  "round": "final-check3"
+ },
+ "c-noncompetitive": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Both definitions quoted correctly and the conflict is stated; Eq 16, script and LibreTexts confirm unchanged Km needs equal binding.",
+  "checked": "2026-12-22",
+  "round": "final-check2"
+ },
+ "q-rate-prediction": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Blind answer matches. Numbers recompute, every wrong option fails, and each 'would be correct if' note holds.",
+  "checked": "2026-12-22",
+  "round": "final-check"
+ },
+ "q-turnover-comparison": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Blind answer matches. All eight calculations recompute, quotes support their claims, and every wrong option fails.",
+  "checked": "2026-12-22",
+  "round": "final-check"
+ },
+ "q-plot-pattern": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Blind answer matches; table forces Vmax within 0.6% of normal; all example percentages and crossing positions recalculated.",
+  "checked": "2026-12-22",
+  "round": "final-check2"
+ },
+ "q-binding-mode": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Blind answer matches; every 'would be correct if' value recalculated; no wrong option fits unchanged Km with lower Vmax.",
+  "checked": "2026-12-22",
+  "round": "final-check2"
+ }
+}
