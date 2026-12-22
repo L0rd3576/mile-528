@@ -115,7 +115,8 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 ### S10 - Guided brainstorm
 - Read: 6.1
 - Build: Question sets as data, one at a time, quick and deep versions, autosave.
-- Done when: Closing midway loses nothing. User tries it on a real experience.
+- Notes: Built before S7 to S9 because it depends on nothing in them. Questions ask for concrete moments, people, numbers, mistakes and changes of mind, never "how did this make you grow?" Each question is short, answerable in a sentence, and can bring a hint. Sets fit every type: an award or a certification needs different questions than a job. The AMCAS rule in 6.1's history (own writing) means the app never joins answers into prose. Remind about patient privacy once, where people type.
+- Done when: Closing midway loses nothing, tested by killing the app between answers. Every type has a quick and a deep set, and no set asks something its type cannot answer. A session can be repeated later without overwriting earlier answers. Answers show on the experience, each with its date, and can be edited or deleted with undo. Someone with one vague memory still finishes the quick set with something useful. Screenshots reviewed in all three styles. User tries it on a real experience (may come later).
 - Not included: Generated text.
 
 ### S11 - Writing workspace
