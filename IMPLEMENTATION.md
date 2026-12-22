@@ -93,13 +93,15 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 
 ### S8b - Study activities from one library
 - Read: 5.1, 5.3, 5.9, 5.11
-- Build: Activity plug-in system with multi-stage items, three activities on the S8 topic (flashcard, comparison, flip the question at its first two levels), one written passage set with a figure, confidence, shared attempt history, simple review queue.
-- Done when: A fourth activity is added without touching content or core. A lucky guess returns early in a different activity. Every stage of a flipped question is saved. User finds the generated items worth doing.
-- Not included: Mastery formula, more topics, CARS.
+- Build: Activity plug-in system with multi-stage items, three activities on the S8 topic (flashcard, "which one is it?" comparison, flip the question at its first two levels, whose first stage is the plain multiple choice question), confidence before every answer, shared attempt history, simple review queue, a start button on the topic and on the MCAT page.
+- Notes: One folder per activity. An activity declares what it needs from a concept or question, its options, screens and scoring; nothing else in the app names an activity. Read `features`, `switches` and `correctIf`. An activity refuses a concept that cannot make a good item, and a test lists what each one refuses and why. Attempts store what was shown, so old history still makes sense after content changes. Results carry the kind of thinking (recognise, recall, apply). Attempts will grow to many thousands: give them their own queries. Wording made by an activity from content must read like a person wrote it: print every item the topic can produce, read them all, and fix or refuse the bad ones. The two flip levels are checked by the app; when several edits would work, accept them all. Keyboard: a whole session without the mouse. The screen is still and quiet while answering, and the reward comes between items.
+- Passages: no approved passage exists yet, so none ships. Test one with a figure and several questions as a fixture, including saved attempts.
+- Done when: A fourth activity is added in a test without touching content, core or the other activities. A lucky guess returns early in a different activity. Every stage of a flipped question is saved, and quitting midway loses no finished stage. A confident wrong answer comes back first. Every item was read and listed. Screenshots reviewed in all three styles. User finds the items worth doing (may come later).
+- Not included: Mastery formula, weighted mixes, more topics, CARS.
 
 ### S8c - Study menu and mixer
 - Read: 5.10
-- Build: Menu made from the installed activities, single-style sessions, weighted mix, topic and length choices, saved recipes.
+- Build: A "report a problem" button on every concept, item and question, saved locally with what was shown and listed in Settings, where it can be exported. Menu made from the installed activities, single-style sessions, weighted mix, topic and length choices, saved recipes.
 - Done when: Over a long simulated session the styles match the weights when every style fits. Unsuitable styles fall back sensibly. A style set to zero never appears. A new activity shows up in the menu with no menu edits.
 - Not included: Study plans across weeks.
 

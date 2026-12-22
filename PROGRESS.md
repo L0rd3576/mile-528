@@ -37,21 +37,20 @@ Verified in S8:
 - `npm run shots`: no errors or overflow. Library screens were looked at in Light, Dark and Biomimetic, some of them narrow.
 
 ## Next
-S8b, after the user has checked the topic. The order is in IMPLEMENTATION.md.
+S8b. The user checks the topic when ready. The order is in IMPLEMENTATION.md.
 
 ## Failed attempts
 - Taking screenshots in several tabs of one browser: hidden tabs draw no frames and hang.
 
 ## Unverified
 - **The accuracy of the topic, by the user.** S8 is done only after that. Open MCAT, Control of Enzyme Activity. "What each claim is based on" shows the quotes.
-- The name "Control of Enzyme Activity" is from a search summary of AAMC pages, not the official document (`content-lab/trials/1/writer-doubts.md`). The category 1A is official.
 - The brainstorm on a real experience, by the user. Whether the questions bring back memories can only be judged that way.
 - Any form with a screen reader, and the timeline with a real person. The keyboard's place was tested only in the test browser, not in Edge.
 - Shutting down Windows with the app open: at most the last 10 minutes are missing from the backups until the next start, but this was not tried. Nor were a slow or real second drive, power loss during a save, uninstalling, or another computer.
 
 ## Concerns
 - Source addresses are plain text: the app cannot open web pages yet. S9 needs that for its links.
-- Design 5.5 asks for a "report a problem" button on every item. S8 did not list it, so it is not built and needs a step.
+- Design 5.5 asks for a "report a problem" button on every item. It is planned in S8c.
 - Two computers sharing one second folder would replace each other's latest backup of a day. Each needs its own folder.
 - Step sessions have no web access. `official.json` has no source page for the MCAT facts, and dates for entry in 2028 need adding once published. Term months are typical ones.
 - For S11: AMCAS allows three extra date ranges per entry and anticipated hours. AACOMAS asks for average weekly hours and does not take planned experiences. Our AACOMAS match for some types is our judgment (D75).
