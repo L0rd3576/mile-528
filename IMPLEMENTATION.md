@@ -14,6 +14,8 @@ Step ids never change. Insert new work as `S4b`.
 ### S1 - Look and components
 - Read: 4, 11
 - Build: Theme tokens, light and dark, core components, and one realistic screen each for experiences, timeline and MCAT using sample data. A deliberately extreme test theme.
+- Direction: calm, clean and simple. Clear type hierarchy, generous space, one accent color, little decoration. Avoid the generic look: gradients, glowing cards, emoji icons, everything in a rounded box. Text contrast meets WCAG AA. Fonts are bundled, not loaded from the web. MCAT is the most developed of the three screens.
+- Screenshots: one command saves every screen in light, dark and the test theme at 1200x800 and 420 wide to `.logs/shots/`. Look at them and fix what is weak before finishing.
 - Done when: Switching themes restyles every component with no component edits. Screenshots reviewed. **User approves the look.**
 - Not included: Real data, the other styles.
 
