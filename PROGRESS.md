@@ -31,7 +31,6 @@ S5.
 - Taking screenshots in several tabs of one browser: hidden tabs draw no frames and hang.
 
 ## Unverified
-- The 0.3.0 installer and the update from 0.2.0 with it.
 - Experience forms used by hand in the real app, by keyboard, or with a screen reader.
 - Windows' file and folder windows, a second folder on a real drive, power loss during a save, uninstalling, another computer.
 - OpenStax questions: how many are usable, and whether answer keys are available (S7).

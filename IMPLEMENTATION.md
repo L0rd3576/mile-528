@@ -57,13 +57,18 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 ### S5 - Quick log and weekly catch-up
 - Read: 6, 8
 - Build: Quick log from home, weekly prompt listing active experiences.
-- Done when: Known experience logged in under 15 seconds. Prompt can be dismissed or turned off.
+- Notes: The weekly prompt appears inside the app when it is opened, not as a Windows notification. Tone is helpful, never guilt. One screen logs several experiences for the past week at once.
+- Done when: Logging today's hours for a recent experience takes at most four actions from home, by mouse and by keyboard. Prompt can be dismissed for the week or turned off, and never appears with no current experiences. Weeks are right across month, year and clock changes. Works in all three styles.
 - Not included: Phone.
 
 ### S6 - Timeline: first version
 - Read: 7
 - Build: Setup questions, terms, editable suggested milestones, simple timeline that includes experiences.
-- Done when: Correct dates for zero, one and two gap years.
+- Facts, checked 2026-12-21; keep them in a data file with source and date, and label future years "expected":
+  - AMCAS, for entry in fall 2027: opened May 5, submission May 28, first sent to schools June 26, 2026 (students-residents.aamc.org/media/18811/download).
+  - AACOMAS 2026-2027: opened for submissions May 4, 2026, and schools receive applications from then (aacom.org/become-a-doctor/apply-to-medical-school).
+  - MCAT: tests run January to September, scores take about 30 to 35 days. Schools commonly accept scores two to three years old; it differs by school.
+- Done when: Correct dates for zero, one and two gap years, and for someone who already graduated. Suggestions explain themselves, can be moved or removed, and are never overwritten after the user edits them. Works for semesters, quarters and trimesters. Experiences with rough or missing dates display honestly. Screenshots reviewed in all three styles.
 - Not included: Course planner.
 
 ### S7 - Question source check
