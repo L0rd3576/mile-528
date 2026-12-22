@@ -16,6 +16,8 @@
 4. The coordinating chat checks each "done when" itself, including screenshots. Passing tests alone is not acceptance.
 5. A failed step gets one fresh retry with the failure written in PROGRESS.md. After that, rethink the step.
 
+After every phase, and before real data depends on new code, a fresh session reviews the code and must prove each finding. Data loss is fixed before the next feature.
+
 Steps run one at a time. Lesson batches (S18, S23) may run beside coding because they only touch `content/`.
 
 ## When to ask the user

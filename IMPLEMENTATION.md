@@ -71,6 +71,13 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 - Done when: Correct dates for zero, one and two gap years, and for someone who already graduated. Suggestions explain themselves, can be moved or removed, and are never overwritten after the user edits them. Works for semesters, quarters and trimesters. Experiences with rough or missing dates display honestly. Screenshots reviewed in all three styles.
 - Not included: Course planner.
 
+### S6b - Fixes from the first code review
+- Read: 3, 6, 11
+- Build: The fixes for every finding in `docs/review-2026-12-22.md` (read it in full). It was written before S6: finding 8 is probably solved by `dated`, so check that deleted experiences never reach the timeline, and look for the same problems in the timeline's own code. Start with finding 7, so later tests run against the real tables.
+- Notes: Suggested fixes are suggestions; choose better ones where they exist. Reproduce each problem with a failing test before fixing it, where a test can show it. Saving several records at once will also be used for study activities, so keep it general.
+- Done when: Work entered today is in a backup, and in the second folder, after closing the app, tested in the built program. Two copies cannot run on the same data. A plan with only a start date is never counted as past. A failed multi-part save leaves nothing behind. A half-filled form survives leaving the page and coming back. A drawing error still leaves Settings and Restore reachable. The screen tests use the real migrations. Every finding is fixed, or listed in PROGRESS.md with a reason.
+- Not included: New features.
+
 ### S7 - Question source check
 - Read: 5.5, 5.6
 - Build: Script that converts one biology and one psychology chapter from OpenStax. Report: questions found, answers available, topic fit.
@@ -178,7 +185,7 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 
 ### S19 - Question packs
 - Read: 5.5, 5.6
-- Build: Import whatever S7 approved.
+- Build: First count questions per AAMC topic in both books by script, then import whatever S7 approved. Decide where explanations come from: OpenStax gives none for multiple choice, and its AI terms stop a session from reading the questions.
 - Done when: Every item has a source, attribution and checked answer.
 - Not included: Original questions.
 

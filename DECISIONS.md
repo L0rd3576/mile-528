@@ -88,3 +88,5 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D85 Modules offer dated things through `dated` in the module contract, and the app passes them to every page: the timeline shows experiences without importing them.
 - D86 The timeline dashes years without a month, draws nothing for unknown dates, and never draws an unknown end: a guessed bar would look known.
 - D87 The MCAT score warning counts to the start of medical school and appears after two years, the shortest common limit: some schools count to the application instead, so it says to check.
+- D88 S7 rates only multiple-choice questions with an answer and no figure, from fixed versions of the books: the app can score nothing else, and the same questions come out every time.
+- D89 Every few steps a fresh session that did not write the code reviews it: the first review found data-loss gaps that tests and acceptance checks had passed.

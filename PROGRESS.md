@@ -29,23 +29,23 @@ Verified in S6:
 - `npm run shots`: no errors or overflow. The timeline and its forms were looked at in a mix of Light, Dark and Biomimetic, wide and narrow.
 
 ## Next
-S7.
+S6b, then S10. S7 waits for the user's ratings.
 
 ## Failed attempts
 - Taking screenshots in several tabs of one browser: hidden tabs draw no frames and hang.
 
 ## Unverified
 - The timeline with a real person, and any form with a screen reader.
-- The update from 0.4.0 to 0.5.0 through the installer.
 - Windows' file and folder windows, a second folder on a real drive, power loss during a save, uninstalling, another computer.
-- OpenStax questions: how many are usable, and whether answer keys are available (S7).
+- OpenStax questions: whether they are good enough. In the two chapters tried, all 28 multiple-choice questions have an answer key but no explanations (`content-lab/openstax-report.md`).
 
 ## Concerns
 - Step sessions have no web access. Official facts are looked up by the coordinating chat and put in the brief.
 - `official.json` has no source page for the MCAT facts, because the brief named none. The timeline says so. Dates for entry in 2028 need adding once published.
 - Term months are typical ones, not from the user's school. The reasons in `suggestions.json` are general advice, not quotes from an official page.
 - For S11: AMCAS allows three extra date ranges per entry and anticipated hours. AACOMAS asks for average weekly hours and does not take planned experiences. Our AACOMAS match for some types is our judgment (D75).
-- Waiting for the user: does Biomimetic feel right, and what should change in any style?
+- Waiting for the user: rate 20 questions in `private/openstax/rate.html` (S7). Biomimetic is approved.
+- An outside review found ways to lose recent work and miscount planned hours: `docs/review-2026-12-22.md`. S6b fixes them.
 - The weekly screen covers only the last full week, and quick log only experiences marked Current. Planned hours do not go down as hours are logged.
 - Undo ends when the user changes something else or leaves the screen. After that, only a backup brings a deleted entry back.
 - Backups are not encrypted. Note fields ask the user to leave out patient details, but nothing enforces it.
