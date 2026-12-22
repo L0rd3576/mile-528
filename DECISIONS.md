@@ -24,3 +24,8 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D21 Installer is per-user and unsigned: needs no admin rights or paid certificate; revisit signing before outside testers join.
 - D22 TypeScript stays on 6.0: typescript-eslint does not support 7 yet.
 - D23 `npm run check` leaves out Rust: S0 has no Rust logic, and `npm run installer` compiles it. Add Rust checks when S2 brings database code.
+- D24 Sample screens live in `src/preview` behind `preview.html`, not in the installed app: invented data and unfinished pages there could be mistaken for real ones. (Objection raised in S1.)
+- D25 `themes.test.ts` checks that styles use only tokens, that themes define the same ones, and that text contrast meets AA: five styles are too many to check by eye.
+- D26 Figtree for the interface, Source Serif 4 for passages only: long reading should look different from controls. Both are free to bundle (OFL).
+- D27 One blue accent; green and red only mean right and wrong or an error, always with words: the accent must not be read as a result.
+- D28 Screenshots use the installed Edge or Chrome, one browser per look: no large test browser to download, and tabs sharing a browser hang.

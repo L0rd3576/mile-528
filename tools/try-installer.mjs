@@ -1,8 +1,9 @@
-// Installs the built installer for this user, opens the installed app, and checks the page rendered.
+// Installs the built installer for this user, opens the installed app, and checks the page rendered with its fonts.
 // Windows only. Run `npm run installer` first. The app stays installed.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { connect, until } from './cdp.mjs';
 
 const PORT = 9333;
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
@@ -23,41 +24,22 @@ let exited = false;
 app.on('exit', () => { exited = true; });
 app.on('error', (e) => { exited = true; console.error(e.message); });
 
-async function send(socket, method, params = {}) {
-  const id = Math.floor(Math.random() * 1e9);
-  return new Promise((resolve) => {
-    const listen = ({ data }) => {
-      const message = JSON.parse(data);
-      if (message.id !== id) return;
-      socket.removeEventListener('message', listen);
-      resolve(message.result);
-    };
-    socket.addEventListener('message', listen);
-    socket.send(JSON.stringify({ id, method, params }));
-  });
-}
-
 async function inspect() {
-  const pages = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
-  const page = pages.find((p) => p.type === 'page');
+  const page = await connect(PORT);
   if (!page) return null;
-  const socket = new WebSocket(page.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
-  const { result } = await send(socket, 'Runtime.evaluate', { expression: "document.querySelector('#root h1')?.textContent ?? ''" });
-  const shot = result.value ? await send(socket, 'Page.captureScreenshot') : null;
-  socket.close();
-  return shot && { url: page.url, heading: result.value, shot: shot.data };
+  const heading = await page.evaluate("document.querySelector('#root h1')?.textContent ?? ''");
+  // Loads the font by name, which fails if the app's security policy blocks it.
+  const fonts = await page.evaluate("document.fonts.load('16px Figtree').then((f) => f.length, () => 0)");
+  const shot = heading ? await page.send('Page.captureScreenshot') : null;
+  page.close();
+  return shot && { url: page.url, heading, fonts, shot: shot.data };
 }
 
-let seen = null;
-const deadline = Date.now() + 30_000;
-while (!seen && !exited && Date.now() < deadline) {
-  seen = await inspect().catch(() => null);
-  if (!seen) await new Promise((r) => setTimeout(r, 300));
-}
+const seen = await until(inspect, { stop: () => exited });
 if (!exited) app.kill();
 if (!seen) throw new Error(exited ? 'the app closed by itself' : 'the page did not render within 30 seconds');
+if (!seen.fonts) throw new Error('the bundled font did not load');
 
 writeFileSync('src-tauri/target/installed-app.png', Buffer.from(seen.shot, 'base64'));
-console.log(`opened ${seen.url}, heading "${seen.heading}", screenshot src-tauri/target/installed-app.png`);
+console.log(`opened ${seen.url}, heading "${seen.heading}", font loaded, screenshot src-tauri/target/installed-app.png`);
 process.exit(0);

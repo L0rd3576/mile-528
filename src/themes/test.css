@@ -1,0 +1,63 @@
+/* Not a real style. It is as unlike `plain` as possible, so anything that ignores tokens stands out. */
+[data-theme='test'] {
+  color-scheme: dark;
+  --font-ui: 'Source Serif 4', Georgia, serif;
+  --font-heading: 'Source Serif 4', Georgia, serif;
+  --font-reading: 'Figtree', system-ui, sans-serif;
+
+  --text-sm: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2.25rem;
+  --text-2xl: 3rem;
+  --text-reading: 1.25rem;
+  --leading-tight: 1;
+  --leading-normal: 1.35;
+  --leading-reading: 1.9;
+  --weight-normal: 500;
+  --weight-medium: 800;
+  --weight-heading: 900;
+  --heading-case: uppercase;
+  --heading-tracking: 0.04em;
+
+  --space-1: 0.375rem;
+  --space-2: 0.625rem;
+  --space-3: 1.125rem;
+  --space-4: 1.375rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+
+  --size-nav: 15rem;
+  --size-page: 80rem;
+  --size-measure: 34rem;
+  --size-aside: 20rem;
+  --size-label: 15rem;
+  --size-field: 14rem;
+  --size-control: 3.25rem;
+  --size-mark: 1.25rem;
+  --size-chart: 14rem;
+
+  --radius-control: 2rem;
+  --radius-mark: 1rem;
+  --border: 3px;
+  --border-strong: 6px;
+  --shadow-control: 5px 5px 0 #ff5fa2;
+  --motion: 600ms linear;
+
+  --color-bg: #2b0052;
+  --color-nav: #000000;
+  --color-control-bg: #46007f;
+  --color-text: #fff79a;
+  --color-muted: #7df9d0;
+  --color-line: #ff5fa2;
+  --color-control: #ff8c1a;
+  --color-accent: #ffe600;
+  --color-accent-strong: #ffc9f0;
+  --color-accent-soft: #6b0f5c;
+  --color-on-accent: #2b0052;
+  --color-good: #5cff5c;
+  --color-good-soft: #004d1a;
+  --color-bad: #ffb3b3;
+  --color-bad-soft: #7a0000;
+}

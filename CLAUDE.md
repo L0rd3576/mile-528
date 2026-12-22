@@ -8,6 +8,7 @@ Model: `claude-opus-5-6` for all work. One step per session.
 
 ## Commands
 - `npm run check` - everything that must pass before a commit
+- `npm run shots` - every sample screen in every look, saved to `.logs/shots/`
 - `node tools/brief.mjs Sxx` - step brief
 
 ## Rules checked automatically (tools/check-rules.mjs)

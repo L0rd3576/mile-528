@@ -1,7 +1,5 @@
+import { Page } from '../ui';
+
 export function App() {
-  return (
-    <main>
-      <h1>Premed App</h1>
-    </main>
-  );
+  return <Page title="Premed App" />;
 }
