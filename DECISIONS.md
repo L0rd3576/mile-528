@@ -19,3 +19,8 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D16 MCAT is the long-term priority; its known content gaps are handled later, but the question format supports passages from S8 because stored history is hard to change.
 - D17 Knowledge library plus plug-in study activities, not a giant question list: one checked concept serves many formats, and fixing it fixes them all.
 - D18 Passage reasoning and CARS stay hand-written and reviewed: templates cannot make them well.
+- D19 App identifier is `app.premed.desktop` and should not change after real data exists: Windows names the app's data folder after it, so a rename would hide saved data.
+- D20 "The app opens" is tested by `npm run try-installer`, which reads the page inside the installed app: a blank window would otherwise pass. (Objection raised in S0.)
+- D21 Installer is per-user and unsigned: needs no admin rights or paid certificate; revisit signing before outside testers join.
+- D22 TypeScript stays on 6.0: typescript-eslint does not support 7 yet.
+- D23 `npm run check` leaves out Rust: S0 has no Rust logic, and `npm run installer` compiles it. Add Rust checks when S2 brings database code.
