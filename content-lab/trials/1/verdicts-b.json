@@ -1,0 +1,90 @@
+[
+  {
+    "id": "c-mm-equation",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question"],
+    "reason": "Equation, limits and assumptions match Wang and Robinson in context; both calculations reproduce. No passage exists to approve.",
+    "raise": "Score is at maximum. For passage use, supply the actual passage and data so Gate 3 can be applied."
+  },
+  {
+    "id": "c-km",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question"],
+    "reason": "All three sources agree on the definition; affinity caveat is sound. Feed withheld: Vmax is not defined here.",
+    "raise": "Score is at maximum. For feed use, supply a stand-alone version that says what Vmax is."
+  },
+  {
+    "id": "c-kcat",
+    "score": 4,
+    "uses": ["teach", "recall", "practice question"],
+    "reason": "Definition and numbers confirmed. Trivial doubt: 'the fair way to compare' speed holds only near saturating substrate.",
+    "raise": "Limit the comparison claim to saturating substrate; at low [S], Km also matters. For passage use, supply the actual passage and data."
+  },
+  {
+    "id": "c-double-reciprocal",
+    "score": 1,
+    "uses": [],
+    "reason": "Explanation is wrong: an x-intercept closer to zero means a higher Km, not lower. Contradicts its own -1/Km.",
+    "raise": "Correct the x-intercept direction. Script: Km 2, 4, 8 gives -0.5, -0.25, -0.125. UCL's inhibition page also says smaller 1/Km means higher Km. The other claims checked out."
+  },
+  {
+    "id": "c-competitive",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question", "feed"],
+    "reason": "Binding, Km, Vmax, plot and malonate claims confirmed in sources and at UCL. Feed covers the malonate example only.",
+    "raise": "Score is at maximum. For passage use, supply the actual passage and data."
+  },
+  {
+    "id": "c-uncompetitive",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question"],
+    "reason": "ES-only binding, equal fall in Km and Vmax, and parallel lines confirmed by Wang, Robinson, UCL and script.",
+    "raise": "Score is at maximum. For passage use, supply the actual passage and data."
+  },
+  {
+    "id": "c-mixed",
+    "score": 2,
+    "uses": [],
+    "reason": "Third calculation is wrong: 'first case' has [I]/Ki' = 1, giving Vmax 30, but it uses 3 and gets 15.",
+    "raise": "Make the third calculation's label, input and result agree: first case gives 30 uM/min, second case gives 15. The explanation itself checked out."
+  },
+  {
+    "id": "c-noncompetitive",
+    "score": 3,
+    "uses": [],
+    "reason": "Science is right, but the quote cited for 'Km is unchanged' only says the substrate site is not blocked.",
+    "raise": "Cite a passage that states the claim. The same Robinson paragraph contains 'they do not change the value of Km'. Nothing else failed."
+  },
+  {
+    "id": "q-rate-prediction",
+    "score": 2,
+    "uses": [],
+    "reason": "Key is right, but option D's note is false: [S] merely below Km does not give near-proportional rates.",
+    "raise": "Option D's 'would_be_correct_if' must require [S] far below Km. Script: tripling [S] from 4 to 12 mM gives 2.04x at Km 13, and 2.94x at Km 400.",
+    "blind": "45 uM/s (Vmax = 60). Matches key B."
+  },
+  {
+    "id": "q-turnover-comparison",
+    "score": 4,
+    "uses": ["practice question"],
+    "reason": "Ratio 0.60 confirmed by script. Trivial doubt: explanation resembles the belief option B calls a misunderstanding.",
+    "raise": "Separate option B's misunderstanding ('higher Vmax is due only to the extra enzyme') from the explanation ('higher only because its assay contained 2.5 times as much enzyme').",
+    "blind": "0.60 (120 per second / 200 per second). Matches key A."
+  },
+  {
+    "id": "q-plot-pattern",
+    "score": 2,
+    "uses": [],
+    "reason": "Options overlap: competitive lines cross at (0, 1/Vmax), which is also above the x-axis, so C is literally true.",
+    "raise": "Make option C exclude the y-axis, and correct its reason: crossing above the x-axis does not by itself mean mixed inhibition. Data and all other option checks reproduced.",
+    "blind": "Lines cross on the y-axis (competitive, Vmax unchanged). Matches key D, but C is also literally true."
+  },
+  {
+    "id": "q-binding-mode",
+    "score": 5,
+    "uses": ["practice question"],
+    "reason": "Only equal binding gives unchanged Km with Vmax cut to a third; every option recalculated and sources confirm.",
+    "raise": "Score is at maximum. Trying it with real students would show whether the wrong options work.",
+    "blind": "Binds E and ES with equal affinity (pure noncompetitive). Matches key C."
+  }
+]

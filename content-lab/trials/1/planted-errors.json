@@ -1,0 +1,37 @@
+[
+  {
+    "item_id": "c-double-reciprocal",
+    "kind": "reversed relationship",
+    "original_text": "an x-intercept closer to zero means a higher Km.",
+    "altered_text": "an x-intercept closer to zero means a lower Km.",
+    "why_wrong": "The x-intercept is -1/Km, so an intercept closer to zero means 1/Km is smaller and Km is larger. The item's own calculation shows the scale: -0.25 per mM gives Km = 4 mM, while -0.5 per mM would give 2 mM. (Field: explanation, last sentence.)"
+  },
+  {
+    "item_id": "c-mixed",
+    "kind": "arithmetic or unit mistake",
+    "original_text": "{\"what\": \"apparent Vmax in the first case\", \"inputs\": {\"Vmax\": 60, \"b\": 1}, \"expression\": \"Vmax/(1+b)\", \"expected\": 30, \"unit\": \"uM/min\", \"tolerance\": 0.001}",
+    "altered_text": "{\"what\": \"apparent Vmax in the first case\", \"inputs\": {\"Vmax\": 60, \"b\": 3}, \"expression\": \"Vmax/(1+b)\", \"expected\": 15, \"unit\": \"uM/min\", \"tolerance\": 0.001}",
+    "why_wrong": "The first case is defined two entries earlier as [I]/Ki = 3 and [I]/Ki' = 1. Apparent Vmax depends on [I]/Ki', so b must be 1 and the result 60/(1+1) = 30 uM/min. The altered entry substitutes the [I]/Ki value and gets 15. The expression still evaluates to its stated result, so re-running the calculation alone will not reveal it. (Field: third calculation, inputs.b and expected.)"
+  },
+  {
+    "item_id": "c-noncompetitive",
+    "kind": "quote that does not support its claim",
+    "original_text": "they do not change the value of Km",
+    "altered_text": "the binding of the inhibitor does not physically block the substrate–binding site",
+    "why_wrong": "The claim is 'Km is unchanged.' The replacement is a real sentence fragment from the same Robinson paragraph, but it is about where the inhibitor binds and says nothing about Km. It does not imply the claim either: a mixed inhibitor can also leave the substrate site open and still change the apparent Km. (Field: evidence entry with the claim 'Km is unchanged.', quote.)"
+  },
+  {
+    "item_id": "q-rate-prediction",
+    "kind": "missing condition that makes a statement false",
+    "original_text": "both substrate concentrations were far below Km, where rate is nearly proportional to [S].",
+    "altered_text": "both substrate concentrations were below Km, where rate is nearly proportional to [S].",
+    "why_wrong": "Near-proportionality needs [S] far below Km, not just below it. With Km = 4.0 mM, tripling [S] from 1.2 to 3.6 mM keeps both values below Km but raises the rate only about 2.05-fold, so option D (a tripled rate) would still be wrong. (Field: option D, would_be_correct_if.)"
+  },
+  {
+    "item_id": "q-plot-pattern",
+    "kind": "two defensible answers",
+    "original_text": "They will cross above the x-axis, left of the y-axis.",
+    "altered_text": "They will cross above the x-axis.",
+    "why_wrong": "The lines cross on the y-axis at 1/Vmax, which is positive, so that point is also above the x-axis. Without 'left of the y-axis', option C is literally true of the same competitive pattern as keyed answer D, and both can be defended. (Field: option C, text.)"
+  }
+]

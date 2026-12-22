@@ -30,20 +30,21 @@ The checker gives each item 1 to 5 and one short reason.
 | 5 | Evidence confirms it directly | Approved |
 | 4 | Confirmed, trivial doubt noted | Approved |
 | 3 | Probably right, not fully confirmed | **Unverified**: kept for later review, not shown in study |
-| 2 | Real doubt or conflicting sources | Returned to writer |
-| 1 | Wrong, unusable or not permitted | Rejected |
+| 2 | A definite but fixable error, a real doubt, or conflicting sources | Returned to writer |
+| 1 | Not worth fixing, or not permitted | Rejected |
 
 Self-rated confidence is unreliable, so evidence sets a ceiling:
 - No source passage that states the claim: 3 at most.
 - A number not recalculated by script: 3 at most.
 - Blind answer differs from the key: 2 at most.
+- A quote that does not state the claim it is attached to: 2 at most, even when the claim is true.
 - Permission unclear: 1.
 
 If the checker misses a planted error, every item in that trial drops to 3 at most.
 
 ## Trial loop
 1. Pick one narrow topic. At most 3 sources, 8 concepts and 4 practice questions.
-2. Scout, then writer, then coordinator plants 5 known errors of different kinds, then checker. The checker is told errors may exist, not how many or where.
+2. Scout, then writer, then a separate session plants 5 known errors of different kinds, at least two of them subtle enough that only someone who knows the subject would object. Then the checker, who gets the questions without answers in their own file first. The checker is told errors may exist, not how many or where.
 3. User reviews the approved items with the evidence beside them.
 4. Compare: planted errors caught, good items wrongly rejected, mistakes the user found, time spent.
 5. Write what was learned in LESSONS.md and change at most three rules, so the effect of each is visible.

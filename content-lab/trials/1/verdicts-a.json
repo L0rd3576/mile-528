@@ -1,0 +1,90 @@
+[
+  {
+    "id": "c-mm-equation",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question", "passage"],
+    "reason": "Equation, saturation, limits and conditions are stated in Wang and Robinson; both calculations reproduce.",
+    "raise": "Already at the top score."
+  },
+  {
+    "id": "c-km",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question", "feed"],
+    "reason": "Three sources give the half-Vmax definition; the affinity caveat follows from Km = (k-1 + kcat)/k1.",
+    "raise": "Already at the top score. When teaching, show the affinity caveat, which now sits only in source_differences."
+  },
+  {
+    "id": "c-kcat",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question", "passage"],
+    "reason": "All three sources support kcat = Vmax/[E] or its per-enzyme meaning; calculations reproduce.",
+    "raise": "Already at the top score."
+  },
+  {
+    "id": "c-double-reciprocal",
+    "score": 1,
+    "uses": [],
+    "reason": "False: an x-intercept closer to zero means a higher Km (-0.5 gives 2, -0.25 gives 4).",
+    "raise": "Change the end of the explanation to 'an x-intercept closer to zero means a higher Km', then recheck. Nothing else in the item was found wrong."
+  },
+  {
+    "id": "c-competitive",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question", "passage", "feed"],
+    "reason": "Binding, Km, Vmax, malonate and y-axis crossing are all stated in the sources; calculations reproduce.",
+    "raise": "Already at the top score."
+  },
+  {
+    "id": "c-uncompetitive",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question", "passage"],
+    "reason": "ES-only binding, equal falls in Km and Vmax, and parallel lines are all sourced and recalculated.",
+    "raise": "Already at the top score."
+  },
+  {
+    "id": "c-mixed",
+    "score": 2,
+    "uses": [],
+    "reason": "Calculation error: first-case Vmax uses [I]/Ki' = 3, but that case has 1. Correct value is 30, not 15.",
+    "raise": "Set b to 1 and expected to 30 uM/min, or relabel the calculation as the second case. The explanation itself was confirmed."
+  },
+  {
+    "id": "c-noncompetitive",
+    "score": 4,
+    "uses": ["teach", "recall", "practice question", "passage"],
+    "reason": "Content confirmed. The quote cited for 'Km is unchanged' does not say that; a later sentence in that paragraph does.",
+    "raise": "Replace that quote with Robinson's 'they do not change the value of Km', from the same paragraph."
+  },
+  {
+    "id": "q-rate-prediction",
+    "score": 2,
+    "uses": [],
+    "reason": "Key B is right, but option D's condition is false: below Km is not enough; [S] must be far below.",
+    "raise": "Change D's would_be_correct_if to 'both concentrations were far below Km'. Tripling [S] from 0.3 to 0.9 Km raises the rate only 2.05 times, not 3.",
+    "blind": "45 uM/s (B)"
+  },
+  {
+    "id": "q-turnover-comparison",
+    "score": 4,
+    "uses": ["practice question"],
+    "reason": "Key, numbers confirmed. Option B calls 'higher Vmax is due only to extra enzyme' a misunderstanding; the explanation says it.",
+    "raise": "Reword one of them, for example B: 'assumes the extra enzyme exactly accounts for the higher Vmax'.",
+    "blind": "0.60 (A)"
+  },
+  {
+    "id": "q-plot-pattern",
+    "score": 2,
+    "uses": [],
+    "reason": "Options C and D overlap: lines crossing on the y-axis at 1/Vmax also cross above the x-axis.",
+    "raise": "Make C exclusive, for example 'to the left of the y-axis and above the x-axis', and word the other options to match. Key and numbers were confirmed.",
+    "blind": "They will cross on the y-axis (D). Noted before seeing the key that C is also literally true."
+  },
+  {
+    "id": "q-binding-mode",
+    "score": 5,
+    "uses": ["practice question"],
+    "reason": "Only equal binding gives unchanged Km with lower Vmax; sources agree and every option check reproduces.",
+    "raise": "Already at the top score.",
+    "blind": "It binds E and ES equally tightly (C)"
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "robinson-2015-enzymes",
+    "title": "Enzymes: principles and biotechnological applications",
+    "authors": "Peter K. Robinson",
+    "publisher": "Portland Press (Essays in Biochemistry 59:1-41)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/",
+    "doi": "10.1042/bse0590001",
+    "date": "2015-10-26",
+    "license": "CC BY 3.0",
+    "license_wording": "This is an open access article published by Portland Press Limited and distributed under the Creative Commons Attribution Licence 3.0.",
+    "license_wording_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "ai_use_terms": "No AI restriction in the article's license statement. Portland Press site terms not confirmed: its pages returned errors (403/503). A search summary of an old Essays in Biochemistry terms page mentions limits on derivative works; that page would not open. PMC's copyright page limits automated article downloads to its OAI-PMH, FTP and Cloud services, so any import script should use one of those.",
+    "label": "include",
+    "topics_covered": [
+      "initial velocity and saturation curve",
+      "Michaelis-Menten equation and steady-state derivation",
+      "Km and Vmax: definition and interpretation",
+      "kcat as turnover number, with example values (section 'Enzymes are potent catalysts', Table 1)",
+      "Lineweaver-Burk plot and its weakness",
+      "competitive, noncompetitive and uncompetitive inhibition: binding site and effect on Km and Vmax",
+      "irreversible inhibition",
+      "allosteric enzymes, cooperativity and feedback inhibition"
+    ],
+    "known_weaknesses": [
+      "Does not cover mixed inhibition, which the AAMC outline lists.",
+      "No equations for apparent Km or Vmax with an inhibitor, and no kcat/Km.",
+      "Calls Km an inverse measure of affinity without the caveat that this only holds when k2 is much smaller than k-1. Its own definition, Km = (k-1 + k2)/k1, shows why.",
+      "Presents the steady-state derivation as Michaelis and Menten's. Its own reference list credits that assumption to Briggs and Haldane (1925).",
+      "PubMed lists an erratum (Essays Biochem. 2015;59:75). Its content could not be found."
+    ],
+    "date_checked": "2026-12-22"
+  },
+  {
+    "id": "wang-2020-itc-kinetics",
+    "title": "Enzyme Kinetics by Isothermal Titration Calorimetry: Allostery, Inhibition, and Dynamics",
+    "authors": "Wang, Wang, Moitessier and Mittermaier",
+    "publisher": "Frontiers Media (Frontiers in Molecular Biosciences, volume 7)",
+    "url": "https://www.frontiersin.org/journals/molecular-biosciences/articles/10.3389/fmolb.2020.583826/full",
+    "doi": "10.3389/fmolb.2020.583826",
+    "date": "2020-10-19",
+    "license": "CC BY 4.0",
+    "license_wording": "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms.",
+    "license_wording_url": "https://www.frontiersin.org/journals/molecular-biosciences/articles/10.3389/fmolb.2020.583826/full",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "ai_use_terms": "No AI restriction in the article's license statement. Frontiers' site terms could not be read directly (the page loaded without its text). A search summary says Section 14 permits text and data mining, while the Registered User Conditions prohibit scraping the site. Do not scrape frontiersin.org; the same article is in PMC as PMC7604385.",
+    "label": "include",
+    "topics_covered": [
+      "Michaelis-Menten / Briggs-Haldane equation (Eqs 1-2)",
+      "Vmax = kcat[E] (Eq 3) and Km = (k-1 + kcat)/k1 (Eq 4)",
+      "Lineweaver-Burk equation, slope and intercepts (Eq 5)",
+      "apparent kcat and Km for competitive, uncompetitive and mixed inhibition (Eqs 14-16)",
+      "noncompetitive inhibition as the mixed case where Ki = K'i",
+      "double-reciprocal line pattern for each inhibition type"
+    ],
+    "known_weaknesses": [
+      "A research-level review of a calorimetry method. Only the Introduction (Eqs 1-5) and the opening of 'Enzyme Inhibitors' (Eqs 14-16) suit this topic.",
+      "Gives equations with little plain-language explanation.",
+      "Writes the inhibitor effects in terms of kcat. The writer must link them to Vmax through Eq 3.",
+      "Figures 5A-B and 6A-B present other groups' data. Draw new figures instead of reusing them."
+    ],
+    "date_checked": "2026-12-22"
+  },
+  {
+    "id": "mcdonald-tipton-2022-parameters",
+    "title": "Parameter Reliability and Understanding Enzyme Function",
+    "authors": "McDonald and Tipton",
+    "publisher": "MDPI (Molecules 27(1):263)",
+    "url": "https://www.mdpi.com/1420-3049/27/1/263",
+    "doi": "10.3390/molecules27010263",
+    "date": "2022-01-01",
+    "license": "CC BY 4.0",
+    "license_wording": "This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/).",
+    "license_wording_url": "https://www.mdpi.com/1420-3049/27/1/263",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "ai_use_terms": "No AI-specific clause found in MDPI's Terms of Use (https://www.mdpi.com/about/termsofuse). Its open access page (https://www.mdpi.com/openaccess) says articles can be 'reused by text mining applications, websites, or blogs, free of charge under the sole condition that the source and original publisher are properly accredited'. The Terms of Use warn that third-party material inside articles may not be covered by the license.",
+    "label": "include",
+    "topics_covered": [
+      "Km and Vmax depend on temperature, pH and ionic strength",
+      "why initial rates are required",
+      "kcat = Vmax/[enzyme], its units, and per-enzyme versus per-active-site values",
+      "kcat/Km as the specificity constant, its valid use, and the diffusion limit (about 10^8 to 10^9 M^-1 s^-1)",
+      "why Lineweaver-Burk plots are poor for measuring parameters but useful for illustration"
+    ],
+    "known_weaknesses": [
+      "Does not explain the types of reversible inhibition.",
+      "Written for researchers, and most of it goes beyond MCAT level.",
+      "The two-substrate apparent Km equations in section 5 appear inverted in the NCBI copy. Do not use them.",
+      "Section 4 opens with leftover journal template text ('Authors should discuss the results...'), a sign of light proofreading."
+    ],
+    "date_checked": "2026-12-22"
+  }
+]
