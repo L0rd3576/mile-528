@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useQuiet } from '../themes/style';
 import { Button, Choices, Message, Page, Segments, Table } from '../ui';
 import { confidenceOptions, question as q, type Confidence } from './sample';
 
@@ -7,6 +8,7 @@ export function Question({ answered = false, onLeave }: { answered?: boolean; on
   const [confidence, setConfidence] = useState<Confidence | null>(answered ? 'confident' : null);
   const [checked, setChecked] = useState(answered);
   const right = answer === q.correct;
+  useQuiet();
 
   const options = q.answers.map((a) => {
     if (!checked) return a;

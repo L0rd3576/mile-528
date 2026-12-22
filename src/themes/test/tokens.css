@@ -1,6 +1,4 @@
-/* Not a real style. It is as unlike `plain` as possible, so anything that ignores tokens stands out. */
-[data-theme='test'] {
-  color-scheme: dark;
+[data-style='test'] {
   --font-ui: 'Source Serif 4', Georgia, serif;
   --font-heading: 'Source Serif 4', Georgia, serif;
   --font-reading: 'Figtree', system-ui, sans-serif;
@@ -46,8 +44,8 @@
   --motion: 600ms linear;
 
   --color-bg: #2b0052;
-  --color-nav: #000000;
   --color-control-bg: #46007f;
+  --color-head: #3d0a66;
   --color-text: #fff79a;
   --color-muted: #7df9d0;
   --color-line: #ff5fa2;
@@ -60,4 +58,8 @@
   --color-good-soft: #004d1a;
   --color-bad: #ffb3b3;
   --color-bad-soft: #7a0000;
+  --color-nav: #000000;
+  --color-nav-text: #7df9d0;
+  --color-nav-muted: #ffc9f0;
+  --color-nav-current: #6b0f5c;
 }

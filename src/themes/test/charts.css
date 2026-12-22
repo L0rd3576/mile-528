@@ -1,0 +1,8 @@
+[data-style='test'] .ui-bar { transform: skewX(-30deg); }
+[data-style='test'] .ui-bar-fill {
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--color-accent) 0 0.75rem, var(--color-control) 0.75rem 1.125rem);
+}
+[data-style='test'] .ui-line path { stroke-dasharray: 4 10; stroke-linecap: round; }
+[data-style='test'] .ui-line .ui-line-area { fill: var(--color-accent-soft); }
+[data-style='test'] .ui-line-point { border-radius: 0; rotate: 45deg; }

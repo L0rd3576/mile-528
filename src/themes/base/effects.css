@@ -1,0 +1,13 @@
+/* The effects setting. Important rules inside a layer beat important rules outside it, so no style can override these. */
+@layer effects {
+  .st-scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+  html:not([data-effects='full']), html:not([data-effects='full']) :is(*, ::before, ::after),
+  html:not([data-effects='full']) *::before, html:not([data-effects='full']) *::after { animation: none !important; }
+
+  html[data-effects='off'] *, html[data-effects='off'] *::before, html[data-effects='off'] *::after { transition: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}

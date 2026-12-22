@@ -1,0 +1,23 @@
+/* Shape and surface */
+[data-style='test'] .test-shape {
+  position: absolute; width: 11rem; height: 11rem;
+  border: 1.25rem solid var(--color-accent-soft); border-radius: 60% 40% 55% 45%;
+}
+[data-style='test'] :is(.ui-section, .ui-form, .ui-page-head) {
+  padding: var(--space-4); border: var(--border) solid var(--color-line); border-radius: 2.5rem 0;
+  background: var(--color-bg);
+}
+[data-style='test'] .ui-nav { border-right: var(--border-strong) dotted var(--color-line); }
+[data-style='test'] .ui-segments { flex-wrap: wrap; }
+[data-style='test'] .ui-message { border-left-width: 0; border-radius: 0 2.5rem; }
+
+/* Arrangement of the MCAT screen */
+[data-style='test'] :is(.test-cards, .test-pair) { display: grid; gap: var(--space-4); align-items: start; }
+[data-style='test'] .test-cards { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+[data-style='test'] .test-pair { grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+[data-style='test'] .test-cards > li {
+  display: flex; flex-direction: column; align-items: start; gap: var(--space-2);
+  padding: var(--space-4); border: var(--border) solid transparent; border-radius: 0 2rem; background: var(--color-accent-soft);
+}
+[data-style='test'] .test-cards > .is-done { border: var(--border) dashed var(--color-good); }
+[data-style='test'] .test-cards label { display: flex; gap: var(--space-3); cursor: pointer; }

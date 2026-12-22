@@ -56,7 +56,7 @@ export function Bars({ items, max, track }: { items: Bar[]; max: number; track?:
   );
 }
 
-/** A short series with every point labelled, so it needs no axis or hover. */
+/** A short series with every point labelled, so it needs no axis or hover. The area under the line is empty unless a style fills it. */
 export function LineChart({ label, points, target, min, max }: { label: string; points: { label: string; value: number }[]; target: number; min: number; max: number }) {
   const y = (v: number) => ((v - min) / (max - min)) * 100;
   const x = (i: number) => (points.length < 2 ? 50 : (i / (points.length - 1)) * 100);
@@ -64,7 +64,7 @@ export function LineChart({ label, points, target, min, max }: { label: string; 
   return (
     <figure className="ui-line" aria-label={label}>
       <div className="ui-line-target" style={{ bottom: `${y(target)}%` }}><span>Target {target}</span></div>
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={path} /></svg>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path className="ui-line-area" d={`${path} L${x(points.length - 1)} 100 L${x(0)} 100 Z`} /><path d={path} /></svg>
       {points.map((p, i) => (
         <div key={p.label}>
           <span className="ui-line-point" style={{ left: `${x(i)}%`, bottom: `${y(p.value)}%` }} />

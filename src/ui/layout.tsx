@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Icon } from './icon';
 
 type NavItem = { href: string; label: string; current: boolean };
 
@@ -61,7 +62,7 @@ export function Split({ children, aside }: { children: ReactNode; aside: ReactNo
 export function Message({ title, tone = 'plain', children, action }: { title: string; tone?: 'plain' | 'good' | 'bad'; children: ReactNode; action?: ReactNode }) {
   return (
     <div className={`ui-message is-${tone}`} role={tone === 'plain' ? undefined : 'status'}>
-      <h3>{title}</h3>
+      <h3>{tone !== 'plain' && <Icon tone={tone} />}{title}</h3>
       <p>{children}</p>
       {action}
     </div>

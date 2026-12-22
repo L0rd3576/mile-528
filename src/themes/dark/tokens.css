@@ -1,0 +1,22 @@
+/* Generic and exam-like. Shape, type and spacing come from the shared defaults. */
+[data-style='dark'] {
+  --color-bg: #15181c;
+  --color-control-bg: #1c2025;
+  --color-head: #20262d;
+  --color-text: #e6e8ea;
+  --color-muted: #a5adb6;
+  --color-line: #363e47;
+  --color-control: #75808c;
+  --color-accent: #8ab2ee;
+  --color-accent-strong: #b3ccf4;
+  --color-accent-soft: #22324d;
+  --color-on-accent: #10213b;
+  --color-good: #7fcb9b;
+  --color-good-soft: #1b3326;
+  --color-bad: #f0998c;
+  --color-bad-soft: #402420;
+  --color-nav: #14284a;
+  --color-nav-text: #f1f5fb;
+  --color-nav-muted: #b0c1da;
+  --color-nav-current: #28477a;
+}

@@ -1,0 +1,46 @@
+/* Shared defaults for everything but color. `:where` keeps them weaker than any style's own value. */
+:where(:root) {
+  --font-ui: 'Figtree', system-ui, sans-serif;
+  --font-heading: 'Figtree', system-ui, sans-serif;
+  --font-reading: 'Source Serif 4', Georgia, serif;
+
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.75rem;
+  --text-reading: 1.0625rem;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-reading: 1.65;
+  --weight-normal: 400;
+  --weight-medium: 550;
+  --weight-heading: 620;
+  --heading-case: none;
+  --heading-tracking: -0.015em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+
+  --size-nav: 12.5rem;
+  --size-page: 64rem;
+  --size-measure: 40rem;
+  --size-aside: 18rem;
+  --size-label: 13rem;
+  --size-field: 11rem;
+  --size-control: 2.25rem;
+  --size-mark: 0.625rem;
+  --size-chart: 9rem;
+
+  --radius-control: 0.125rem;
+  --radius-mark: 0.0625rem;
+  --border: 1px;
+  --border-strong: 2px;
+  --shadow-control: none;
+  --motion: 120ms ease-out;
+}

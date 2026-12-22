@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
-import { applyTheme, type Mode } from '../themes';
-import '../themes/test.css';
-import { SelectField, Shell } from '../ui';
+import { styles, StyleRoot, systemStyle } from '../themes';
+import { EFFECTS, type Effects } from '../themes/style';
+import { Button, SelectField, Shell } from '../ui';
 import { Components } from './Components';
 import { Experiences } from './Experiences';
 import { Mcat } from './Mcat';
 import './preview.css';
 import { Timeline } from './Timeline';
+import { Compare, Tune } from './Workbench';
 
 const SCREENS = {
   mcat: <Mcat key="today" />,
@@ -18,44 +19,56 @@ const SCREENS = {
   timeline: <Timeline />,
   components: <Components />,
 };
-type Screen = keyof typeof SCREENS;
+type Screen = keyof typeof SCREENS | 'compare';
 
-const NAV: [Screen, string][] = [['mcat', 'MCAT'], ['experiences', 'Experiences'], ['timeline', 'Timeline'], ['components', 'Components']];
-const LOOKS: Record<string, [string, Mode]> = { light: ['plain', 'light'], dark: ['plain', 'dark'], test: ['test', 'light'] };
+const NAV: [Screen, string][] = [['mcat', 'MCAT'], ['experiences', 'Experiences'], ['timeline', 'Timeline'], ['components', 'Components'], ['compare', 'All styles']];
 
-// The address holds the state, so tools/shots.mjs can open any screen: #timeline/dark
-function read(): [Screen, string] {
-  const [screen = '', look = ''] = location.hash.slice(1).split('/');
-  return [screen in SCREENS ? (screen as Screen) : 'mcat', look in LOOKS ? look : 'light'];
+// The address holds the state, so tools/shots.mjs can open any screen: #timeline/dark/calm
+// A fourth part, "bare", leaves out the navigation. The comparison page uses it.
+function read() {
+  const [screen = '', look, effects, bare] = location.hash.slice(1).split('/');
+  return {
+    bare: bare === 'bare',
+    screen: (screen in SCREENS || screen === 'compare' ? screen : 'mcat') as Screen,
+    style: styles.find((s) => s.id === look) ?? systemStyle('light'),
+    effects: EFFECTS.find((e) => e === effects) ?? 'full',
+  };
 }
 
-// The theme goes on before anything renders. Otherwise a focused field scrolls to where it was without styles.
-function open() {
-  const address = read();
-  applyTheme(...(LOOKS[address[1]] ?? ['plain', 'light']));
-  return address;
-}
-
+/** The style workbench: every sample screen in every style. */
 export function Preview() {
-  const [[screen, look], setAddress] = useState(open);
+  const [{ screen, style, effects, bare }, setAddress] = useState(read);
+  const [tuning, setTuning] = useState(false);
   useEffect(() => {
-    const update = () => setAddress(open());
+    const update = () => setAddress(read());
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
+  const go = (to: Screen, look = style.id, level: Effects = effects) => `#${to}/${look}/${level}`;
+  if (bare && screen !== 'compare') return <StyleRoot id={style.id} effects={effects}>{SCREENS[screen]}</StyleRoot>;
 
   return (
-    <Shell
-      name="Premed App"
-      items={NAV.map(([id, label]) => ({ href: `#${id}/${look}`, label, current: screen.startsWith(id) }))}
-      foot={
-        <SelectField
-          label="Style" value={look} onChange={(e) => { location.hash = `${screen}/${e.target.value}`; }}
-          options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'test', label: 'Test' }]}
-        />
-      }
-    >
-      {SCREENS[screen]}
-    </Shell>
+    <StyleRoot id={style.id} effects={effects}>
+      <Shell
+        name="Style workbench"
+        items={NAV.map(([id, label]) => ({ href: go(id), label, current: screen.startsWith(id) }))}
+        foot={
+          <div className="pv-tools">
+            <SelectField
+              label="Style" value={style.id} onChange={(e) => { location.hash = go(screen, e.target.value); }}
+              options={styles.map((s) => ({ value: s.id, label: s.name }))}
+            />
+            <SelectField
+              label="Effects" value={effects} onChange={(e) => { location.hash = go(screen, style.id, e.target.value as Effects); }}
+              options={[{ value: 'full', label: 'Full' }, { value: 'calm', label: 'Calm' }, { value: 'off', label: 'Off' }]}
+            />
+            <Button aria-expanded={tuning} onClick={() => setTuning(!tuning)}>Tune colors</Button>
+          </div>
+        }
+      >
+        {screen === 'compare' ? <Compare screens={Object.keys(SCREENS)} effects={effects} /> : SCREENS[screen]}
+      </Shell>
+      {tuning && <Tune key={style.id} style={style} onClose={() => setTuning(false)} />}
+    </StyleRoot>
   );
 }

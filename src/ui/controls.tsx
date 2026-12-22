@@ -1,4 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
+import { Icon } from './icon';
 
 type ButtonProps = ComponentProps<'button'> & { kind?: 'primary' | 'normal' | 'text' };
 
@@ -68,17 +69,18 @@ export function Segments<T extends string>({ label, hideLabel, value, onChange, 
 
 type Choice = Option & { tone?: 'good' | 'bad'; note?: string };
 
-/** One choice from full-sentence options, such as a question's answers. */
+/** One choice from full-sentence options, such as a question's answers. Lettered from A. */
 export function Choices({ label, hideLabel, value, onChange, disabled, options }: PickProps<string> & { options: Choice[] }) {
   const name = useId();
   return (
     <fieldset disabled={disabled}>
       <legend className={hideLabel ? 'ui-hidden' : 'ui-field-label'}>{label}</legend>
-      {options.map((o) => (
+      {options.map((o, i) => (
         <label key={o.value} className={`ui-choice ${o.tone ? `is-${o.tone}` : ''}`}>
           <input type="radio" className="ui-check" name={name} checked={value === o.value} onChange={() => onChange(o.value)} />
+          <span className="ui-choice-letter">{String.fromCharCode(65 + i)}.</span>
           <span>{o.label}</span>
-          {o.note && <span className="ui-choice-note">{o.note}</span>}
+          {o.note && <span className="ui-choice-note">{o.tone && <Icon tone={o.tone} />}{o.note}</span>}
         </label>
       ))}
     </fieldset>

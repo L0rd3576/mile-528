@@ -39,3 +39,8 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D36 Replaces D12: Light, Dark and Biomimetic first, 10+ styles eventually. User's choice.
 - D37 Styles can change shape, scene, motion and arrangement, not only tokens: color swaps alone would make ten styles feel the same.
 - D38 The look is tuned throughout the project: study takes years and a pleasing app helps people return. User's principle; it replaces "settle the look early".
+- D39 Styles are found by folder, and `draft: true` keeps one in the workbench: automatic discovery would otherwise offer the test style in the installed app. (Objection raised in S1b.)
+- D40 Screen behavior tests run in every style: a style with its own arrangement could otherwise lose a button unnoticed. (Objection raised in S1b.)
+- D41 The exam-like shape is the shared default, and Light and Dark only set colors: neither depends on the other, and new styles can stay small.
+- D42 Shared component CSS sits in a cascade layer and style CSS does not: a style's rule always wins without specificity tricks. The effects setting is the exception and cannot be overridden.
+- D43 The workbench does not write files; tuned colors are copied into `tokens.css`: saving from a page needs a file-writing server for little gain.

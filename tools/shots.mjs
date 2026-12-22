@@ -1,7 +1,7 @@
 // Saves every sample screen in every look and size to .logs/shots/, using the installed Edge or Chrome.
 // Also fails on page errors and on content wider than the window. `npm run shots -- timeline` redoes one screen.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createServer } from 'vite';
@@ -9,7 +9,7 @@ import { connect, until } from './cdp.mjs';
 
 const OUT = '.logs/shots';
 const SCREENS = ['mcat', 'mcat-log', 'mcat-question', 'mcat-answered', 'experiences', 'experiences-log', 'timeline', 'components'];
-const LOOKS = ['light', 'dark', 'test'];
+const LOOKS = readdirSync('src/themes').filter((d) => existsSync(`src/themes/${d}/style.ts`));
 const SIZES = [[1200, 800], [420, 800]];
 const BROWSERS = [
   process.env.BROWSER_PATH,
@@ -51,7 +51,7 @@ let saved = 0;
 async function shoot(page, look, base) {
   await page.send('Runtime.enable');
   await page.send('Page.enable');
-  // No transitions, so nothing is caught halfway.
+  // Scenes show but nothing moves, so nothing is caught halfway.
   await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   const save = async (name, params) => {
     const { data } = await page.send('Page.captureScreenshot', params);

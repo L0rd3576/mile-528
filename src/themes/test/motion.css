@@ -1,0 +1,7 @@
+[data-style='test'] .test-shape { animation: test-drift 9s ease-in-out infinite alternate; }
+[data-style='test'] .ui-section { animation: test-arrive 700ms ease-out; }
+[data-style='test'] .ui-button { transition: rotate var(--motion), background var(--motion); }
+[data-style='test'] .ui-button:hover:enabled { rotate: -3deg; }
+
+@keyframes test-drift { to { translate: 6rem -9rem; rotate: 200deg; } }
+@keyframes test-arrive { from { translate: 0 4rem; opacity: 0; } }
