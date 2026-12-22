@@ -9,7 +9,7 @@ export type Module = {
   name: string;
   /** Every screen of the module. `path` is the address after the module's id. */
   Page: ComponentType<{ path: string[] }>;
-  /** Shown on home once the module has data. Each one is a `Section`. */
+  /** Shown on home once the module has data. Each one is made of `Section`s. */
   cards?: ComponentType[];
   /** Shown on the settings screen, as a `Section`. */
   Settings?: ComponentType;

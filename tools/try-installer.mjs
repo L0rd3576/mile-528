@@ -158,6 +158,22 @@ try {
   await withApp(async (page) => {
     expect('setting after a restart', await setting(page), '1');
     expect('experiences after a restart', await shownHours(page), '40');
+
+    // Quick log with real keys, three actions from home: the shortcut, the number, Enter.
+    await page.evaluate("location.hash = '#/'");
+    const shows = (text) => until(() => page.evaluate(`document.body.innerText.includes(${JSON.stringify(text)})`), { ms: 5000 });
+    expect('weekly question on home', await shows('Any hours to add from last week?'), true);
+    const press = async (key, code, windowsVirtualKeyCode, more = {}) => {
+      await page.send('Input.dispatchKeyEvent', { type: 'keyDown', key, code, windowsVirtualKeyCode, ...more });
+      await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, windowsVirtualKeyCode });
+    };
+    await press('1', 'Digit1', 49, { modifiers: 1 });
+    expect('quick log form', await shows('Log hours for Try barista'), true);
+    await page.send('Input.insertText', { text: '3.5' });
+    await press('Enter', 'Enter', 13, { text: '\r' });
+    expect('quick log message', await shows('Saved for Try barista'), true);
+    expect('hours after the quick log', await shownHours(page), '43.5');
+    console.log('hours logged from home with the keyboard only');
   });
   if (!existsSync(path.join(dataDir, 'data', 'user.db'))) throw new Error('the data was not saved in the temporary folder');
   console.log('data saved, backed up, restored, and still there after a restart');

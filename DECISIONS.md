@@ -76,3 +76,7 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D73 Category names stay hidden, and a test fails, until each guide has a checked date in `guides.json`: names from memory must not reach an application.
 - D74 `try-installer -- --no-install` tests uncommitted work: an installed copy would update the real data to tables that may still change.
 - D75 AACOMAS has no category for shadowing, military service or certifications, so types.json holds our closest match: the user must be able to change it before S11 shows any category.
+- D76 The weekly screen shows what is already logged for that week and asks only for hours to add, and warns when a longer total may include it: the same hours could otherwise count twice. (Objection raised in S5.)
+- D77 A week runs Monday to Sunday, and home asks only about the last one that is over: weekend shifts stay together, and the dates are always shown.
+- D78 Weekly hours are saved as one total per experience with the week's first and last day, not split over days: guessed days would look known. They count as exact unless the user ticks estimate.
+- D79 Quick log reuses the full hours form, and home lists the five experiences logged last with Alt+1 to Alt+5: any of them takes three actions, which a picker inside the form would not allow.

@@ -1,5 +1,23 @@
 import { expect, test } from 'vitest';
-import { firstDay, isDate, lastDay, showDate } from './dates';
+import { firstDay, isDate, lastDay, lastWeek, showDate, today } from './dates';
+
+test('last week is the Monday to Sunday before this one, across months, years and clock changes', () => {
+  const cases = {
+    '2026-12-20': ['2026-12-07', '2026-12-13'], // a Sunday: its own week is not over
+    '2026-12-21': ['2026-12-14', '2026-12-20'], // the Monday after
+    '2027-01-01': ['2026-12-21', '2026-12-27'],
+    '2027-01-04': ['2026-12-28', '2027-01-03'],
+    '2024-03-04': ['2024-02-26', '2024-03-03'], // leap year
+    '2026-03-09': ['2026-03-02', '2026-03-08'], // US clocks go forward on the 8th
+    '2026-11-02': ['2026-10-26', '2026-11-01'], // and back on the 1st
+  };
+  for (const [now, [start, end]] of Object.entries(cases)) {
+    expect(lastWeek(now), now).toEqual({ start, end });
+    // The first and last minute of the day, on this computer's clock.
+    const [y = 0, m = 0, d] = now.split('-').map(Number);
+    for (const time of [[0, 1], [23, 59]] as const) expect(lastWeek(today(new Date(y, m - 1, d, ...time))), now).toEqual({ start, end });
+  }
+});
 
 test('a date can be a year, a month or a day', () => {
   for (const good of ['2025', '2025-06', '2024-02-29']) expect(isDate(good), good).toBe(true);

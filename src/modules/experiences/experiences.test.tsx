@@ -1,19 +1,21 @@
 import { clearMocks, mockIPC } from '@tauri-apps/api/mocks';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { lastWeek } from '../../core/dates';
 import { useAddress } from '../../core/navigation';
+import { loadSettings } from '../../core/settings';
 import module from '.';
 import guides from './guides.json';
-import { categories, periodTexts, rangeProblems, readHours, totals, typeOf, TYPES, type HoursFields, type Period } from './log';
+import { categories, periodTexts, rangeProblems, readHours, totals, typeOf, TYPES, weekHours, type Hours, type HoursFields, type Period } from './log';
 
 type Row = Record<string, unknown> & { id: string; deleted_at: string | null };
 /** Stands in for the database, and outlives the screens, so a test can restart them. */
 let db: Record<string, Row[]>;
 let failing: (cmd: string, table: string) => boolean;
 
-beforeEach(() => {
+beforeEach(async () => {
   vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 21, 12) });
-  db = { experiences: [], experience_periods: [], experience_hours: [] };
+  db = { settings: [], experiences: [], experience_periods: [], experience_hours: [] };
   failing = () => false;
   let last = 0;
   mockIPC((cmd, args) => {
@@ -24,10 +26,12 @@ beforeEach(() => {
     if (cmd === 'list_records') return rows.filter((r) => !r.deleted_at).map((r) => ({ ...r }));
     if (cmd === 'remove_record') return void (rows.find((r) => r.id === id)!.deleted_at = 'now');
     let row = rows.find((r) => r.id === fields.id);
-    if (!row) rows.push(row = { id: `${table}-${++last}`, deleted_at: null });
+    // Only settings bring their own id. The counter keeps the order of records made in the same instant.
+    if (!row) rows.push(row = { id: table === 'settings' ? fields.id! : `${table}-${++last}`, created_at: `${new Date().toISOString()}.${String(last).padStart(4, '0')}`, deleted_at: null });
     Object.assign(row, { ...fields, id: row.id, updated_at: new Date().toISOString(), deleted_at: null });
     return { ...row };
   });
+  await loadSettings();
 });
 afterEach(() => {
   cleanup();
@@ -312,5 +316,174 @@ describe('screens', () => {
     render(<main><Card /></main>);
     await settle();
     expect([stat(/hours completed/), stat(/current experiences/)]).toEqual(['40', '1']);
+  });
+});
+
+/** Opens home as after a restart, with the settings read again. */
+async function home() {
+  cleanup();
+  await loadSettings();
+  const Card = module.cards![0]!;
+  render(<main><Card /></main>);
+  await settle();
+}
+const asks = () => screen.queryByText('Any hours to add from last week?') !== null;
+const on = (year: number, month: number, day: number, hour = 12) => vi.setSystemTime(new Date(year, month - 1, day, hour));
+const idOf = (title: string) => live('experiences').find((e) => e.title === title)!.id;
+
+describe('quick log', () => {
+  const rows = () => screen.queryAllByRole('button', { name: /^Log hours for/ }).map((b) => b.getAttribute('aria-label')!.replace('Log hours for ', ''));
+  const key = async (more: object) => { fireEvent.keyDown(window, { altKey: true, ...more }); await settle(); };
+
+  test('by mouse: a click, the number, and saving', async () => {
+    await add('work', 'Barista');
+    await add('research', 'Assistant');
+    await home();
+    expect(rows()).toEqual(['Assistant', 'Barista']);
+    await click('Log hours for Barista');
+    expect(document.activeElement).toBe(screen.getByLabelText('Hours'));
+    fill('Hours', '4.5');
+    await click('Save hours');
+    expect(live('experience_hours')).toMatchObject([{ experience_id: idOf('Barista'), hours: 4.5, start_on: '2026-12-21', end_on: null, kind: 'done', estimated: 0 }]);
+    expect(page()).toContain('Saved for Barista');
+    expect(rows()).toEqual(['Barista', 'Assistant']);
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Log hours for Barista');
+    await click('Undo');
+    expect(live('experience_hours')).toEqual([]);
+    expect(page()).not.toContain('Saved for');
+  });
+
+  test('by keyboard: a shortcut, the number, and Enter', async () => {
+    await add('work', 'Barista');
+    await add('research', 'Assistant');
+    await home();
+    await key({ code: 'Digit2', ctrlKey: true });
+    await key({ code: 'Digit3' });
+    expect(screen.queryByLabelText('Hours')).toBeNull();
+    await key({ code: 'Digit2' });
+    expect(screen.getByRole('heading', { name: 'Log hours for Barista' })).toBeTruthy();
+    expect(document.activeElement).toBe(screen.getByLabelText('Hours'));
+    fill('Hours', '3');
+    // The open form keeps what is typed.
+    await key({ code: 'Digit1' });
+    fireEvent.submit(document.querySelector('form')!);
+    await settle();
+    expect(live('experience_hours')).toMatchObject([{ experience_id: idOf('Barista'), hours: 3 }]);
+  });
+
+  test('only current experiences that can have hours are offered, five at most', async () => {
+    await add('award', 'Prize');
+    await add('work', 'Old job', () => fill('Status', 'finished'));
+    await home();
+    expect(rows()).toEqual([]);
+    expect(page()).toContain('status Current');
+    for (const n of [1, 2, 3, 4, 5, 6]) await add('work', `Job ${n}`);
+    await home();
+    expect(rows()).toEqual(['Job 6', 'Job 5', 'Job 4', 'Job 3', 'Job 2']);
+  });
+});
+
+describe('weekly catch-up', () => {
+  test('several experiences are logged at once, and home stops asking until the next week', async () => {
+    await add('work', 'Barista', () => fill(/^Organization/, 'Corner Cafe'));
+    await add('research', 'Assistant');
+    await add('club', 'Chess');
+    await home();
+    expect(page()).toContain('Dec 14, 2026 to Dec 20, 2026');
+    expect(page()).toContain('Chess, Assistant, and Barista');
+    await click('Add hours');
+    expect(location.hash).toBe('#/experiences/week');
+    await open('week');
+    await click('Add these hours');
+    expect(page()).toContain('Fill in hours for at least one');
+    fill('Barista, Corner Cafe', '169');
+    await click('Add these hours');
+    expect(page()).toContain('A week has 168 hours.');
+    fill('Barista, Corner Cafe', '12.5');
+    fill('Assistant', '6');
+    await click('Add these hours');
+    expect(page()).toContain('Added 18.5 hours');
+    const week = { start_on: '2026-12-14', end_on: '2026-12-20', kind: 'done', estimated: 0 };
+    expect(live('experience_hours')).toMatchObject([{ ...week, experience_id: idOf('Assistant'), hours: 6 }, { ...week, experience_id: idOf('Barista'), hours: 12.5 }]);
+    await home();
+    expect(asks()).toBe(false);
+    on(2026, 12, 27, 23);
+    await home();
+    expect(asks()).toBe(false);
+    on(2026, 12, 28, 0);
+    await home();
+    expect(asks()).toBe(true);
+  });
+
+  test('it can be dismissed for the week, or turned off and on again', async () => {
+    await add('work', 'Barista');
+    await home();
+    expect(screen.queryByRole('button', { name: 'Fill in last week' })).toBeNull();
+    await click('Not this week');
+    expect(asks()).toBe(false);
+    // Still reachable for anyone who changes their mind.
+    expect(screen.getByRole('button', { name: 'Fill in last week' })).toBeTruthy();
+    await home();
+    expect(asks()).toBe(false);
+    on(2027, 1, 4);
+    await home();
+    expect(asks()).toBe(true);
+    await click('Stop asking');
+    on(2027, 1, 11);
+    await home();
+    expect(asks()).toBe(false);
+    cleanup();
+    const Settings = module.Settings!;
+    render(<Settings />);
+    fireEvent.click(screen.getByRole('checkbox'));
+    await settle();
+    await home();
+    expect(asks()).toBe(true);
+  });
+
+  test('it never asks without an experience that was current that week', async () => {
+    await add('award', 'Prize');
+    await add('work', 'Old job', () => fill('Status', 'finished'));
+    await add('work', 'Next job', () => fill('Status', 'planned'));
+    await add('work', 'New job', () => date(/^Started/, '2026-12-21'));
+    await home();
+    expect(asks()).toBe(false);
+    await open('week');
+    expect(page()).toContain('No current experiences that week');
+    on(2026, 12, 28);
+    await home();
+    expect(asks()).toBe(true);
+    expect(page()).toContain('all on one screen: New job.');
+  });
+
+  test('hours that are already logged are shown, so they are not added twice', async () => {
+    await add('work', 'Barista', () => fill(/^Hours so far/, '40'));
+    const week = lastWeek('2026-12-21');
+    const h = (more: Partial<Hours>) => ({ experience_id: 'e', kind: 'done', hours: 4, estimated: 0, start_on: null, end_on: null, updated_at: '2026-12-21T18:00:00Z', ...more }) as Hours;
+    const seen = (...hours: Hours[]) => weekHours({ experiences: [], periods: [], hours }, 'e', week);
+    expect(seen(h({ start_on: '2026-12-14' }), h({ start_on: '2026-12-20' }), h({ start_on: '2026-12-14', end_on: '2026-12-20' }))).toEqual({ logged: 12, maybe: false });
+    expect(seen(h({ start_on: '2026-12-13' }), h({ start_on: '2026-12-21' }), h({}), h({ kind: 'planned', start_on: '2026-12-15' }))).toEqual({ logged: 0, maybe: false });
+    expect(seen(h({ start_on: '2026' }))).toEqual({ logged: 0, maybe: true });
+    expect(seen(h({ end_on: '2026-12', updated_at: '2026-12-05T18:00:00Z' }))).toEqual({ logged: 0, maybe: false });
+    await open('week');
+    expect(page()).toContain('A longer total you entered may already include this week.');
+  });
+
+  test('trying again after a save that failed halfway adds nothing twice', async () => {
+    await add('work', 'Barista');
+    await add('research', 'Assistant');
+    await open('week');
+    fill('Assistant', '5');
+    fill('Barista', '7');
+    let saves = 0;
+    failing = (cmd, table) => cmd === 'save_record' && table === 'experience_hours' && ++saves === 2;
+    await click('Add these hours');
+    expect(page()).toContain('The disk is full.');
+    expect(live('experience_hours')).toHaveLength(1);
+    expect(page()).not.toContain('already logged');
+    fill('Assistant', '');
+    await click('Add these hours');
+    expect(live('experience_hours')).toMatchObject([{ experience_id: idOf('Barista'), hours: 7 }]);
+    expect(page()).toContain('Added 7 hours');
   });
 });

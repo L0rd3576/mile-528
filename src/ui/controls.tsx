@@ -20,11 +20,14 @@ function Field({ id, label, error, hint, wide, children }: Labelled & { id: stri
   );
 }
 
-export function TextField({ label, error, ...rest }: Labelled & ComponentProps<'input'>) {
+/** The ids of the texts under a field, for screen readers. */
+const describedBy = (id: string, hint?: string, error?: string) => [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+
+export function TextField({ label, error, hint, ...rest }: Labelled & { hint?: string } & ComponentProps<'input'>) {
   const id = useId();
   return (
-    <Field id={id} label={label} error={error}>
-      <input id={id} className="ui-input" aria-invalid={!!error} aria-describedby={error && `${id}-error`} {...rest} />
+    <Field id={id} label={label} error={error} hint={hint}>
+      <input id={id} className="ui-input" aria-invalid={!!error} aria-describedby={describedBy(id, hint, error)} {...rest} />
     </Field>
   );
 }
@@ -32,10 +35,9 @@ export function TextField({ label, error, ...rest }: Labelled & ComponentProps<'
 /** Longer text, across the whole form. */
 export function TextArea({ label, error, hint, ...rest }: Labelled & { hint?: string } & ComponentProps<'textarea'>) {
   const id = useId();
-  const about = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
   return (
     <Field id={id} label={label} error={error} hint={hint} wide>
-      <textarea id={id} className="ui-input" rows={3} aria-invalid={!!error} aria-describedby={about || undefined} {...rest} />
+      <textarea id={id} className="ui-input" rows={3} aria-invalid={!!error} aria-describedby={describedBy(id, hint, error)} {...rest} />
     </Field>
   );
 }

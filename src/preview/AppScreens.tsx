@@ -4,7 +4,7 @@ import type { BackupFile, DataStatus, SecondFolder } from '../core/data';
 import type { ListedModule } from '../core/module';
 import experiences, { CardView } from '../modules/experiences';
 import { Section, Stats } from '../ui';
-import { sampleLog } from './Experiences';
+import { actions, sampleLog } from './Experiences';
 
 const backup = (madeAt: string, kind: BackupFile['kind'] = 'daily'): BackupFile => ({ name: madeAt, madeAt, kind });
 const offer = backup('2026-12-19T14:11:00Z');
@@ -21,11 +21,11 @@ const good: DataStatus = {
 const noFolder: SecondFolder = { folder: null, problem: null };
 const missing: SecondFolder = { folder: 'E:\\Backups', problem: 'E:\\Backups cannot be found.' };
 
-const modules = (hasData: boolean): ListedModule[] => [
+const modules = (hasData: boolean, open?: string):ListedModule[] => [
   {
     id: 'experiences', name: 'Experiences', Page: () => null, hasData: async () => hasData,
     start: experiences.start,
-    cards: [() => <CardView log={sampleLog} />],
+    cards: [() => <CardView log={sampleLog} actions={actions} open={open} />],
   },
   {
     id: 'mcat', name: 'MCAT', Page: () => null, hasData: async () => hasData,
@@ -35,6 +35,7 @@ const modules = (hasData: boolean): ListedModule[] => [
 ];
 const SAMPLES = {
   filled: { modules: modules(true), status: good, second: noFolder },
+  log: { modules: modules(true, 'scribe'), status: good, second: noFolder },
   start: { modules: modules(false), status: good, second: noFolder },
   none: { modules: [], status: good, second: noFolder },
   lost: { modules: modules(false), status: { ...good, offer }, second: missing },

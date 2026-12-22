@@ -1,6 +1,6 @@
 // What an experience is, and every calculation on it. No screens and no database here.
 import type { Saved } from '../../core/data';
-import { firstDay, isDate, lastDay, showDate } from '../../core/dates';
+import { firstDay, isDate, lastDay, showDate, today, type Week } from '../../core/dates';
 import guides from './guides.json';
 import typeList from './types.json';
 
@@ -73,6 +73,35 @@ export function totals(hours: HoursFields[], now: string) {
 }
 
 export const showHours = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+
+export const hoursText = (n: number) => `${showHours(n)} ${n === 1 ? 'hour' : 'hours'}`;
+
+/** Current experiences that can have hours, the one added or logged last first. */
+export function recent(log: Log) {
+  const last = (e: Experience) =>
+    log.hours.filter((h) => h.experience_id === e.id && h.kind === 'done').reduce((at, h) => (h.created_at > at ? h.created_at : at), e.created_at);
+  return log.experiences.filter((e) => e.status === 'current' && !typeOf(e.type).once).sort((a, b) => last(b).localeCompare(last(a)));
+}
+
+/** The current experiences that had started by the end of a week. Without dates, they count as started. */
+export const activeIn = (log: Log, week: Week) =>
+  recent(log).filter((e) => {
+    const periods = log.periods.filter((p) => p.experience_id === e.id);
+    return !periods.length || periods.some((p) => !p.start_on || firstDay(p.start_on) <= week.end);
+  });
+
+/** Hours already logged inside a week, and whether a longer total may include some of it. */
+export function weekHours(log: Log, experienceId: string, week: Week) {
+  const done = log.hours.filter((h) => h.experience_id === experienceId && h.kind === 'done');
+  const inside = (h: Hours) => !!h.start_on && firstDay(h.start_on) >= week.start && lastDay(h.end_on ?? h.start_on) <= week.end;
+  const maybe = (h: Hours) => {
+    const until = h.end_on ?? h.start_on;
+    const overlaps = !!until && lastDay(until) >= week.start && (!h.start_on || firstDay(h.start_on) <= week.end);
+    // "Until December", entered on December 5, cannot include a later week.
+    return overlaps && !inside(h) && today(new Date(h.updated_at)) >= week.start;
+  };
+  return { logged: totals(done.filter(inside), week.end).done, maybe: done.some(maybe) };
+}
 
 /** Accepts 40, 7.5 and 1,200. A comma used as a decimal point is refused, not read as ten times more. */
 export function readHours(text: string) {

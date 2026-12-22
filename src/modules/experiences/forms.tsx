@@ -5,16 +5,16 @@ import { rangeProblems, readHours, STATUSES, typeOf, TYPES, type Experience, typ
 import type { Actions } from './store';
 
 const PRIVACY = 'Leave out names, dates of birth and anything else that could identify a patient.';
-const NOT_HOURS = 'Enter hours as a number, such as 40 or 7.5.';
+export const NOT_HOURS = 'Enter hours as a number, such as 40 or 7.5.';
 const MOST = 99_999;
 
 const text = (value: string) => value.trim() || null;
-const hasProblem = (problems: Record<string, string | undefined>) => Object.values(problems).some(Boolean);
+export const hasProblem = (problems: Record<string, string | undefined>) => Object.values(problems).some(Boolean);
 
 type FormProps = { save: Actions['save']; onDone: (id: string) => void; onCancel: () => void };
 
 /** Saves once at a time, and keeps what was typed when saving fails. */
-function Form({ submit, action, onCancel, children }: { submit: () => Promise<void> | void; action: string; onCancel: () => void; children: ReactNode }) {
+export function Form({ submit, action, onCancel, children }: { submit: () => Promise<void> | void; action: string; onCancel: () => void; children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const run = async (e: SubmitEvent) => {

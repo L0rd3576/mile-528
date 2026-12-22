@@ -7,9 +7,11 @@ import { Detail } from './Detail';
 import { ExperienceForm } from './forms';
 import { List } from './List';
 import { showHours, totals, type Log } from './log';
-import { hasData, useLog } from './store';
+import { QuickLog, WeeklySetting, WeekPrompt } from './QuickLog';
+import { hasData, useLog, type Actions } from './store';
+import { Week } from './Week';
 
-/** Addresses: nothing for the list, `new`, an id, and an id with `edit`. */
+/** Addresses: nothing for the list, `new`, `week`, an id, and an id with `edit`. */
 function Experiences({ path: [id, part] }: { path: string[] }) {
   const { log, error, load, removed, undo, actions } = useLog();
   const [undoError, setUndoError] = useState('');
@@ -39,6 +41,7 @@ function Experiences({ path: [id, part] }: { path: string[] }) {
       </Page>
     );
   }
+  if (id === 'week') return <Week log={log} actions={actions} />;
   if (open && part === 'edit') {
     return (
       <Page title={`Edit ${open.title}`}>
@@ -56,32 +59,37 @@ function Experiences({ path: [id, part] }: { path: string[] }) {
   );
 }
 
-/** Home shows the numbers only. */
-export function CardView({ log }: { log: Log }) {
+/** On home: the weekly question, the quick log and the numbers. `open` is the experience whose form shows at first. */
+export function CardView({ log, actions, open }: { log: Log; actions: Actions; open?: string }) {
   const { done, planned } = totals(log.hours, today());
   return (
-    <Section title="Experiences" action={<Button onClick={() => go('experiences')}>Open experiences</Button>}>
-      <Stats
-        items={[
-          { label: 'hours completed', value: showHours(done) },
-          { label: 'more hours planned', value: showHours(planned) },
-          { label: 'current experiences', value: log.experiences.filter((e) => e.status === 'current').length },
-        ]}
-      />
-    </Section>
+    <>
+      <WeekPrompt log={log} />
+      <QuickLog log={log} actions={actions} open={open} />
+      <Section title="Experiences" action={<Button onClick={() => go('experiences')}>Open experiences</Button>}>
+        <Stats
+          items={[
+            { label: 'hours completed', value: showHours(done) },
+            { label: 'more hours planned', value: showHours(planned) },
+            { label: 'current experiences', value: log.experiences.filter((e) => e.status === 'current').length },
+          ]}
+        />
+      </Section>
+    </>
   );
 }
 
 function Card() {
-  const { log, error } = useLog();
+  const { log, error, actions } = useLog();
   if (error) return <Message tone="bad" title="Your experiences could not be read">{error} Restart the app to try again.</Message>;
-  return log && <CardView log={log} />;
+  return log && <CardView log={log} actions={actions} />;
 }
 
 const module: Module = {
   name: 'Experiences',
   Page: Experiences,
   cards: [Card],
+  Settings: WeeklySetting,
   start: {
     title: 'Add your first experience',
     text: 'Volunteering, work, shadowing, research, clubs or awards. A type and a name are enough, and rough dates are fine.',

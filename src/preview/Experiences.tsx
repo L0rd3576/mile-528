@@ -1,8 +1,10 @@
+import { lastWeek, today } from '../core/dates';
 import { Detail } from '../modules/experiences/Detail';
 import { ExperienceForm } from '../modules/experiences/forms';
 import { List } from '../modules/experiences/List';
 import type { Experience, ExperienceFields, Hours, HoursFields, Log, Period } from '../modules/experiences/log';
 import type { Actions } from '../modules/experiences/store';
+import { Week } from '../modules/experiences/Week';
 import { Button, Message, Page } from '../ui';
 
 const stamps = { created_at: '2026-12-01T18:00:00Z', updated_at: '2026-12-01T18:00:00Z', deleted_at: null };
@@ -40,8 +42,14 @@ const log: Log = {
 
 /** Saving only works in the app. */
 const refuse = () => Promise.reject(new Error('Samples cannot be saved.'));
-const actions: Actions = { save: refuse, remove: refuse };
+export const actions: Actions = { save: refuse, remove: refuse };
 const nothing = () => {};
+/** Some of last week is logged, and one longer total may include it. */
+const week = lastWeek(today());
+const weekLog: Log = {
+  ...log,
+  hours: [...log.hours, h('scribe', 6, week.start), h('ed', 20, null, { end_on: week.end.slice(0, 7) })].map((x) => (x.hours === 20 ? { ...x, updated_at: new Date().toISOString() } : x)),
+};
 const scribe = log.experiences[0]!;
 const emt = log.experiences.find((x) => x.id === 'emt')!;
 
@@ -54,6 +62,7 @@ export const EXPERIENCES = {
       <ExperienceForm log={log} save={refuse} onDone={nothing} onCancel={nothing} />
     </Page>
   ),
+  'experiences-week': <Week log={weekLog} actions={actions} />,
   'experiences-edit': (
     <Page title="Edit EMT certification">
       <ExperienceForm log={log} experience={emt} save={refuse} onDone={nothing} onCancel={nothing} />

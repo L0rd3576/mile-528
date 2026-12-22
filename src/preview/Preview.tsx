@@ -12,6 +12,7 @@ import { Compare, Tune } from './Workbench';
 
 const SCREENS = {
   home: <HomeSample key="filled" sample="filled" />,
+  'home-log': <HomeSample key="log" sample="log" />,
   'home-start': <HomeSample key="start" sample="start" />,
   'home-none': <HomeSample key="none" sample="none" />,
   'home-lost': <HomeSample key="lost" sample="lost" />,
