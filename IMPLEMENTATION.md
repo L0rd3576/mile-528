@@ -58,16 +58,22 @@ Step ids never change. Insert new work as `S4b`.
 - Not included: Bulk import.
 
 ### S8 - Knowledge library: one complete topic
-- Read: 5.1, 5.5, 5.9
+- Read: 5.1, 5.5, 5.9, 5.11
 - Build: Topic list, concept types and links, content pack format and validator, one full topic of sourced concepts, a reader for it.
-- Done when: Bad packs, missing sources and broken links are rejected with a clear message. The topic uses at least four concept types. User checks its accuracy.
+- Done when: Bad packs, missing sources and broken links are rejected with a clear message. The topic uses at least four concept types, and one group of related concepts shares named features. User checks its accuracy.
 - Not included: More topics, study activities.
 
 ### S8b - Study activities from one library
-- Read: 5.1, 5.3, 5.9
-- Build: Activity plug-in system, three different activities running on the S8 topic, one written passage set, confidence, shared attempt history, simple review queue.
-- Done when: A fourth activity is added without touching content or core. A lucky guess returns early in a different activity. A passage with a figure and a CARS-style passage save attempts. User finds the generated items worth doing.
-- Not included: Mastery formula, more topics.
+- Read: 5.1, 5.3, 5.9, 5.11
+- Build: Activity plug-in system with multi-stage items, three activities on the S8 topic (flashcard, comparison, flip the question at its first two levels), one written passage set with a figure, confidence, shared attempt history, simple review queue.
+- Done when: A fourth activity is added without touching content or core. A lucky guess returns early in a different activity. Every stage of a flipped question is saved. User finds the generated items worth doing.
+- Not included: Mastery formula, more topics, CARS.
+
+### S8c - Study menu and mixer
+- Read: 5.10
+- Build: Menu made from the installed activities, single-style sessions, weighted mix, topic and length choices, saved recipes.
+- Done when: Over a long simulated session the styles match the weights when every style fits. Unsuitable styles fall back sensibly. A style set to zero never appears. A new activity shows up in the menu with no menu edits.
+- Not included: Study plans across weeks.
 
 ### S9 - Missed questions and outside scores
 - Read: 5.5, 11
@@ -183,7 +189,7 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 - Not included: App stores.
 
 ## Later, planned separately
-Original question pipeline (DESIGN 5.8), CARS passages, full-length tests, feed, more styles, sync, phone, Mac, GPA, school list, essays, letters, interviews.
+Original question pipeline (DESIGN 5.8), CARS (its own design, approach not chosen), full-length tests, feed, more styles, sync, phone, Mac, GPA, school list, essays, letters, interviews.
 
 ## Main risks
 | Risk | Response |

@@ -29,3 +29,6 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D26 Figtree for the interface, Source Serif 4 for passages only: long reading should look different from controls. Both are free to bundle (OFL).
 - D27 One blue accent; green and red only mean right and wrong or an error, always with words: the accent must not be read as a result.
 - D28 Screenshots use the installed Edge or Chrome, one browser per look: no large test browser to download, and tabs sharing a browser hang.
+- D29 Study sessions are saved recipes with weighted styles; the queue picks the concept and the mix picks the style: control over how to study without losing spaced review.
+- D30 Activities may have several stages and results from S8b: "flip the question" needs it, and saved history is hard to change.
+- D31 CARS gets its own design later; S8b no longer tests a CARS sample. User's choice.

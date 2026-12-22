@@ -107,6 +107,21 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 - [DEFAULT] Every activity reports the same result (concepts, correct, confidence, kind of thinking), so all of them feed one mastery record. Recognising an answer counts less than recalling it, and recall counts less than applying it.
 - Limit: generated activities teach recall, sequences, comparisons and calculation. They cannot produce good passage reasoning, and CARS tests no content. Passages, data questions and CARS are a smaller written collection, linked to concepts where relevant, under 5.8.
 
+### 5.10 Study menu and mixer
+- [DECIDED] Many study styles, chosen from a menu: do one style only, or a random mix with adjustable weights.
+- [DECIDED] Extremely flexible, and new styles are easy to add later.
+- [DEFAULT] A session is a saved recipe: styles and weights, topics, length or time, new versus review, difficulty. Ship a few recipes as data; users can edit, save and name their own.
+- [DEFAULT] The review queue picks which concept is due; the mix picks how to study it. If the chosen style cannot use that concept, the next suitable style by weight is used.
+- [DEFAULT] The menu is built from the installed styles. Each style supplies its name, description, options, typical time and kind of thinking. A new style appears without editing the menu.
+- [DEFAULT] If a mix is all recognition, the app may suggest adding recall or application. It never forces it.
+
+### 5.11 Flip the question (study style)
+- [DECIDED] Answer a multiple choice question, then change the question so each other option becomes the correct answer.
+- [DEFAULT] Three levels: choose the change that makes option B correct; edit the key details of the question; write the new question freely, then compare with a model answer and rate yourself.
+- [DEFAULT] The first two levels are checked by the app. Free writing is self-rated, since there is no AI in the app, and counts for less.
+- Content needs: related concepts share named features (for example Km, Vmax and binding site for inhibitor types), so swapping a feature makes a different option correct. Written questions store "this would be correct if" for each wrong option.
+- One item can have several stages and report several results, so the activity system supports that from the start.
+
 ## 6. Experiences
 - [DECIDED] Cover every common premed experience type.
 - Types: clinical and non-clinical volunteering, clinical and non-clinical paid work, shadowing, research, teaching/tutoring, leadership, clubs, athletics, advocacy, military, arts, hobbies, conferences, presentations/posters, publications, awards/honors, other.
