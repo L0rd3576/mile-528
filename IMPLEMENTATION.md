@@ -42,8 +42,8 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 
 ### S3 - Modules, navigation, home
 - Read: 3, 8
-- Build: Module registry, navigation, settings, home cards.
-- Done when: A test module appears by adding a folder and one registry line.
+- Build: Module registry, navigation, settings, home cards. Settings hold style, effects level and "Your data". The app name is defined in one place, because it will change; the internal identifier stays. An optional second backup folder the user picks, for another drive or a synced folder. If the app is empty but backups exist, offer them.
+- Done when: A test module appears by adding a folder and one registry line. Style and effects survive a restart, and the right style shows from the first frame. A missing second backup folder warns but blocks nothing. Home with no modules' data says what to do next. The rebuilt installed app updates the earlier version and keeps its data.
 - Not included: Real cards.
 
 ## Phase 2 - Thin version of everything
