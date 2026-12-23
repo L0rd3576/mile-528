@@ -87,6 +87,24 @@
       }
      ]
     }
+   ],
+   "subjects": [
+    {
+     "name": "Introductory biology",
+     "percent": 65
+    },
+    {
+     "name": "First-semester biochemistry",
+     "percent": 25
+    },
+    {
+     "name": "General chemistry",
+     "percent": 5
+    },
+    {
+     "name": "Organic chemistry",
+     "percent": 5
+    }
    ]
   },
   {
@@ -146,6 +164,28 @@
        "name": "Principles of chemical thermodynamics and kinetics"
       }
      ]
+    }
+   ],
+   "subjects": [
+    {
+     "name": "General chemistry",
+     "percent": 30
+    },
+    {
+     "name": "First-semester biochemistry",
+     "percent": 25
+    },
+    {
+     "name": "Introductory physics",
+     "percent": 25
+    },
+    {
+     "name": "Organic chemistry",
+     "percent": 15
+    },
+    {
+     "name": "Introductory biology",
+     "percent": 5
     }
    ]
   },
@@ -235,6 +275,20 @@
        "name": "Social inequality"
       }
      ]
+    }
+   ],
+   "subjects": [
+    {
+     "name": "Introductory psychology",
+     "percent": 65
+    },
+    {
+     "name": "Introductory sociology",
+     "percent": 30
+    },
+    {
+     "name": "Introductory biology",
+     "percent": 5
     }
    ]
   }
