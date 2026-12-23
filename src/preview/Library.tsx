@@ -5,9 +5,13 @@ import { ConceptPage, TopicPage } from '../modules/mcat/Reader';
 import type { Confidence } from '../modules/mcat/study/activity';
 import { AttemptList } from '../modules/mcat/study/History';
 import { activities, itemsOf } from '../modules/mcat/study/items';
+import { Menu } from '../modules/mcat/study/Menu';
+import { FitMessage, Loosen, Mixer } from '../modules/mcat/study/Mixer';
+import { looser, shipped } from '../modules/mcat/study/mix';
+import { ReportList, ReportProblem } from '../modules/mcat/study/Report';
 import { reviewed, type Outcome, type Review } from '../modules/mcat/study/review';
 import { Between, End, StageView } from '../modules/mcat/study/Session';
-import type { Attempt } from '../modules/mcat/study/store';
+import { conceptShown, type Attempt } from '../modules/mcat/study/store';
 import { Page } from '../ui';
 import { question as invented } from './sample';
 
@@ -41,7 +45,7 @@ const inPassage = itemsOf({
 function step(key: string, at: number, sample?: { given: unknown; confidence: Confidence; correct: boolean | null }) {
   const c = [...items, inPassage].find((x) => x.key === key)!;
   const place = `Item 3${c.item.stages.length > 1 ? `, step ${at + 1} of ${c.item.stages.length}` : ''}`;
-  return <StageView key={`${key} ${at} ${!!sample}`} activity={activities[c.activity]!} stage={c.item.stages[at]!} seed="sample" place={place} save={async () => {}} next={nothing} stop={nothing} sample={sample} />;
+  return <StageView key={`${key} ${at} ${!!sample}`} activity={activities[c.activity]!} stage={c.item.stages[at]!} seed="sample" place={place} save={async () => {}} next={nothing} stop={nothing} sample={sample} foot={<ReportProblem about={{ kind: 'item', topic: topic.entry.id, target: key, shown: c.item.stages[at]!.shown }} />} />;
 }
 const back = (id: string, outcome: Outcome): [string, Review] => [id, reviewed(undefined, { id, topic: topic.entry.id, activity: '', run: '', outcome }, NOW)];
 const reviews = new Map([back('c-competitive', 'known'), back('c-km', 'misconception'), back('c-mixed', 'lucky')]);
@@ -58,12 +62,30 @@ const attempts = ['flip/q-binding-mode/edit', 'which-one/c-mixed/apparent_Km', '
   };
 });
 
+const recipes = shipped(activities);
+const mine = { ...recipes[0]!, id: 'mine', name: 'Before breakfast', about: undefined, styles: { flashcard: 6, flip: 2 } };
+const person = { reviews, now: NOW, chance: () => 0.5 };
+const fewer = looser({ ...recipes[0]!, choices: { sections: [], topics: [topic.entry.id], which: 'due', hard: true } }, activities).single.map((l, i) => ({ ...l, count: 12 - i }));
+const later = async () => {};
+const mixer = (key: string, styles: Record<string, number>) => (
+  <Mixer key={key} recipe={{ ...mine, styles }} from={key === 'mine' ? mine : undefined} mine={key === 'mine'} activities={activities} person={person} begin={nothing} save={later} remove={later} />
+);
+const reports = [
+  { id: '1', created_at: NOW.toISOString(), kind: 'concept' as const, topic: topic.entry.id, target: 'c-km', reason: 'unclear', note: 'What does half of the maximum mean here?', shown: conceptShown(lesson('c-km')) },
+  { id: '2', created_at: NOW.toISOString(), kind: 'item' as const, topic: topic.entry.id, target: 'x', reason: 'answers', note: '', shown: items[0]!.item.stages[0]!.shown },
+];
+
 /** The app's own library screens, with the real content. */
 export const LIBRARY = {
   library: <Outline key="outline" topics={topics} />,
   'library-topic': <TopicPage key="topic" topic={topic} />,
-  'library-concept': <ConceptPage key="concept" topic={topic} lesson={lesson('c-competitive')} />,
+  'library-concept': <ConceptPage key="concept" topic={topic} lesson={lesson('c-competitive')} foot={<ReportProblem about={{ kind: 'concept', topic: topic.entry.id, target: 'c-competitive', shown: conceptShown(lesson('c-competitive')) }} />} />,
   'library-equation': <ConceptPage key="equation" topic={topic} lesson={lesson('c-mm-equation')} />,
+  'study-menu': <Menu key="menu" activities={activities} own={[mine]} due={3} begin={nothing} />,
+  'study-mix': mixer('mine', mine.styles),
+  'study-mix-recognise': mixer('new', { 'which-one': 5 }),
+  'study-few': <Page key="few" title="Too few items"><FitMessage fit={{ count: 0, needed: 10, advice: fewer }} use={nothing} /><FitMessage fit={{ count: 3, needed: 10, advice: fewer.slice(0, 1) }} use={nothing} /></Page>,
+  'study-reports': <Page key="reports" title="Settings"><ReportList reports={reports} remove={nothing} save={nothing} /></Page>,
   'study-card': step('flashcard/c-competitive/explain', 0),
   'study-card-open': step('flashcard/c-competitive/explain', 0, { given: null, confidence: 'unsure', correct: null }),
   'study-which': step('which-one/c-competitive/double_reciprocal_lines_cross', 0),
@@ -73,8 +95,8 @@ export const LIBRARY = {
   'study-choose': step('flip/q-binding-mode/choose', 1, { given: 'B', confidence: 'unsure', correct: false }),
   'study-edit': step('flip/q-binding-mode/edit', 3),
   'study-edit-right': step('flip/q-binding-mode/edit', 3, { given: { apparent_Km: 'decreases', apparent_Vmax: 'decreases' }, confidence: 'confident', correct: true }),
-  'study-between': <Between key="between" answers={answers.slice(1, 2)} reviews={reviews} now={NOW} done={3} next={nothing} stop={nothing} />,
+  'study-between': <Between key="between" answers={answers.slice(1, 2)} reviews={reviews} now={NOW} progress={{ value: 3, max: 10, text: '3 of up to 10' }} next={nothing} stop={nothing} />,
   'study-end': <End key="end" answers={answers} reviews={reviews} now={NOW} done={3} more={nothing} back={nothing} />,
-  'study-nothing': <End key="nothing" answers={[]} reviews={reviews} now={NOW} done={0} more={nothing} back={nothing} />,
+  'study-nothing': <End key="nothing" answers={[]} reviews={reviews} now={NOW} done={0} more={null} back={nothing} advice={<Loosen advice={fewer} use={nothing} />} />,
   'study-history': <Page key="history" title="Past answers" summary="As they were on screen when you answered."><AttemptList list={attempts} /></Page>,
 };

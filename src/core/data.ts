@@ -23,6 +23,9 @@ export const dataStatus = () => invoke<DataStatus>('data_status');
 /** Asks where to save. False if the user cancels. */
 export const exportData = (name: string) => invoke<boolean>('export_data', { name });
 
+/** Saves a JSON file where the user chooses. False if the user cancels. */
+export const exportText = (name: string, text: string) => invoke<boolean>('export_text', { name, text });
+
 /** Replaces all data. Without a backup name it asks for a file, and gives false if the user cancels. */
 export const restoreData = (backup?: string) => invoke<boolean>('restore_data', { backup });
 

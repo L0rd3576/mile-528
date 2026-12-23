@@ -44,6 +44,12 @@ export type AfterProps<D, G> = { data: D; given: G | null; correct: boolean | nu
 
 export type Activity<D, G> = {
   name: string;
+  /** One short sentence for the menu. */
+  about: string;
+  /** What most of its steps ask for. */
+  thinking: Thinking;
+  /** How long one item usually takes. */
+  seconds: number;
   /** Only content approved for this use is offered to it. */
   use: Use;
   /** The concept types it can use. Others are refused without asking it. */

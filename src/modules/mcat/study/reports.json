@@ -1,0 +1,10 @@
+{
+  "reasons": [
+    { "value": "wrong", "label": "Something is wrong" },
+    { "value": "answers", "label": "Another answer is right too" },
+    { "value": "unclear", "label": "It is hard to understand" },
+    { "value": "given-away", "label": "The answer is given away" },
+    { "value": "shown", "label": "It is not shown properly" },
+    { "value": "other", "label": "Something else" }
+  ]
+}

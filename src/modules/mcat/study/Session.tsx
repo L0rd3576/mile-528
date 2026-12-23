@@ -1,14 +1,16 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { go, href } from '../../../core/navigation';
 import { useQuiet } from '../../../themes/style';
 import { Bars, Button, Message, Page, Section, Segments, Stats } from '../../../ui';
 import { Text } from '../Blocks';
-import { findConcept, type StudyTopic } from '../library';
+import { findConcept } from '../library';
 import { CONFIDENCE, type Activities, type AnyActivity, type Confidence, type Stage } from './activity';
-import { itemsOf, type Candidate } from './items';
+import { inScope } from './content';
+import type { Candidate } from './items';
 import { useKeys } from './keys';
-import rules from './review.json';
-import { outcomeOf, pick, unfinished, whenBack, type Outcome, type Past, type Review } from './review';
+import { inMix, isOver, nextItem, type Length, type Recipe } from './mix';
+import { ReportProblem } from './Report';
+import { outcomeOf, unfinished, whenBack, type Outcome, type Past, type Review } from './review';
 import type { Answer } from './store';
 
 /** One answered stage, as the screens after it need it. */
@@ -24,12 +26,14 @@ type StageProps = {
   save: (answer: { answer: string; correct: boolean; confidence: Confidence }) => Promise<void>;
   next: () => void;
   stop: () => void;
+  /** Shown last, such as the button to report a problem. */
+  foot?: ReactNode;
   /** For the style workbench: opens it already answered. */
   sample?: { given: unknown; confidence: Confidence; correct: boolean | null };
 };
 
 /** One question: an answer and how sure the user is, then the result. Nothing moves while it is open. */
-export function StageView({ activity: a, stage, seed, place, save, next, stop, sample }: StageProps) {
+export function StageView({ activity: a, stage, seed, place, save, next, stop, foot, sample }: StageProps) {
   useQuiet();
   const [given, setGiven] = useState<unknown>(() => sample?.given ?? a.first?.(stage.data) ?? null);
   const [confidence, setConfidence] = useState<Confidence | null>(sample?.confidence ?? null);
@@ -116,6 +120,7 @@ export function StageView({ activity: a, stage, seed, place, save, next, stop, s
           </div>
         </div>
       )}
+      {foot}
     </Page>
   );
 }
@@ -150,17 +155,26 @@ function Returning({ concepts, reviews, now, read }: { concepts: string[]; revie
 type RestProps = { answers: Answered[]; reviews: Map<string, Review>; now: Date };
 const conceptsOf = (answers: Answered[]) => [...new Set(answers.flatMap((a) => a.concepts))];
 
+/** How far a session is, for its bar. One without a length has no bar. */
+export type Progress = { value: number; max: number; text: string };
+export function progressOf({ unit, amount }: Length, items: number, minutes: number): Progress {
+  const done = `${items} ${items === 1 ? 'item' : 'items'}`;
+  if (unit === 'open') return { value: items, max: 0, text: `${done} done` };
+  if (unit === 'items') return { value: items, max: amount, text: `${items} of up to ${amount}` };
+  const spent = Math.min(amount, Math.floor(minutes));
+  return { value: spent, max: amount, text: `${spent} of ${amount} minutes, ${done}` };
+}
+
 /** Between two items: how it went, and when it comes back. The scene may move again here. */
-export function Between({ answers, reviews, now, done, next, stop }: RestProps & { done: number; next: () => void; stop: () => void }) {
+export function Between({ answers, reviews, now, progress, next, stop }: RestProps & { progress: Progress; next: () => void; stop: () => void }) {
   const result = worst(answers);
   const right = answers.filter((a) => a.correct).length;
-  const size = rules.itemsPerSession;
   return (
     <Page title={PRAISE[result].title} summary={PRAISE[result].text}>
       <Section title={answers.length > 1 ? `${right} of ${answers.length} steps right` : 'What it was about'}>
         <Returning concepts={conceptsOf(answers)} reviews={reviews} now={now} />
       </Section>
-      <Section title="This session"><Bars max={size} track items={[{ label: 'Items done', value: done, text: `${done} of up to ${size}` }]} /></Section>
+      <Section title="This session">{progress.max ? <Bars max={progress.max} track items={[{ label: 'Done', ...progress }]} /> : <p>{progress.text}</p>}</Section>
       <div className="ui-form-actions">
         <Button kind="primary" autoFocus onClick={next}>Next item</Button>
         <Button kind="text" onClick={stop}>Stop here</Button>
@@ -170,7 +184,7 @@ export function Between({ answers, reviews, now, done, next, stop }: RestProps &
 }
 
 /** The end of a session, or what it says when there is nothing to do. */
-export function End({ answers, reviews, now, done, more, back }: RestProps & { done: number; more: (() => void) | null; back: () => void }) {
+export function End({ answers, reviews, now, done, more, back, advice }: RestProps & { done: number; more: (() => void) | null; back: () => void; advice?: ReactNode }) {
   const wrong = new Set(answers.filter((a) => !a.correct).flatMap((a) => a.concepts));
   const next = [...reviews.values()].sort((a, b) => (a.due_at < b.due_at ? -1 : 1))[0];
   return (
@@ -178,6 +192,7 @@ export function End({ answers, reviews, now, done, more, back }: RestProps & { d
       title={done ? 'Session finished' : 'Nothing to review right now'}
       summary={done ? undefined : next ? `The next concept comes back ${whenBack(next.due_at, now)}.` : 'There is nothing to practice here yet.'}
     >
+      {advice && <Message title="Nothing fits these choices" action={<div className="ui-form-actions ui-wrap">{advice}</div>}>You can start by loosening one of them:</Message>}
       {done > 0 && (
         <>
           <Stats
@@ -201,45 +216,71 @@ export function End({ answers, reviews, now, done, more, back }: RestProps & { d
 
 export type Start = { reviews: Map<string, Review>; past: Map<string, Past> };
 type Props = {
-  topics: StudyTopic[];
+  /** What the topics have. The recipe decides which of it is used. */
+  items: Candidate[];
   activities: Activities;
+  recipe: Recipe;
   start: Start;
   save: (answer: Answer, reviews: Map<string, Review>, now: Date) => Promise<Review[]>;
   leave: () => void;
+  chance?: () => number;
 };
 /** An open item: which one, which time through it, and the stage. */
 type Turn = { candidate: Candidate; run: string; at: number };
+const turnOf = (candidate: Candidate): Turn => ({ candidate, run: crypto.randomUUID(), at: 0 });
 
-export function Session({ topics, activities, start, save, leave }: Props) {
-  const items = useMemo(() => topics.flatMap((t) => itemsOf(t, activities).items), [topics, activities]);
-  const turnOf = (candidate: Candidate | null): Turn | null => candidate && { candidate, run: crypto.randomUUID(), at: 0 };
+export function Session({ items, activities, recipe, start, save, leave, chance = Math.random }: Props) {
+  type Known = Start & { done: string[]; now: Date };
+  const next = (known: Known) => nextItem(items, recipe, { ...known, chance });
+  /** Once nothing is due or new, anything else in the same topics and styles. */
+  const further = (known: Known) => next(known) ?? nextItem(items, { ...recipe, choices: { ...recipe.choices, which: 'any' } }, { ...known, chance });
+
   const [turn, setTurn] = useState<Turn | null>(() => {
     // An item left in the middle goes on at its next stage.
-    const open = unfinished(items, start.past);
+    const open = unfinished(inMix(items, recipe.styles).filter((c) => inScope(c.topic, recipe.choices)), start.past);
     const p = open && start.past.get(open.key);
-    return p ? { candidate: open, run: p.run, at: p.stage_no } : turnOf(pick(items, { ...start, done: [], now: new Date() }));
+    if (p) return { candidate: open, run: p.run, at: p.stage_no };
+    const first = next({ ...start, done: [], now: new Date() });
+    return first && turnOf(first);
   });
+  /** What "Keep going" would open, once the session has ended. */
+  const [more, setMore] = useState<Candidate | null>(() => (turn ? null : further({ ...start, done: [], now: new Date() })));
   const [resting, setResting] = useState(false);
   const [now, setNow] = useState(() => new Date());
   const [reviews, setReviews] = useState(start.reviews);
   const [past, setPast] = useState(start.past);
   const [done, setDone] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Answered[]>([]);
-  /** Items finished before "Keep going". */
-  const [before, setBefore] = useState(0);
+  /** When this part of the session began, and the items finished before it. "Keep going" starts a new part. */
+  const [part, setPart] = useState(() => ({ from: Date.now(), before: 0 }));
 
-  const begin = (candidate: Candidate | null) => { setTurn(turnOf(candidate)); setResting(false); setNow(new Date()); };
+  const begin = (candidate: Candidate) => { setTurn(turnOf(candidate)); setResting(false); setNow(new Date()); };
+  const end = () => {
+    const at = new Date();
+    setMore(further({ reviews, past, done, now: at }));
+    setTurn(null);
+    setResting(false);
+    setNow(at);
+  };
   if (!turn) {
-    const more = pick(items, { reviews, past, done, now }, true);
-    return <End answers={answers} reviews={reviews} now={now} done={done.length} back={leave} more={more && (() => { setBefore(done.length); begin(more); })} />;
+    return (
+      <End
+        answers={answers} reviews={new Map([...reviews].filter(([, r]) => inScope(r.topic, recipe.choices)))} now={now} done={done.length} back={leave}
+        more={more && (() => { setPart({ from: Date.now(), before: done.length }); begin(more); })}
+      />
+    );
   }
 
   const { candidate, run, at } = turn;
-  const count = done.length - before;
+  const count = done.length - part.before;
   if (resting) {
-    const last = answers.filter((a) => a.item === run);
-    const next = () => begin(count >= rules.itemsPerSession ? null : pick(items, { reviews, past, done, now: new Date() }));
-    return <Between answers={last} reviews={reviews} now={now} done={count} next={next} stop={() => begin(null)} />;
+    const minutes = (now.getTime() - part.from) / 60_000;
+    const onward = () => {
+      const following = isOver(recipe.length, count, minutes) ? null : next({ reviews, past, done, now: new Date() });
+      if (following) begin(following);
+      else end();
+    };
+    return <Between answers={answers.filter((a) => a.item === run)} reviews={reviews} now={now} progress={progressOf(recipe.length, count, minutes)} next={onward} stop={end} />;
   }
 
   const stage = candidate.item.stages[at]!;
@@ -260,7 +301,8 @@ export function Session({ topics, activities, start, save, leave }: Props) {
         setNow(new Date());
         setResting(true);
       }}
-      stop={() => (answers.length ? begin(null) : leave())}
+      stop={() => (answers.length ? end() : leave())}
+      foot={<ReportProblem about={{ kind: 'item', topic: candidate.topic, target: `${candidate.key}/${stage.id}`, shown: stage.shown }} />}
     />
   );
 }

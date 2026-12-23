@@ -86,6 +86,15 @@ fn export_data(app: AppHandle, data: State<Data>, name: String) -> Result<bool> 
     Ok(true)
 }
 
+/// Asks where to save a text file made by the page. False when the user closes the dialog without choosing.
+#[tauri::command(async)]
+fn export_text(app: AppHandle, name: String, text: String) -> Result<bool> {
+    let dialog = app.dialog().file().add_filter("JSON", &["json"]).set_file_name(name);
+    let Some(file) = dialog.blocking_save_file() else { return Ok(false) };
+    std::fs::write(path(file)?, text).map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
 /// Without a backup name, asks for a file. False when the user closes the dialog without choosing.
 #[tauri::command(async)]
 fn restore_data(app: AppHandle, data: State<Data>, backup: Option<String>) -> Result<bool> {
@@ -262,6 +271,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             data_status,
             export_data,
+            export_text,
             restore_data,
             second_folder,
             choose_second_folder,

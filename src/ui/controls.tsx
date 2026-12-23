@@ -42,6 +42,18 @@ export function TextArea({ label, error, hint, ...rest }: Labelled & { hint?: st
   );
 }
 
+/** An amount from 0 to `max`. `text` says beside its name what it means. */
+export function RangeField({ label, hint, text, ...rest }: { label: string; hint?: string; text: string } & ComponentProps<'input'>) {
+  const id = useId();
+  return (
+    <div className="ui-field">
+      <div className="ui-bar-head"><label className="ui-title" htmlFor={id}>{label}</label><span>{text}</span></div>
+      {hint && <span className="ui-muted ui-small" id={`${id}-hint`}>{hint}</span>}
+      <input id={id} type="range" min={0} className="ui-range" aria-valuetext={text} aria-describedby={describedBy(id, hint)} {...rest} />
+    </div>
+  );
+}
+
 export function CheckField({ label, checked, onChange }: { label: string; checked: boolean; onChange: (checked: boolean) => void }) {
   return (
     <label className="ui-check-field">

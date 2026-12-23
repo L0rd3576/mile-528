@@ -37,6 +37,9 @@ function mistake(c: Lesson): Item<Card> | string {
 
 export default defineActivity<Card, never>({
   name: 'Flashcard',
+  about: 'Answer from memory, then compare.',
+  thinking: 'recall',
+  seconds: 45,
   use: 'recall',
   fromConcept: (c) => {
     const made = [explain(c), mistake(c)];

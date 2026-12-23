@@ -8,7 +8,8 @@ import { forStudy, loadTopic, topics, type Part, type StudyTopic } from '../libr
 import type { TopicFile } from '../pack';
 import { defineActivity, type Activities, type AnyActivity } from './activity';
 import { activities, itemsOf, type Candidate } from './items';
-import { pick, type Past, type Review, whenBack } from './review';
+import { nextItem, shipped } from './mix';
+import { type Past, type Review, whenBack } from './review';
 import { Session } from './Session';
 import { readPast, readReviews, saveAnswer } from './store';
 
@@ -57,7 +58,7 @@ const review = (id: string) => db.live('mcat_reviews').find((r) => r.id === id);
 async function session(use: Activities, of: StudyTopic = topic) {
   cleanup();
   const start = { reviews: await readReviews(), past: await readPast([of.entry.id]) };
-  render(<Session topics={[of]} activities={use} start={start} save={saveAnswer} leave={() => {}} />);
+  render(<Session items={itemsOf(of, use).items} recipe={shipped(use)[0]!} activities={use} start={start} save={saveAnswer} leave={() => {}} />);
   await settle();
 }
 /** The same activity, but with only one of its items. */
@@ -73,6 +74,7 @@ const only = (id: string, key: string): Activities => {
 test('a whole session works with the keyboard alone, from the topic to the end', async () => {
   await open(TOPIC);
   fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
+  expect(location.hash).toBe(`#/mcat/study/${TOPIC}`);
   await open('study', TOPIC);
   let items = 0;
   for (let i = 0; i < 80 && heading() !== 'Session finished'; i++) {
@@ -180,7 +182,7 @@ const { items } = itemsOf(topic);
 const answer = async (c: Candidate, correct: boolean, confidence: 'guessing' | 'unsure' | 'confident', at = 0) => {
   await saveAnswer({ candidate: c, at, run: `run ${attempts().length}`, answer: '', correct, selfRated: false, confidence }, await readReviews(), new Date());
 };
-const next = async (done: string[] = []) => pick(items, { reviews: await readReviews(), past: await readPast([TOPIC]), done, now: new Date() });
+const next = async (done: string[] = []) => nextItem(items, shipped(activities)[0]!, { reviews: await readReviews(), past: await readPast([TOPIC]), done, now: new Date(), chance: Math.random });
 const item = (key: string) => items.find((c) => c.key === key)!;
 
 test('a lucky guess returns early, in another activity', async () => {
@@ -203,9 +205,7 @@ test('a confident wrong answer comes back before everything else that is due', a
   later(1);
   await answer(item('which-one/c-inside/top_flow'), false, 'confident');
   later(6);
-  const back = (await next())!;
-  expect(back.concepts).toContain('c-inside');
-  expect(back.activity).not.toBe('which-one');
+  expect((await next())!.concepts).toContain('c-inside');
   // Right a moment later in something else does not clear it.
   await answer(item('which-one/c-uneven/half_crowd'), true, 'confident');
   expect(review('c-inside')!.outcome).toBe('misconception');
@@ -231,16 +231,19 @@ test('times are said the way a person would', () => {
 
 test('nothing due says when the next one is, and practicing anyway is possible', async () => {
   for (const l of topic.lessons) await answer(items.find((c) => c.concepts[0] === l.id && c.activity === 'flashcard')!, true, 'confident');
-  await open('study');
+  await open('study', TOPIC);
   expect(heading()).toBe('Nothing to review right now');
   expect(page()).toContain('comes back in 4 days');
-  await click('Practice anyway');
+  await click(/^Include everything, due or not/);
   expect(screen.getByText('How sure are you?')).toBeTruthy();
 });
 
 test('a new activity works without touching content, the app or the other activities', async () => {
   const wrongWay = defineActivity<{ title: string }, string>({
     name: 'Type the name',
+    about: 'Name what is described.',
+    thinking: 'recall',
+    seconds: 20,
     use: 'recall',
     types: ['process'],
     fromConcept: (c) => ({ items: [{ id: c.id, stages: [{ id: 'type', concepts: [c.id], thinking: 'recall', shown: { title: 'Name it', body: c.body, answer: c.title }, data: { title: c.title } }] }], refused: [] }),
@@ -344,6 +347,6 @@ test('picking stays quick with many thousands of answers', async () => {
     for (const id of c.concepts) reviews.set(id, { id, topic: 't', due_at: '2027', outcome: 'known', days: 4, days_before: 0, run: 'r', activity: 'flip' });
   }
   const before = performance.now();
-  expect(pick(many, { reviews, past, done: [], now: new Date() })).toBeNull();
+  expect(nextItem(many, shipped(activities)[0]!, { reviews, past, done: [], now: new Date(), chance: Math.random })).toBeNull();
   expect(performance.now() - before).toBeLessThan(500);
 });

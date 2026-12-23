@@ -6,6 +6,8 @@ import { loadTopic, topics, type Topic, type TopicEntry } from './library';
 import { Outline } from './Outline';
 import { ConceptPage, TopicPage } from './Reader';
 import { History } from './study/History';
+import { ReportProblem, Reports } from './study/Report';
+import { conceptShown } from './study/store';
 import { hasAnswers, Study, StudyCard } from './study/Study';
 
 const NotHere = ({ what, back }: { what: string; back: string[] }) => (
@@ -32,16 +34,20 @@ function OpenTopic({ entry, conceptId }: { entry: TopicEntry; conceptId?: string
   if (!topic) return <Page title={entry.name} />;
   if (!conceptId) return <TopicPage topic={topic} />;
   const lesson = topic.lessons.find((l) => l.id === conceptId);
-  return lesson ? <ConceptPage key={lesson.id} topic={topic} lesson={lesson} /> : <NotHere what="concept" back={[entry.id]} />;
+  if (!lesson) return <NotHere what="concept" back={[entry.id]} />;
+  const report = <ReportProblem about={{ kind: 'concept', topic: entry.id, target: lesson.id, shown: conceptShown(lesson) }} />;
+  return <ConceptPage key={lesson.id} topic={topic} lesson={lesson} foot={report} />;
 }
 
-/** Addresses: nothing for the outline, `<topic>`, `<topic>/<concept>`, `study`, `study/<topic>` and `history`. */
-const Mcat: Module['Page'] = ({ path: [topicId, conceptId] }) => {
+/** Addresses: nothing for the outline, `<topic>`, `<topic>/<concept>`, `study` for the ways to practice, `study/<topic>`,
+ *  `study/mix`, `study/mix/<recipe>` and `history`. */
+const Mcat: Module['Page'] = ({ path: [topicId, conceptId, recipeId = ''] }) => {
   if (!topicId) return <Outline topics={topics} />;
   if (topicId === 'history') return <History />;
   const studying = topicId === 'study';
   const entry = topics.find((t) => t.id === (studying ? conceptId : topicId));
-  if (studying && (entry || !conceptId)) return <Study key={conceptId} entry={entry} />;
+  const mixing = studying && conceptId === 'mix';
+  if (studying && (entry || mixing || !conceptId)) return <Study key={entry?.id} entry={entry} mix={mixing ? recipeId : undefined} />;
   return entry ? <OpenTopic key={entry.id} entry={entry} conceptId={conceptId} /> : <NotHere what="topic" back={[]} />;
 };
 
@@ -54,6 +60,7 @@ const module: Module = {
     action: 'Open MCAT',
   },
   cards: [StudyCard],
+  Settings: Reports,
   // The library itself is not the user's data.
   hasData: hasAnswers,
 };

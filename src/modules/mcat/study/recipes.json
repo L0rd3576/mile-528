@@ -1,0 +1,33 @@
+{
+  "recipes": [
+    {
+      "id": "today", "name": "Today's practice", "about": "What is ready to come back, then something new, in every style.",
+      "kinds": { "recognise": 1, "recall": 1, "apply": 1 },
+      "choices": { "sections": [], "topics": [], "which": "both", "hard": false },
+      "length": { "unit": "items", "amount": 10 }
+    },
+    {
+      "id": "short", "name": "Five quick ones", "about": "Short items only, for a few spare minutes.",
+      "kinds": { "recognise": 1, "recall": 1, "apply": 0 },
+      "choices": { "sections": [], "topics": [], "which": "both", "hard": false },
+      "length": { "unit": "items", "amount": 5 }
+    },
+    {
+      "id": "hard", "name": "What is hard for me", "about": "Only what you got wrong or guessed the last time.",
+      "kinds": { "recognise": 1, "recall": 2, "apply": 2 },
+      "choices": { "sections": [], "topics": [], "which": "any", "hard": true },
+      "length": { "unit": "items", "amount": 10 }
+    },
+    {
+      "id": "apply", "name": "Mostly applying", "about": "Using what you know, on anything, in random order.",
+      "kinds": { "recognise": 0, "recall": 1, "apply": 4 },
+      "choices": { "sections": [], "topics": [], "which": "any", "hard": false },
+      "length": { "unit": "minutes", "amount": 20 }
+    }
+  ],
+  "lengths": [
+    { "unit": "items", "amount": 5 }, { "unit": "items", "amount": 10 }, { "unit": "items", "amount": 20 }, { "unit": "items", "amount": 40 },
+    { "unit": "minutes", "amount": 10 }, { "unit": "minutes", "amount": 20 }, { "unit": "minutes", "amount": 45 },
+    { "unit": "open", "amount": 0 }
+  ]
+}

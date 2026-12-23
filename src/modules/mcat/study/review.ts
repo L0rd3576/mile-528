@@ -1,4 +1,4 @@
-// When concepts come back, and what to study next. The numbers are in review.json.
+// When concepts come back. The numbers are in review.json.
 import type { Confidence } from './activity';
 import type { Candidate } from './items';
 import rules from './review.json';
@@ -50,60 +50,13 @@ export function whenBack(due: string, now: Date) {
 }
 
 export const isDue = (r: Review, now: Date) => r.due_at <= now.toISOString();
+/** Got wrong or guessed the last time. */
+export const isHard = (r: Review) => r.outcome !== 'known' && r.outcome !== 'shaky';
 /** What comes back first: mistakes the user was sure of, then whatever has waited longest. */
 export const dueFirst = (a: Review, b: Review) =>
   Number(b.outcome === 'misconception') - Number(a.outcome === 'misconception') || (a.due_at < b.due_at ? -1 : a.due_at > b.due_at ? 1 : 0);
-
-export type Place = {
-  reviews: Map<string, Review>;
-  /** By item. */
-  past: Map<string, Past>;
-  /** Items finished in this session, in order. */
-  done: string[];
-  now: Date;
-};
 
 /** An item that was left in the middle, if any. */
 export const unfinished = (items: Candidate[], past: Map<string, Past>) => items
   .filter((c) => { const p = past.get(c.key); return p && p.stage_no < p.stages && p.stages === c.item.stages.length; })
   .sort((a, b) => (past.get(a.key)!.id > past.get(b.key)!.id ? -1 : 1))[0];
-
-/**
- * The next item: the rest of an open passage, then concepts that are due, then new ones in reading order.
- * With `early`, concepts that are not due yet too. Null when there is nothing.
- */
-export function pick(items: Candidate[], { reviews, past, done, now }: Place, early = false): Candidate | null {
-  const last = items.find((c) => c.key === done.at(-1));
-  const open = last?.item.passage && items.find((c) => c.item.passage === last.item.passage && c.activity === last.activity && !past.has(c.key) && !done.includes(c.key));
-  if (open) return open;
-
-  const best = (concept: string, avoid: string | undefined): Candidate | undefined => {
-    const all = items.filter((c) => c.concepts.includes(concept) && c.key !== last?.key);
-    const fresh = all.filter((c) => !done.includes(c.key));
-    // Another activity first, then nothing that needs concepts not met yet, then the one not seen for longest.
-    const order = (c: Candidate) => [
-      Number(c.activity === avoid), c.concepts.filter((x) => x !== concept && !reviews.has(x)).length, past.get(c.key)?.id ?? '',
-    ] as const;
-    return (fresh.length ? fresh : all).sort((a, b) => {
-      const [x, y] = [order(a), order(b)];
-      return x[0] - y[0] || x[1] - y[1] || (x[2] < y[2] ? -1 : x[2] > y[2] ? 1 : 0);
-    })[0];
-  };
-
-  const known = [...reviews.values()].sort(dueFirst);
-  for (const r of known.filter((x) => isDue(x, now))) {
-    const c = best(r.id, r.activity);
-    if (c) return c;
-  }
-  for (const concept of new Set(items.flatMap((c) => c.concepts))) {
-    const c = !reviews.has(concept) && best(concept, last?.activity);
-    if (c) return c;
-  }
-  if (early) {
-    for (const r of known) {
-      const c = best(r.id, r.activity);
-      if (c && !done.includes(c.key)) return c;
-    }
-  }
-  return null;
-}

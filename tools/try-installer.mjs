@@ -222,7 +222,17 @@ try {
     expect('concept with its sources', await shows('10.3389/fmolb.2020.583826'), true);
     console.log('an MCAT topic opened and read');
     await page.evaluate("location.hash = '#/mcat/study'");
+    expect('practice menu', await shows("Today's practice"), true);
+    expect('the button with the keyboard', await page.evaluate('document.activeElement.textContent'), 'Start');
+    // One style, because the first recipe picks any of them.
+    await page.evaluate(`document.querySelector('[aria-label="Start Flashcard"]').click()`);
     expect('practice', await shows('How sure are you?'), true);
+    await page.evaluate("[...document.querySelectorAll('button')].find((b) => b.textContent === 'Report a problem').click()");
+    expect('report form', await shows('What is the problem?'), true);
+    await page.evaluate("document.querySelector('button[type=submit]').click()");
+    expect('report saved', await shows('Report saved'), true);
+    expect('report with its screen', (await call(page, 'query_records', { name: 'mcat_reports', args: {} })).map((r) => `${r.kind} ${!!JSON.parse(r.shown).title}`).join(), 'item true');
+    await page.evaluate('document.activeElement.blur()');
     await press('3', 'Digit3', 51);
     await press('Enter', 'Enter', 13, { text: '\r' });
     expect('the answer to a flashcard', await shows('Did you have it?'), true);

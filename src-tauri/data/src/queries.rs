@@ -9,6 +9,8 @@ use rusqlite::Connection;
 const QUERIES: &[(&str, &str)] = &[
     ("mcat_items", include_str!("../../queries/mcat_items.sql")),
     ("mcat_history", include_str!("../../queries/mcat_history.sql")),
+    ("mcat_last", include_str!("../../queries/mcat_last.sql")),
+    ("mcat_reports", include_str!("../../queries/mcat_reports.sql")),
 ];
 
 /// `args` must hold exactly the values the query names.

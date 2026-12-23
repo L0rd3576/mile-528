@@ -110,6 +110,9 @@ function After({ data: d, given, correct }: AfterProps<Data, Given>) {
 
 export default defineActivity<Data, Given>({
   name: 'Flip the question',
+  about: 'Answer a question, then find what would make the other answers right.',
+  thinking: 'apply',
+  seconds: 180,
   use: 'practice question',
   fromQuestion: flips,
   Ask,

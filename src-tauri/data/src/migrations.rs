@@ -9,6 +9,7 @@ pub const MIGRATIONS: &[&str] = &[
     include_str!("../../migrations/0003_timeline.sql"),
     include_str!("../../migrations/0004_brainstorm.sql"),
     include_str!("../../migrations/0005_mcat.sql"),
+    include_str!("../../migrations/0006_mcat_study.sql"),
 ];
 
 /// Marks a file as this app's data ("PMED").

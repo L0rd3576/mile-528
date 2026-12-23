@@ -488,6 +488,17 @@ fn study_answers_survive_restart_and_are_read_in_pages() {
     }
     let review = json!({ "id": "c-km", "topic": "t", "due_at": "2026-12-26T06:00:00.000Z", "outcome": "known", "days": 4, "days_before": 0, "run": "r1", "activity": "a" });
     save(&s, "mcat_reviews", review).unwrap();
+    save(&s, "mcat_recipes", json!({ "name": "Mornings", "recipe": "{\"styles\":{}}" })).unwrap();
+    let report = |shown: &str, kind: &str| json!({ "kind": kind, "topic": "t", "target": "a/1/2", "shown_id": shown, "reason": "wrong", "note": "" });
+    save(&s, "mcat_reports", report("card", "item")).unwrap();
+    for (table, bad) in [
+        ("mcat_recipes", json!({ "name": " ", "recipe": "{}" })),
+        ("mcat_recipes", json!({ "name": "x", "recipe": "half" })),
+        ("mcat_reports", report("nothing", "item")),
+        ("mcat_reports", report("card", "feeling")),
+    ] {
+        assert!(save(&s, table, bad.clone()).is_err(), "{bad}");
+    }
     let before = contents(s.conn().unwrap());
     drop(s);
     let s = p.open(MIGRATIONS);
@@ -502,6 +513,9 @@ fn study_answers_survive_restart_and_are_read_in_pages() {
     let rest = ask("mcat_history", json!({ "before": first[2]["id"], "size": 3 })).unwrap();
     assert_eq!((first.len(), rest.len()), (3, 2));
     assert_eq!(first[0]["shown"], "{\"title\":\"Km\"}");
+    assert_eq!(ask("mcat_reports", json!({})).unwrap()[0]["shown"], "{\"title\":\"Km\"}");
+    let last = ask("mcat_last", json!({})).unwrap();
+    assert_eq!((last.len(), &last[0]["item"]), (1, &json!("b/1")));
     for (name, args) in [("mcat_items", json!({})), ("mcat_items", json!({ "nope": 1 })), ("settings", json!({}))] {
         assert!(ask(name, args).is_err(), "{name}");
     }

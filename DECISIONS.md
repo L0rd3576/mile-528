@@ -129,3 +129,11 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D126 Games get questions only through the study system, never their own: one library serves every game, and each player can get questions at their own level.
 - D127 Behavior tests use an invented pack about gates and crowds, converted from its own small trial: real content can grow freely, and the invented one passes the same checks. A new topic still fails `docs/mcat-items.md` until someone reads its items. (Objection raised in S8d.)
 - D128 "Which one is it?" shows its definitions above every sentence, not only after the answer. The two sentences about equal and unequal binding were dropped and one about Km was reworded, because the definitions would give them away.
+- D129 Replaces the rule in S8b that a concept always returns in another activity: only a lucky guess does. Otherwise the user's weights decide, because always switching would push every mix towards equal shares. (Objection raised in S8c.)
+- D130 Weights count items, not minutes, and are drawn by chance among the styles that fit the concept. A flipped question takes several times as long as a flashcard, so the mixer shows the usual time of each style.
+- D131 `content.ts` picks the concept and gives back its items, best first; `mix.ts` picks the style among them. Without reviews and past answers the first one works for a shared set.
+- D132 "Hard for me" means wrong or guessed the last time. It is one function, `isHard`, until S9's mastery formula can say more.
+- D133 Shipped recipes give weights to kinds of thinking, not to styles, so a new activity joins them by itself. A user's own mix lists styles, so a new one stays out until they add it.
+- D134 Topics are read until a session has enough, the most urgent first. The numbers in the mixer are therefore "about".
+- D135 A report keeps the screen in words in `mcat_shown`, like an answer, and is exported as JSON with the content's ids: whoever fixes the content needs both.
+- D136 Activities have no options in the menu yet, because none has any. The first one that needs them adds them to the contract.

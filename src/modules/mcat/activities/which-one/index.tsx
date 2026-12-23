@@ -22,6 +22,9 @@ const MOST = 5;
 
 export default defineActivity<Data, string>({
   name: 'Which one is it?',
+  about: 'Tell similar concepts apart by one fact.',
+  thinking: 'recognise',
+  seconds: 30,
   use: 'recall',
   fromConcept: (c, topic) => {
     const no = (why: string) => ({ items: [], refused: [why] });

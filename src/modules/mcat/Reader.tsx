@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { showDate } from '../../core/dates';
 import { go, href } from '../../core/navigation';
 import { useQuiet } from '../../themes/style';
@@ -72,8 +73,8 @@ export function TopicPage({ topic: { entry, lessons, groups } }: { topic: Topic 
 
 const citation = (s: Source) => `${s.authors}. ${s.title}. ${s.publisher}, ${s.date.slice(0, 4)}.`;
 
-/** One concept: the idea, what it is confused with, the common mistake, when it holds, and the sources last. */
-export function ConceptPage({ topic: { entry, lessons, groups }, lesson: l }: { topic: Topic; lesson: Lesson }) {
+/** One concept: the idea, what it is confused with, the common mistake, when it holds, and the sources last. `foot` comes after everything. */
+export function ConceptPage({ topic: { entry, lessons, groups }, lesson: l, foot }: { topic: Topic; lesson: Lesson; foot?: ReactNode }) {
   useQuiet();
   const at = lessons.indexOf(l);
   const [before, after] = [lessons[at - 1], lessons[at + 1]];
@@ -165,6 +166,7 @@ export function ConceptPage({ topic: { entry, lessons, groups }, lesson: l }: { 
           {after ? <Button kind="primary" onClick={() => goTo(after)}>Next: {after.title}</Button> : <Button kind="primary" onClick={() => go('mcat', entry.id)}>Back to the topic</Button>}
           {before && <Button kind="text" onClick={() => goTo(before)}>Previous: {before.title}</Button>}
         </div>
+        {foot}
       </Split>
     </Page>
   );

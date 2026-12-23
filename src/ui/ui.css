@@ -106,6 +106,7 @@ textarea.ui-input { display: block; padding-block: var(--space-2); resize: verti
 }
 .ui-section > .ui-form:last-child { margin-bottom: 0; }
 .ui-wrap { margin-bottom: var(--space-6); }
+.ui-message .ui-wrap { margin-bottom: 0; }
 .ui-wrap .ui-button { white-space: normal; text-align: start; }
 .ui-form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 .ui-section > .ui-form-actions:not(:last-child) { margin-bottom: var(--space-4); }
@@ -119,6 +120,8 @@ textarea.ui-input { display: block; padding-block: var(--space-2); resize: verti
 .ui-check:checked { border-color: var(--color-accent); background: var(--color-accent); }
 .ui-check:checked::after { content: ''; width: 35%; height: 65%; translate: 0 -10%; rotate: 45deg; border: solid var(--color-on-accent); border-width: 0 var(--border-strong) var(--border-strong) 0; }
 .ui-check[type='radio']:checked::after { width: 40%; height: 40%; translate: none; border: 0; border-radius: 50%; background: var(--color-on-accent); }
+
+.ui-range { width: 100%; min-height: var(--size-control); margin: 0; accent-color: var(--color-accent); cursor: pointer; }
 
 /* Segments: one choice from a few short ones */
 .ui-segments { display: flex; min-height: var(--size-control); border: var(--border) solid var(--color-control); border-radius: var(--radius-control); background: var(--color-control-bg); }
