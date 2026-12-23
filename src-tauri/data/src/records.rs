@@ -30,7 +30,7 @@ fn columns(conn: &Connection, table: &str) -> Result<Vec<String>> {
     }
 }
 
-fn to_sql(name: &str, value: Value) -> Result<Sql> {
+pub(crate) fn to_sql(name: &str, value: Value) -> Result<Sql> {
     Ok(match value {
         Value::Null => Sql::Null,
         Value::Bool(b) => Sql::Integer(b.into()),
@@ -43,7 +43,7 @@ fn to_sql(name: &str, value: Value) -> Result<Sql> {
     })
 }
 
-fn to_record(row: &Row, names: &[String]) -> rusqlite::Result<Record> {
+pub(crate) fn to_record(row: &Row, names: &[String]) -> rusqlite::Result<Record> {
     let mut record = Record::new();
     for name in names {
         let value = match row.get_ref(name.as_str())? {

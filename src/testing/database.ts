@@ -1,4 +1,5 @@
-// The database for screen tests: the real migrations in Node's own SQLite, with the rules of src-tauri/data/src/records.rs.
+// The database for screen tests: the real migrations in Node's own SQLite, with the rules of src-tauri/data/src/records.rs
+// and the queries of src-tauri/queries.
 // Only tests import this.
 import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
@@ -56,12 +57,13 @@ export function testDatabase() {
     save,
     /** Answers the app's data commands, and throws text like the app. */
     answer(cmd: string, args: unknown): unknown {
-      const { table = '', fields = {}, id = '', changes = [] } = (args ?? {}) as { table?: string; fields?: Fields; id?: string; changes?: { table: string; fields: Fields }[] };
+      const { table = '', fields = {}, id = '', changes = [], name = '', args: values = {} } = (args ?? {}) as { table?: string; fields?: Fields; id?: string; changes?: { table: string; fields: Fields }[]; name?: string; args?: Record<string, string | number | null> };
       const check = (action: Action, name: string) => { if (db.failing(action, name)) throw new Error('The disk is full.'); };
       try {
         switch (cmd) {
           case 'new_id': return newId();
           case 'list_records': check('list', table); return rows(table).all.map((r) => ({ ...r }));
+          case 'query_records': check('list', name); return sql.prepare(readFileSync(`src-tauri/queries/${name}.sql`, 'utf8')).all(values).map((r) => ({ ...r }));
           case 'save_record': check('save', table); return save(table, fields);
           case 'save_records':
             sql.exec('BEGIN');

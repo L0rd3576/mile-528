@@ -58,6 +58,9 @@ export const records = <T extends Record<string, Value>>(table: string) => ({
   remove: (id: string) => invoke<void>('remove_record', { table, id }),
 });
 
+/** Runs one of the queries in src-tauri/queries, for tables too large to list whole. */
+export const query = <T>(name: string, args: Record<string, Value>) => invoke<T[]>('query_records', { name, args });
+
 /** One record to save, made with `records(table).change(fields)`. */
 export type Change = { table: string; fields: Record<string, Value | undefined> };
 

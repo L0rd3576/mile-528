@@ -221,6 +221,14 @@ try {
     await page.evaluate("[...document.querySelectorAll('main a')].find((a) => a.textContent === 'Mixed inhibition').click()");
     expect('concept with its sources', await shows('10.3389/fmolb.2020.583826'), true);
     console.log('an MCAT topic opened and read');
+    await page.evaluate("location.hash = '#/mcat/study'");
+    expect('practice', await shows('How sure are you?'), true);
+    await press('3', 'Digit3', 51);
+    await press('Enter', 'Enter', 13, { text: '\r' });
+    expect('the answer to a flashcard', await shows('Did you have it?'), true);
+    await press('y', 'KeyY', 89);
+    expect('the end of the item', await shows('Next item'), true);
+    console.log('one MCAT item answered with the keyboard only');
     console.log('timeline set up, with experiences on it, and a suggestion removed');
   });
 
@@ -245,6 +253,10 @@ try {
     if (!(await until(() => app.signalCode ?? app.exitCode, { ms: 10_000 }))) throw new Error('the app could not be killed');
   });
   await withApp(async (page) => {
+    const answers = await call(page, 'query_records', { name: 'mcat_history', args: { before: '~', size: 5 } });
+    expect('MCAT answers after the kill', answers.map((a) => `${a.confidence} ${a.correct} ${!!JSON.parse(a.shown).answer}`).join(), 'confident 1 true');
+    await page.evaluate("location.hash = '#/mcat/history'");
+    expect('past answers', await shown(page, 'Right, confident'), true);
     await openTried(page);
     expect('first answer after the kill', await shown(page, 'Opened at five.'), true);
     await pressButton(page, 'Continue at question 2 of 5');

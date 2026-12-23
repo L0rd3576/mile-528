@@ -1,0 +1,7 @@
+{
+  "itemsPerSession": 10,
+  "hoursUntilBack": { "misconception": 0.15, "missed": 4, "lucky": 8 },
+  "firstDays": { "shaky": 2, "known": 4 },
+  "growth": { "shaky": 1.2, "known": 2.5 },
+  "longestDays": 60
+}

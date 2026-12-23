@@ -124,10 +124,10 @@ export function Segments<T extends string>({ label, hideLabel, value, onChange, 
   );
 }
 
-type Choice = Option & { tone?: 'good' | 'bad'; note?: string };
+type Choice = { value: string; label: ReactNode; tone?: 'good' | 'bad'; note?: string };
 
-/** One choice from full-sentence options, such as a question's answers. Lettered from A. */
-export function Choices({ label, hideLabel, value, onChange, disabled, options }: PickProps<string> & { options: Choice[] }) {
+/** One choice from full-sentence options, such as a question's answers. Lettered from A, or with `letters`. */
+export function Choices({ label, hideLabel, value, onChange, disabled, options, letters = 'ABCDEFGHIJ' }: PickProps<string> & { options: Choice[]; letters?: string }) {
   const name = useId();
   return (
     <fieldset disabled={disabled}>
@@ -135,7 +135,7 @@ export function Choices({ label, hideLabel, value, onChange, disabled, options }
       {options.map((o, i) => (
         <label key={o.value} className={`ui-choice ${o.tone ? `is-${o.tone}` : ''}`}>
           <input type="radio" className="ui-check" name={name} checked={value === o.value} onChange={() => onChange(o.value)} />
-          <span className="ui-choice-letter">{String.fromCharCode(65 + i)}.</span>
+          <span className="ui-choice-letter">{letters[i]}.</span>
           <span>{o.label}</span>
           {o.note && <span className="ui-choice-note">{o.tone && <Icon tone={o.tone} />}{o.note}</span>}
         </label>

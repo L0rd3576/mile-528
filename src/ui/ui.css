@@ -222,6 +222,10 @@ textarea.ui-input { display: block; padding-block: var(--space-2); resize: verti
 .ui-details { margin-top: var(--space-4); }
 .ui-details summary { color: var(--color-accent); font-weight: var(--weight-medium); cursor: pointer; }
 .ui-details > :not(summary) { margin-top: var(--space-3); }
+/* Something to answer, beside its passage when it has one. */
+.ui-ask { display: grid; align-content: start; gap: var(--space-5); margin-bottom: var(--space-5); }
+.ui-section .ui-ask { margin-bottom: 0; }
+.ui-beside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
 .ui-figure img { display: block; max-width: 100%; height: auto; }
 sub { font-size: 75%; line-height: 0; }
 .ui-reading > * + * { margin-top: var(--space-4); }
@@ -229,6 +233,7 @@ sub { font-size: 75%; line-height: 0; }
 
 @media (max-width: 960px) {
   .ui-split { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ui-beside { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 }
 @media (max-width: 680px) {
   .ui-shell { display: block; }

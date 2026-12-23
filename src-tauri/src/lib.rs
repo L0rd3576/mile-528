@@ -1,6 +1,6 @@
 // Shared by the desktop binary and a later phone build.
 use premed_data::{
-    claim,
+    claim, queries,
     records::{self, Change, Record},
     second::{self, Second},
     Status, Store, MIGRATIONS,
@@ -137,6 +137,12 @@ fn list_records(data: State<Data>, table: String) -> Result<Vec<Record>> {
     records::list(data.lock().conn()?, &table)
 }
 
+/// Runs one of the queries in src-tauri/queries.
+#[tauri::command(async)]
+fn query_records(data: State<Data>, name: String, args: Record) -> Result<Vec<Record>> {
+    queries::query(data.lock().conn()?, &name, args)
+}
+
 #[tauri::command(async)]
 fn save_record(data: State<Data>, table: String, fields: Record) -> Result<Record> {
     records::save(data.lock().conn()?, &table, fields)
@@ -262,6 +268,7 @@ pub fn run() {
             stop_second_folder,
             show_window,
             list_records,
+            query_records,
             save_record,
             save_records,
             new_id,

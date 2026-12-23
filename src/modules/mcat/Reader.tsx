@@ -15,7 +15,7 @@ const Links = ({ ids }: { ids: string[] }) => ids.map((id) => {
 });
 
 /** Concepts of one group side by side, feature by feature. */
-function Comparison({ group, lessons, onlyDifferent }: { group: Group; lessons: Lesson[]; onlyDifferent?: boolean }) {
+export function Comparison({ group, lessons, onlyDifferent }: { group: Pick<Group, 'name' | 'note' | 'features'>; lessons: Lesson[]; onlyDifferent?: boolean }) {
   const value = (l: Lesson, feature: string) => l.features?.[feature] ?? '';
   const rows = group.features.filter((f) => !onlyDifferent || new Set(lessons.map((l) => value(l, f.id))).size > 1);
   return (
@@ -43,6 +43,7 @@ export function TopicPage({ topic: { entry, lessons, groups } }: { topic: Topic 
       action={
         <div className="ui-form-actions">
           <Button kind="text" onClick={() => go('mcat')}>All topics</Button>
+          <Button onClick={() => go('mcat', 'study', entry.id)}>Practice</Button>
           {first && <Button kind="primary" onClick={() => open(first)}>Start reading</Button>}
         </div>
       }

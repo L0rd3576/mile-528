@@ -1,4 +1,4 @@
-use premed_data::{claim, records, second, Kind, Store, MIGRATIONS};
+use premed_data::{claim, queries, records, second, Kind, Store, MIGRATIONS};
 use rusqlite::{types::Value as Sql, Connection};
 use serde_json::{json, Value};
 use std::{
@@ -458,6 +458,53 @@ fn a_timeline_survives_restart_and_refuses_half_a_plan() {
     let s = p.open(MIGRATIONS);
     assert_eq!(contents(s.conn().unwrap()), before);
     assert_eq!(records::list(s.conn().unwrap(), "timeline_plans").unwrap().len(), 1);
+}
+
+#[test]
+fn study_answers_survive_restart_and_are_read_in_pages() {
+    let p = Place::new();
+    let s = p.open(MIGRATIONS);
+    save(&s, "mcat_shown", json!({ "id": "card", "body": "{\"title\":\"Km\"}" })).unwrap();
+    let answer = |item: &str, run: &str, no: u32, more: Value| {
+        let mut all = json!({
+            "topic": "t", "activity": "a", "item": item, "run": run, "stage": no.to_string(), "stage_no": no, "stages": 2, "shown_id": "card",
+            "answer": "x", "correct": 1, "self_rated": 0, "confidence": "unsure", "thinking": "recall", "concepts": "[\"c-km\"]"
+        });
+        all.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        save(&s, "mcat_attempts", all)
+    };
+    for (item, run, no) in [("a/1", "r1", 1), ("a/1", "r1", 2), ("a/2", "r2", 1), ("a/1", "r3", 1)] {
+        answer(item, run, no, json!({})).unwrap();
+    }
+    answer("b/1", "r4", 1, json!({ "topic": "other" })).unwrap();
+    for bad in [
+        json!({ "confidence": "sure" }),
+        json!({ "shown_id": "nothing" }),
+        json!({ "concepts": "c-km" }),
+        json!({ "stage_no": 3 }),
+        json!({ "run": "r1" }),
+    ] {
+        assert!(answer("a/9", "r9", 1, bad.clone()).is_err(), "{bad}");
+    }
+    let review = json!({ "id": "c-km", "topic": "t", "due_at": "2026-12-26T06:00:00.000Z", "outcome": "known", "days": 4, "days_before": 0, "run": "r1", "activity": "a" });
+    save(&s, "mcat_reviews", review).unwrap();
+    let before = contents(s.conn().unwrap());
+    drop(s);
+    let s = p.open(MIGRATIONS);
+    assert_eq!(contents(s.conn().unwrap()), before);
+
+    let ask = |name: &str, args: Value| queries::query(s.conn().unwrap(), name, args.as_object().unwrap().clone());
+    let items = ask("mcat_items", json!({ "topic": "t" })).unwrap();
+    let mut last: Vec<_> = items.iter().map(|r| (r["item"].as_str().unwrap(), r["run"].as_str().unwrap(), r["stage_no"].as_i64().unwrap())).collect();
+    last.sort();
+    assert_eq!(last, [("a/1", "r3", 1), ("a/2", "r2", 1)]);
+    let first = ask("mcat_history", json!({ "before": "~", "size": 3 })).unwrap();
+    let rest = ask("mcat_history", json!({ "before": first[2]["id"], "size": 3 })).unwrap();
+    assert_eq!((first.len(), rest.len()), (3, 2));
+    assert_eq!(first[0]["shown"], "{\"title\":\"Km\"}");
+    for (name, args) in [("mcat_items", json!({})), ("mcat_items", json!({ "nope": 1 })), ("settings", json!({}))] {
+        assert!(ask(name, args).is_err(), "{name}");
+    }
 }
 
 fn names(folder: &Path) -> Vec<String> {

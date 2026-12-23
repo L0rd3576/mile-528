@@ -5,6 +5,8 @@ import { Button, Message, Page } from '../../ui';
 import { loadTopic, topics, type Topic, type TopicEntry } from './library';
 import { Outline } from './Outline';
 import { ConceptPage, TopicPage } from './Reader';
+import { History } from './study/History';
+import { hasAnswers, Study, StudyCard } from './study/Study';
 
 const NotHere = ({ what, back }: { what: string; back: string[] }) => (
   <Page title="MCAT">
@@ -33,10 +35,13 @@ function OpenTopic({ entry, conceptId }: { entry: TopicEntry; conceptId?: string
   return lesson ? <ConceptPage key={lesson.id} topic={topic} lesson={lesson} /> : <NotHere what="concept" back={[entry.id]} />;
 }
 
-/** Addresses: nothing for the outline, `<topic>`, and `<topic>/<concept>`. */
+/** Addresses: nothing for the outline, `<topic>`, `<topic>/<concept>`, `study`, `study/<topic>` and `history`. */
 const Mcat: Module['Page'] = ({ path: [topicId, conceptId] }) => {
   if (!topicId) return <Outline topics={topics} />;
-  const entry = topics.find((t) => t.id === topicId);
+  if (topicId === 'history') return <History />;
+  const studying = topicId === 'study';
+  const entry = topics.find((t) => t.id === (studying ? conceptId : topicId));
+  if (studying && (entry || !conceptId)) return <Study key={conceptId} entry={entry} />;
   return entry ? <OpenTopic key={entry.id} entry={entry} conceptId={conceptId} /> : <NotHere what="topic" back={[]} />;
 };
 
@@ -44,11 +49,12 @@ const module: Module = {
   name: 'MCAT',
   Page: Mcat,
   start: {
-    title: 'Read an MCAT topic',
-    text: 'Short explanations with common mistakes and sources, and an outline of the whole exam. The library is still small.',
+    title: 'Read and practice an MCAT topic',
+    text: 'Short explanations with common mistakes and sources, practice that comes back when you need it, and an outline of the whole exam. The library is still small.',
     action: 'Open MCAT',
   },
-  // Reading saves nothing yet, and the library itself is not the user's data.
-  hasData: async () => false,
+  cards: [StudyCard],
+  // The library itself is not the user's data.
+  hasData: hasAnswers,
 };
 export default module;

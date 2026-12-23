@@ -1,0 +1,9 @@
+{
+  "longestAnswer": 110,
+  "explain": {
+    "term": "What is it? Explain it before you look.",
+    "process": "How does it work? Explain it before you look.",
+    "equation": "What does it describe, and what does each part mean?",
+    "experiment": "How is it done, and what does it show?"
+  }
+}

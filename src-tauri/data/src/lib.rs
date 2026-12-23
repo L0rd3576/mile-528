@@ -2,6 +2,7 @@
 //! It uses SQLite's default journal, not WAL, so the data is always a single file.
 mod backups;
 mod migrations;
+pub mod queries;
 pub mod records;
 pub mod second;
 

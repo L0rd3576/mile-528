@@ -8,7 +8,15 @@ const count = (n: number) => `${n} ${n === 1 ? 'concept' : 'concepts'}`;
 export function Outline({ topics }: { topics: TopicEntry[] }) {
   const covered = new Set(topics.map((t) => t.category)).size;
   return (
-    <Page title="MCAT" summary="Read a topic here, or look through everything the exam covers.">
+    <Page
+      title="MCAT" summary="Read a topic here, practice it, or look through everything the exam covers."
+      action={
+        <div className="ui-form-actions">
+          <Button kind="text" onClick={() => go('mcat', 'history')}>Past answers</Button>
+          <Button kind="primary" onClick={() => go('mcat', 'study')}>Practice</Button>
+        </div>
+      }
+    >
       <Section title="Ready to read">
         <ul className="ui-rows">
           {topics.map((t) => (

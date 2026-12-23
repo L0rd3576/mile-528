@@ -38,6 +38,7 @@ export type ConceptType = keyof typeof TYPES;
 const type = oneOf(Object.keys(TYPES) as ConceptType[]);
 /** What an item is approved for. An item is shown only where its use is listed. */
 const use = oneOf(['teach', 'recall', 'practice question', 'passage', 'feed']);
+export type Use = Of<typeof use>;
 
 const textBlock = object({ kind: oneOf(['text']), text });
 const tableBlock = object({ kind: oneOf(['table']), head: list(cell, 2), rows: list(list(cell), 1) });
@@ -88,6 +89,8 @@ const packFile = object({
 export type Source = Of<typeof source>;
 export type Concept = Of<typeof concept>;
 export type Group = Of<typeof group>;
+export type Question = Of<typeof question>;
+export type Passage = Of<typeof passage>;
 export type Figure = Of<typeof figure>;
 export type TopicFile = Of<typeof topicFile>;
 export type PackFile = Of<typeof packFile>;

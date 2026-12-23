@@ -1,59 +1,52 @@
 # Progress
 
 ## State
-S8 built (version 0.8.0): the MCAT module with the exam outline and a reader, and one topic, Control of Enzyme Activity, with 7 concepts.
+S8b built (version 0.9.0): practice on the one topic, with flashcards, "Which one is it?" and "Flip the question", a review queue and past answers.
+
+Practice (`src/modules/mcat/study`, `src/modules/mcat/activities`):
+- `activity.ts` is the contract. An activity is a folder in `activities/` with a default export from `defineActivity`; nothing else names it. It makes items from a concept or question, or refuses with a reason. `items.ts` collects them.
+- `review.ts` decides when a concept returns and what comes next, with the numbers in `review.json`. `store.ts` saves an answer, its screen and its reviews together. `Session.tsx` holds the screens, `Study.tsx` loads.
+- Tables (migration 0005): `mcat_shown`, `mcat_attempts`, `mcat_reviews`. Never list attempts; use `query` in `src/core/data.ts` with a file in `src-tauri/queries`, listed in `queries.rs`.
+- Each attempt has its concepts and kind of thinking (recognise, recall, apply), for the mastery formula in S9. Nothing uses them yet.
+- `docs/mcat-items.md` lists all 30 items and every refusal. After a content or wording change, read it and run `npx vitest run src/modules/mcat -u`.
+- Addresses: `study`, `study/<topic>`, `history`.
 
 MCAT library (`src/modules/mcat`, `content/`):
-- Format: `content/README.md`. `pack.ts` defines and checks it, and works out the calculations. `library.ts` reads packs and keeps only what is approved for teaching. Another use needs its own filter like `forReading`.
+- Format: `content/README.md`. `pack.ts` defines and checks it, `library.ts` reads packs: `forReading` for the reader, `forStudy` for activities. `features.ts` compares feature values.
 - `node tools/content.mjs` checks all packs. `convert` makes one from a trial and prints what it left out.
-- Screens: `Outline`, `TopicPage` and `ConceptPage` in `Reader`, `Blocks` for text, tables and figures. Addresses: `<topic>`, `<topic>/<concept>`.
-- For S8b: 3 approved questions are in the pack but shown nowhere yet. Passages and figures are in the format and tested, with no real ones. An activity should read `features`, `switches` and `correctIf`.
 - Left out: `c-kcat` (unverified), and with it `q-turnover-comparison` and the group `kinetic-parameters`. After approval, convert the trial again.
 
-Brainstorm (`src/modules/experiences`):
-- `questions.json` holds the questions and each type's quick and deep set. `questions.ts` reads them and finds a session's place. Every new type needs a set, or a test fails.
-- Tables `experience_sessions` and `experience_answers` (migration 0004). A repeat is a new session. An answer has a topic (fact, moment, learned, matters) for the note cards in S11.
-
-Shared pieces:
-- `useAutosave` in `src/core/drafts.ts` is for one text that saves itself. S11's editor can use it.
-- `useDraft` there holds a form's fields when leaving the page. Every other form with typing should use it. `dropDrafts(id)` goes with every delete.
-- `saveAll` and `newId` in `src/core/data.ts` save several records, all or none. `change` in the experiences store is a save with undo.
-
-Timeline (`src/modules/timeline`):
-- `plan.ts` holds every calculation, `store.ts` reads, saves and undoes. Screens: `View`, `forms`. Addresses: `setup`, `new`, `<id>`.
-
-Experiences (`src/modules/experiences`):
-- `log.ts` holds the types and every calculation, `store.ts` the reading, saving and undo. Screens: `List`, `Detail`, `Week`, `forms`, and `QuickLog` for home.
+Other modules:
+- Experiences: `log.ts` calculates, `store.ts` reads, saves and undoes, `questions.json` holds the brainstorm. Every new type needs a question set. Answers have a topic for the note cards in S11.
+- Timeline: `plan.ts` calculates, `store.ts` reads, saves and undoes.
 
 App (`src/app`, `src/core`):
 - Add a module: `src/modules/<id>/index.tsx` with a default export of type `Module`, its id in `LISTED` in `src/app/modules.ts`, and its tables as a migration listed in `data/src/migrations.rs`. It appears on the timeline by adding `dated`.
-- `useSetting(id, fallback)` reads and saves a setting. The app's name is only `productName` in `src-tauri/tauri.conf.json`.
+- `useAutosave` is for one text that saves itself, `useDraft` for forms with typing, `dropDrafts(id)` goes with every delete. `saveAll` saves several records, all or none. `useSetting(id, fallback)` keeps a setting.
 
 Data (`src-tauri/data`): one SQLite file, `%APPDATA%/app.premed.desktop/user.db`. Backups are in `%APPDATA%/app.premed.backups` (D90). Development builds add `-dev` to both.
 
-Verified in S8:
-- `npm run check` passes. It now includes the content packs.
-- The built program (`npx tauri build --no-bundle`, then `npm run try-installer -- --no-install`) opened the topic and a concept with its sources.
-- `npm run shots`: no errors or overflow. Library screens were looked at in Light, Dark and Biomimetic, some of them narrow.
+Verified in S8b: `npm run check` passes. The built program answered an item by keyboard, and the answer was there after the program was killed (`npx tauri build --no-bundle`, then `npm run try-installer -- --no-install`). All 30 items were read. The study screens were looked at in Light, Dark and Biomimetic, some narrow. Queries take under 10 ms with 50,000 answers.
 
 ## Next
-S8b. The user checks the topic when ready. The order is in IMPLEMENTATION.md.
+S8c. The user tries the items when ready. The order is in IMPLEMENTATION.md.
 
 ## Failed attempts
 - Taking screenshots in several tabs of one browser: hidden tabs draw no frames and hang.
 
 ## Unverified
-- **The accuracy of the topic, by the user.** S8 is done only after that. Open MCAT, Control of Enzyme Activity. "What each claim is based on" shows the quotes.
-- The brainstorm on a real experience, by the user. Whether the questions bring back memories can only be judged that way.
-- Any form with a screen reader, and the timeline with a real person. The keyboard's place was tested only in the test browser, not in Edge.
-- Shutting down Windows with the app open: at most the last 10 minutes are missing from the backups until the next start, but this was not tried. Nor were a slow or real second drive, power loss during a save, uninstalling, or another computer.
+- **Whether the items are worth doing, and the accuracy of the topic, by the user.** Open MCAT and press Practice. S8 and S8b are done only after that. The sentences in `which-one/clues.json` are new wording and need the same look.
+- No real passage exists. Its layout, saving and several questions in a row were tested with an invented one.
+- The review intervals are a first guess, and were tested with a changed clock, not over real days.
+- The brainstorm on a real experience, by the user. Any form with a screen reader, and the timeline with a real person.
+- Shutting down Windows with the app open, a slow or real second drive, power loss during a save, uninstalling, another computer.
 
 ## Concerns
-- Source addresses are plain text: the app cannot open web pages yet. S9 needs that for its links.
-- Design 5.5 asks for a "report a problem" button on every item. It is planned in S8c.
-- Two computers sharing one second folder would replace each other's latest backup of a day. Each needs its own folder.
-- Step sessions have no web access. `official.json` has no source page for the MCAT facts, and dates for entry in 2028 need adding once published. Term months are typical ones.
-- For S11: AMCAS allows three extra date ranges per entry and anticipated hours. AACOMAS asks for average weekly hours and does not take planned experiences. Our AACOMAS match for some types is our judgment (D75).
-- Backups are not encrypted. Note fields ask to leave out patient details, but nothing enforces it.
-- `records` lists whole tables. Large ones, such as question attempts, will need their own queries.
+- Only one of the three questions can be edited (flip level two): the others do not state named features. More need features stated in the question, or editable numbers in the content format.
+- No activity has settings for the user yet. S8c's menu can add them to the contract when one needs them.
+- "Which one is it?" needs a sentence for each new feature value, so a new topic is not automatic there.
+- Source addresses are plain text: the app cannot open web pages yet. S9 needs that. "Report a problem" (5.5) is planned in S8c.
+- Two computers sharing one second folder would replace each other's latest backup of a day. Backups are not encrypted.
+- Step sessions have no web access: `official.json` has no source page for the MCAT facts, and 2028 entry dates need adding.
+- For S11: AMCAS allows three extra date ranges and anticipated hours. AACOMAS asks for average weekly hours. Our AACOMAS match for some types is our judgment (D75).
 - MCAT content accuracy and volume is the largest risk. The installer is unsigned, so Windows may warn (D21).

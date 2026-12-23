@@ -115,3 +115,13 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D112 The reader sets symbols such as Km with a subscript from `symbols.json`, without changing the text: content stays plain and searchable.
 - D113 Every concept says it was written and checked by AI, with its sources: the reader must be able to judge how far to trust it.
 - D114 The library does not count as the user's data, so home still welcomes an empty app.
+- D115 Reviews are kept per concept, not per item: a lucky guess could not come back in a different activity if each item had its own schedule. (Objection raised in S8b.)
+- D116 The worst answer of one time through an item decides, and right answers before their time change nothing: a right step just after a mistake would otherwise clear it.
+- D117 Answers point to a saved copy of what was on screen, in words. The same screen is stored once, so thousands of answers stay small. Figures are kept as their descriptions.
+- D118 Activities are found by folder, and each part of the app takes the list as an input: adding one changes no other file.
+- D119 "Which one is it?" shows sentences from its own `clues.json`, and refuses a feature value without one: labels and values put together read like a database ("Double reciprocal lines cross: nowhere").
+- D120 Editing a question changes features that its text states, not its numbers, and an edit is right when the target is the option that fits best. A value that fits only under a condition counts less than one that fits outright.
+- D121 The two levels of flipping are separate items, each starting with the plain question: together they would be seven steps, and choosing the change gives away the edit.
+- D122 `docs/mcat-items.md` holds every item, and a test fails when it changes: new wording must be read before it ships.
+- D123 Large tables are read with named queries in `src-tauri/queries`. The app and the screen tests run the same files, so they cannot differ.
+- D124 A flashcard is not made from an explanation over 110 words: nobody can fairly compare an answer with that much text.
