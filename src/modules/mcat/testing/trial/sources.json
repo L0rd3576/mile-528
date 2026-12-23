@@ -1,0 +1,14 @@
+[
+ {
+  "id": "nobody-2020-gates",
+  "title": "Gates that do not exist",
+  "authors": "N. Nobody",
+  "publisher": "Invented Press",
+  "url": "https://example.com/gates",
+  "doi": "10.0000/gates",
+  "date": "2020-01-01",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "label": "include"
+ }
+]

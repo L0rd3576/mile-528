@@ -1,6 +1,7 @@
 // Content packs. `node tools/content.mjs` checks every pack in content/.
 // `node tools/content.mjs convert content-lab/trials/1 enzyme-kinetics "Enzyme kinetics"` makes or replaces a pack from a
 // content lab trial. It copies the lab's words and never changes them. Format: content/README.md.
+// A last argument names another folder of packs, such as the invented one that tests use.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { pathToFileURL } from 'node:url';
@@ -160,6 +161,7 @@ export function convert({ items, approvals, sources }, { id, title, from }) {
 const readTrial = (dir) => ({ items: json(`${dir}/items.json`), approvals: json(`${dir}/approvals.json`), sources: json(`${dir}/sources.json`) });
 
 export function readPacks(root = 'content') {
+  if (!existsSync(root)) return [];
   return readdirSync(root, { withFileTypes: true }).filter((d) => d.isDirectory()).map(({ name }) => {
     const dir = `${root}/${name}`;
     return {
@@ -181,19 +183,19 @@ export function outOfDate(packs) {
 }
 
 function main() {
-  const [command, dir, id, title] = process.argv.slice(2);
+  const [command, dir, id, title, root = 'content'] = process.argv.slice(2);
   const outline = categories(json('docs/mcat-outline.json'));
   if (command === 'convert') {
-    if (!dir || !id || !title) throw new Error('usage: node tools/content.mjs convert <trial folder> <pack id> "<title>"');
+    if (!dir || !id || !title) throw new Error('usage: node tools/content.mjs convert <trial folder> <pack id> "<title>" [<folder of packs>]');
     const from = dir.replaceAll('\\', '/').replace(/\/$/, '');
     const { notes, ...made } = convert(readTrial(from), { id, title, from });
-    const others = readPacks().filter((p) => p.folder !== id);
-    const problems = checkPacks([...others, { folder: id, figures: filesIn(`content/${id}/figures`), ...made }], outline);
+    const others = readPacks(root).filter((p) => p.folder !== id);
+    const problems = checkPacks([...others, { folder: id, figures: filesIn(`${root}/${id}/figures`), ...made }], outline);
     if (problems.length) {
       console.error(`Nothing was written:\n- ${problems.join('\n- ')}`);
       process.exit(1);
     }
-    const out = `content/${id}`;
+    const out = `${root}/${id}`;
     const write = (file, data) => writeFileSync(`${out}/${file}`, `${JSON.stringify(data, null, 1)}\n`);
     rmSync(`${out}/topics`, { recursive: true, force: true });
     mkdirSync(`${out}/topics`, { recursive: true });

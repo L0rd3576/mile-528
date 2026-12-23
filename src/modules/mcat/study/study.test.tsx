@@ -12,6 +12,9 @@ import { pick, type Past, type Review, whenBack } from './review';
 import { Session } from './Session';
 import { readPast, readReviews, saveAnswer } from './store';
 
+vi.mock('../installed', () => import('../testing/installed'));
+vi.mock('../activities/which-one/clues.json', () => import('../testing/clues.json'));
+
 const topic = await loadTopic(topics[0]!);
 const TOPIC = topic.entry.id;
 const START = new Date(2026, 11, 22, 12);
@@ -88,7 +91,7 @@ test('a whole session works with the keyboard alone, from the topic to the end',
 });
 
 test('pressing Enter once too often does not rate a flashcard', async () => {
-  await session(only('flashcard', 'c-km/mistake'));
+  await session(only('flashcard', 'c-half/mistake'));
   await press('3');
   await press('Enter');
   expect(page()).toContain('Did you have it?');
@@ -100,7 +103,7 @@ test('pressing Enter once too often does not rate a flashcard', async () => {
 });
 
 test('an answer needs a confidence, and the result waits until it is saved', async () => {
-  await session(only('which-one', 'c-competitive/apparent_Vmax'));
+  await session(only('which-one', 'c-outside/top_flow'));
   const check = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Check' });
   await press('a');
   await press('Enter');
@@ -115,11 +118,11 @@ test('an answer needs a confidence, and the result waits until it is saved', asy
   db.failing = () => false;
   await click('Check');
   expect(page()).toContain('Correct');
-  expect(attempts()).toMatchObject([{ correct: 1, confidence: 'unsure', thinking: 'recognise', concepts: '["c-competitive"]', answer: 'Competitive inhibition', self_rated: 0 }]);
+  expect(attempts()).toMatchObject([{ correct: 1, confidence: 'unsure', thinking: 'recognise', concepts: '["c-outside"]', answer: 'Outside blocker', self_rated: 0 }]);
 });
 
 test('a flipped question saves every step, and goes on where it was left', async () => {
-  const one = only('flip', 'q-binding-mode/edit');
+  const one = only('flip', 'q-kind/edit');
   await session(one);
   expect(page()).toContain('step 1 of 4');
   await press('c');
@@ -128,17 +131,17 @@ test('a flipped question saves every step, and goes on where it was left', async
   await press('Enter');
   expect(page()).toContain('Change these details so that option A becomes the right answer.');
   const change = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
-  change('Apparent Km', 'increases');
-  change('Apparent Vmax', 'unchanged');
+  change('Half crowd', 'increases');
+  change('Top flow', 'unchanged');
   await press('2');
   await click('Check');
-  expect(page()).toContain('Competitive inhibition would be the case if it could not bind ES.');
+  expect(page()).toContain('Outside blocker would be the case if it could not stand inside.');
   expect(attempts().map((a) => [a.stage, a.stage_no, a.correct])).toEqual([['answer', 1, 1], ['edit-A', 2, 1]]);
-  expect(attempts()[1]).toMatchObject({ answer: 'Apparent Km: increases; Apparent Vmax: unchanged', thinking: 'apply', concepts: '["c-noncompetitive","c-competitive"]' });
+  expect(attempts()[1]).toMatchObject({ answer: 'Half crowd: increases; Top flow: unchanged', thinking: 'apply', concepts: '["c-even","c-outside"]' });
 
   // Closed in the middle of the third step.
   await click('Next');
-  change('Apparent Km', 'decreases');
+  change('Half crowd', 'decreases');
   await session(one);
   expect(page()).toContain('step 3 of 4');
   expect(page()).toContain('option B becomes');
@@ -146,7 +149,7 @@ test('a flipped question saves every step, and goes on where it was left', async
   await click('Check');
   expect(page()).toContain('Not correct: with these details, option C is right');
   await click('Next');
-  change('Apparent Km', 'decreases');
+  change('Half crowd', 'decreases');
   await press('3');
   await click('Check');
   expect(page()).toContain('This would work too');
@@ -155,19 +158,19 @@ test('a flipped question saves every step, and goes on where it was left', async
   expect(new Set(attempts().map((a) => a.run)).size).toBe(1);
   expect(attempts().map((a) => a.stage)).toEqual(['answer', 'edit-A', 'edit-B', 'edit-D']);
   // A later right step does not hide the confident mistake in the same item.
-  expect(review('c-noncompetitive')!.outcome).toBe('misconception');
-  expect(review('c-uncompetitive')!.outcome).toBe('known');
+  expect(review('c-even')!.outcome).toBe('misconception');
+  expect(review('c-inside')!.outcome).toBe('known');
 });
 
 test('choosing the change shows the changes in another order than the options', async () => {
-  await session(only('flip', 'q-rate-prediction/choose'));
+  await session(only('flip', 'q-prediction/choose'));
   await press('b');
   await press('3');
   await press('Enter');
   await press('Enter');
   expect(page()).toContain('Which change would make option A the right answer?');
   expect([...document.querySelectorAll('.ui-choice-letter')].map((l) => l.textContent)).toEqual(['X.', 'Y.', 'Z.']);
-  fireEvent.click(screen.getByRole('radio', { name: /both substrate concentrations were far below Km/ }));
+  fireEvent.click(screen.getByRole('radio', { name: /both crowds were tiny/ }));
   await press('1');
   await press('Enter');
   expect(page()).toContain('that change would make option D right');
@@ -185,38 +188,38 @@ test('a lucky guess returns early, in another activity', async () => {
   for (const l of topic.lessons) await answer(items.find((c) => c.concepts[0] === l.id && c.activity === 'flashcard')!, true, 'confident');
   later(5 * 24);
   for (const l of topic.lessons.slice(1)) await answer(items.find((c) => c.concepts[0] === l.id && c.activity === 'flashcard')!, true, 'confident');
-  await answer(item('flashcard/c-mm-equation/mistake'), true, 'guessing');
+  await answer(item('flashcard/c-flow/mistake'), true, 'guessing');
   expect(await next()).toBeNull();
   later(9);
   const back = (await next())!;
-  expect(back.concepts).toContain('c-mm-equation');
+  expect(back.concepts).toContain('c-flow');
   expect(back.activity).not.toBe('flashcard');
-  expect(review('c-km')!.days, 'known twice').toBe(10);
+  expect(review('c-half')!.days, 'known twice').toBe(10);
 });
 
 test('a confident wrong answer comes back before everything else that is due', async () => {
-  await answer(item('flashcard/c-km/explain'), false, 'guessing');
-  await answer(item('flashcard/c-mixed/explain'), false, 'unsure');
+  await answer(item('flashcard/c-half/explain'), false, 'guessing');
+  await answer(item('flashcard/c-uneven/explain'), false, 'unsure');
   later(1);
-  await answer(item('which-one/c-uncompetitive/apparent_Vmax'), false, 'confident');
+  await answer(item('which-one/c-inside/top_flow'), false, 'confident');
   later(6);
   const back = (await next())!;
-  expect(back.concepts).toContain('c-uncompetitive');
+  expect(back.concepts).toContain('c-inside');
   expect(back.activity).not.toBe('which-one');
   // Right a moment later in something else does not clear it.
-  await answer(item('which-one/c-mixed/apparent_Km'), true, 'confident');
-  expect(review('c-uncompetitive')!.outcome).toBe('misconception');
+  await answer(item('which-one/c-uneven/half_crowd'), true, 'confident');
+  expect(review('c-inside')!.outcome).toBe('misconception');
 });
 
 test('right answers before their time change nothing, and wrong ones always count', async () => {
-  const km = item('flashcard/c-km/explain');
+  const km = item('flashcard/c-half/explain');
   await answer(km, true, 'confident');
-  const before = review('c-km')!.due_at;
+  const before = review('c-half')!.due_at;
   later(24);
   await answer(km, true, 'confident');
-  expect(review('c-km')!.due_at).toBe(before);
+  expect(review('c-half')!.due_at).toBe(before);
   await answer(km, false, 'unsure');
-  expect(review('c-km')).toMatchObject({ outcome: 'missed', days: 0 });
+  expect(review('c-half')).toMatchObject({ outcome: 'missed', days: 0 });
   expect(attempts()).toHaveLength(3);
 });
 
@@ -253,11 +256,11 @@ test('a new activity works without touching content, the app or the other activi
   expect(made.refused.filter((r) => r.activity === 'fourth').map((r) => r.why)).toEqual(['cannot use the type equation', 'cannot use the type term', 'cannot use the type experiment']);
 
   await session({ fourth: wrongWay });
-  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Competitive inhibition' } });
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Outside blocker' } });
   await press('3');
   await press('Enter');
-  expect(page()).toContain('It is Competitive inhibition.');
-  expect(attempts()).toMatchObject([{ activity: 'fourth', item: 'fourth/c-competitive', answer: 'Competitive inhibition', correct: 1 }]);
+  expect(page()).toContain('It is Outside blocker.');
+  expect(attempts()).toMatchObject([{ activity: 'fourth', item: 'fourth/c-outside', answer: 'Outside blocker', correct: 1 }]);
   // The history knows nothing about it and still shows it.
   await open('history');
   expect(page()).toContain('Right, confident: Name it');
@@ -265,7 +268,7 @@ test('a new activity works without touching content, the app or the other activi
 
 /** An invented passage, because no real one is approved yet. */
 function withPassage() {
-  const file = structuredClone(Object.values(import.meta.glob<TopicFile>('/content/enzyme-kinetics/topics/*.json', { eager: true, import: 'default' }))[0]!);
+  const file = structuredClone(Object.values(import.meta.glob<TopicFile>('../testing/packs/invented/topics/*.json', { eager: true, import: 'default' }))[0]!);
   const { evidence, calculations, checked } = file.questions[0]!;
   const proof = { evidence, calculations, checked, derived: undefined };
   file.figures = [{ id: 'curves', file: 'curves.svg', alt: 'Two curves that level off at the same height', caption: undefined, source: undefined }];
@@ -301,7 +304,7 @@ test('a passage with a figure stays open for all its questions, and the answers 
 });
 
 test('old answers still show what was asked after the content changes, and the same screen is kept once', async () => {
-  const c = item('flashcard/c-km/explain');
+  const c = item('flashcard/c-half/explain');
   await answer(c, true, 'unsure');
   await answer(c, true, 'unsure');
   expect(db.live('mcat_shown')).toHaveLength(1);
@@ -312,11 +315,11 @@ test('old answers still show what was asked after the content changes, and the s
   await open('history');
   const right = screen.getAllByText('Right answer').map((e) => e.nextElementSibling!.textContent);
   expect(right[0]).toBe('Something new.');
-  expect(right[1]).toContain('Km is the substrate concentration at which');
+  expect(right[1]).toContain('Half crowd is the crowd at which');
 });
 
 test('the history is read in pages, and home counts what is due', async () => {
-  for (let i = 0; i < 35; i++) await answer(item('flashcard/c-km/explain'), false, 'unsure');
+  for (let i = 0; i < 35; i++) await answer(item('flashcard/c-half/explain'), false, 'unsure');
   await open('history');
   const rows = () => document.querySelectorAll('main details').length;
   expect(rows()).toBe(30);

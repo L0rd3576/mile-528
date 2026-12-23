@@ -1473,7 +1473,7 @@
      "correct": false,
      "reason": "This compares Vmax values (60/40) and ignores that the mutant assay contained more enzyme.",
      "misunderstanding": "Uses Vmax as if it were a per-enzyme rate.",
-     "would_be_correct_if": "both assays had contained the same enzyme concentration."
+     "would_be_correct_if": "both assays had contained the same enzyme concentration and still given these Vmax values."
     },
     {
      "key": "D",

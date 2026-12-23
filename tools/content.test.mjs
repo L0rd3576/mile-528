@@ -6,14 +6,16 @@ import { blocks, categories, convert, outOfDate, readPacks } from './content.mjs
 
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const outline = categories(json('docs/mcat-outline.json'));
-const trial = () => ({ items: json('content-lab/trials/1/items.json'), approvals: json('content-lab/trials/1/approvals.json'), sources: json('content-lab/trials/1/sources.json') });
-const real = () => readPacks().find((p) => p.folder === 'enzyme-kinetics');
+// The invented trial and its pack, so that new content cannot break these tests.
+const FAKE = 'src/modules/mcat/testing';
+const trial = () => ({ items: json(`${FAKE}/trial/items.json`), approvals: json(`${FAKE}/trial/approvals.json`), sources: json(`${FAKE}/trial/sources.json`) });
+const invented = () => readPacks(`${FAKE}/packs`)[0];
 const topicOf = (p) => Object.values(p.topics)[0];
 const concept = (p, id) => topicOf(p).concepts.find((c) => c.id === id);
 
-/** The real pack with one thing broken must fail with this message and no other. */
+/** The invented pack with one thing broken must fail with this message and no other. */
 const rejects = (breakIt, message) => {
-  const pack = real();
+  const pack = invented();
   breakIt(pack);
   const problems = checkPacks([pack], outline);
   assert.equal(problems.length, 1, problems.join('\n'));
@@ -23,27 +25,24 @@ const rejects = (breakIt, message) => {
 test('the packs in the app pass, and match their trials', () => {
   assert.deepEqual(checkPacks(readPacks(), outline), []);
   assert.deepEqual(outOfDate(readPacks()), []);
-  const edited = real();
-  concept(edited, 'c-km').mistake = 'Reworded.';
-  assert.match(outOfDate([edited]).join(), /differs from content-lab\/trials\/1/);
 });
 
-test('the topic has four concept types and a group with shared features', () => {
-  const topic = topicOf(real());
-  assert.ok(new Set(topic.concepts.map((c) => c.type)).size >= 4);
-  const group = topic.groups.find((g) => g.id === 'reversible-inhibition-modes');
-  assert.equal(group.members.length, 4);
-  assert.equal(group.features.length, 7);
+test('the invented pack passes too, and a pack that was edited by hand is noticed', () => {
+  assert.deepEqual(checkPacks([invented()], outline), []);
+  assert.deepEqual(outOfDate([invented()]), []);
+  const edited = invented();
+  concept(edited, 'c-half').mistake = 'Reworded.';
+  assert.match(outOfDate([edited]).join(), /differs from src\/modules\/mcat\/testing\/trial/);
 });
 
 test('packs with missing or wrong parts', () => {
   rejects((p) => { p.pack.format = 2; }, /pack\.json: format is 2, but this app reads format 1/);
   rejects((p) => { p.pack = null; }, /format is undefined/);
-  rejects((p) => { delete concept(p, 'c-km').mistake; }, /concepts\[c-km\]\.mistake must be text/);
-  rejects((p) => { concept(p, 'c-km').tpye = 'term'; }, /tpye is not part of the format/);
-  rejects((p) => { concept(p, 'c-km').type = 'idea'; }, /type is "idea", but must be one of: term/);
-  rejects((p) => { concept(p, 'c-km').evidence = []; }, /evidence needs at least 1, and has 0/);
-  rejects((p) => { concept(p, 'c-km').body = [{ kind: 'video' }]; }, /kind is "video"/);
+  rejects((p) => { delete concept(p, 'c-half').mistake; }, /concepts\[c-half\]\.mistake must be text/);
+  rejects((p) => { concept(p, 'c-half').tpye = 'term'; }, /tpye is not part of the format/);
+  rejects((p) => { concept(p, 'c-half').type = 'idea'; }, /type is "idea", but must be one of: term/);
+  rejects((p) => { concept(p, 'c-half').evidence = []; }, /evidence needs at least 1, and has 0/);
+  rejects((p) => { concept(p, 'c-half').body = [{ kind: 'video' }]; }, /kind is "video"/);
   rejects((p) => { p.pack.shareable = false; }, /not shareable/);
   rejects((p) => { p.pack.topics[0].category = '1Z'; }, /"1Z", which is not in the MCAT outline/);
   rejects((p) => { p.pack.topics[0].concepts[0].title = 'Other'; }, /differ from its file/);
@@ -51,21 +50,21 @@ test('packs with missing or wrong parts', () => {
 });
 
 test('missing sources, broken links and wrong numbers', () => {
-  rejects((p) => { concept(p, 'c-km').evidence[0].source = 'gone-2020'; }, /concept "c-km": cites the source "gone-2020"/);
-  rejects((p) => { concept(p, 'c-km').needs = ['c-kcat']; }, /concept "c-km": needs "c-kcat", which is not in any pack/);
-  rejects((p) => { concept(p, 'c-km').confusedWith = ['c-km']; }, /is confused with itself/);
-  rejects((p) => { concept(p, 'c-mixed').switches[0].then = 'c-gone'; }, /can turn into "c-gone"/);
-  rejects((p) => { concept(p, 'c-km').calculations[0].expected = 0.6; }, /gives 0\.5, not 0\.6/);
-  rejects((p) => { delete concept(p, 'c-mixed').features.apparent_Km; }, /"c-mixed" must have exactly the features of its group/);
+  rejects((p) => { concept(p, 'c-half').evidence[0].source = 'gone-2020'; }, /concept "c-half": cites the source "gone-2020"/);
+  rejects((p) => { concept(p, 'c-half').needs = ['c-top']; }, /concept "c-half": needs "c-top", which is not in any pack/);
+  rejects((p) => { concept(p, 'c-half').confusedWith = ['c-half']; }, /is confused with itself/);
+  rejects((p) => { concept(p, 'c-uneven').switches[0].then = 'c-gone'; }, /can turn into "c-gone"/);
+  rejects((p) => { concept(p, 'c-half').calculations[0].expected = 0.6; }, /gives 0\.5, not 0\.6/);
+  rejects((p) => { delete concept(p, 'c-uneven').features.half_crowd; }, /"c-uneven" must have exactly the features of its group/);
   rejects((p) => { topicOf(p).questions[0].options[0].correct = true; }, /has 2 correct options/);
-  rejects((p) => { topicOf(p).questions[0].tests = ['c-kcat']; }, /tests "c-kcat"/);
-  const twice = checkPacks([real(), { ...real(), folder: 'copy' }], outline).join('\n');
+  rejects((p) => { topicOf(p).questions[0].tests = ['c-top']; }, /tests "c-top"/);
+  const twice = checkPacks([invented(), { ...invented(), folder: 'copy' }], outline).join('\n');
   assert.match(twice, /two packs have the id/);
-  assert.match(twice, /"c-km" is used twice/);
+  assert.match(twice, /"c-half" is used twice/);
 });
 
 test('figures, and a passage with several questions', () => {
-  const pack = real();
+  const pack = invented();
   const topic = topicOf(pack);
   const { evidence, uses, checked } = topic.concepts[0];
   topic.figures.push({ id: 'f-plot', file: 'plot.svg', alt: 'Two lines.' });
@@ -90,25 +89,25 @@ test('converting copies the words, and leaves out what is not approved with its 
   const t = trial();
   const { pack, topics, notes } = made(t);
   const topic = Object.values(topics)[0];
-  assert.deepEqual(pack.topics[0].concepts.map((c) => c.id), Object.keys(t.approvals).filter((id) => id.startsWith('c-') && id !== 'c-kcat'));
-  assert.doesNotMatch(JSON.stringify([pack, topics]), /c-kcat|q-turnover/);
-  assert.match(notes.join('\n'), /c-kcat: left out, unverified/);
-  assert.match(notes.join('\n'), /q-turnover-comparison: held back, it tests c-kcat/);
-  for (const c of topic.concepts) assert.equal(c.body.map((b) => b.text).join('\n\n'), t.items.concepts.find((x) => x.id === c.id).explanation);
+  assert.deepEqual(pack.topics[0].concepts.map((c) => c.id), Object.keys(t.approvals).filter((id) => id.startsWith('c-') && id !== 'c-top'));
+  assert.doesNotMatch(JSON.stringify([pack, topics]), /c-top|q-top/);
+  assert.match(notes.join('\n'), /c-top: left out, unverified/);
+  assert.match(notes.join('\n'), /q-top: held back, it tests c-top/);
+  for (const c of topic.concepts) assert.deepEqual(c.body, blocks(t.items.concepts.find((x) => x.id === c.id).explanation));
   // Once it is approved, it and everything that waited for it come back.
-  t.approvals['c-kcat'] = { ...t.approvals['c-km'] };
+  t.approvals['c-top'] = { ...t.approvals['c-half'] };
   const later = made(t);
   const all = Object.values(later.topics)[0];
   assert.equal(all.concepts.length, 8);
   assert.equal(all.questions.length, 4);
-  assert.ok(all.groups.some((g) => g.id === 'kinetic-parameters'));
+  assert.ok(all.groups.some((g) => g.id === 'gate-numbers'));
   assert.deepEqual(checkPacks([{ ...later, folder: 'x', figures: [] }], outline), []);
 });
 
 test('a trial the converter does not fully understand is refused', () => {
   const refuses = (change, message) => { const t = trial(); change(t); assert.throws(() => made(t), message); };
   refuses((t) => { t.items.concepts[0].history = 'x'; }, /does not know: history/);
-  refuses((t) => { delete t.approvals['c-km']; }, /c-km has no entry in approvals/);
+  refuses((t) => { delete t.approvals['c-half']; }, /c-half has no entry in approvals/);
   refuses((t) => { t.items.concepts[1].links.needs = ['c-typo']; }, /c-typo, which is not in items/);
   refuses((t) => { t.sources[0].label = 'link only'; }, /cannot be used/);
 });

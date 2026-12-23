@@ -12,7 +12,7 @@ import { Page } from '../ui';
 import { question as invented } from './sample';
 
 // The app reads a topic when it is opened. Samples need it at once.
-const files = import.meta.glob<TopicFile>('/content/enzyme-kinetics/topics/*.json', { eager: true, import: 'default' });
+const files = import.meta.glob<TopicFile>('/content/enzyme-kinetics/topics/1a-control-of-enzyme-activity.json', { eager: true, import: 'default' });
 const sources = import.meta.glob<Source[]>('/content/enzyme-kinetics/sources.json', { eager: true, import: 'default' });
 const file = Object.values(files)[0]!;
 const taught = new Set(file.concepts.map((c) => c.id).filter(findConcept));

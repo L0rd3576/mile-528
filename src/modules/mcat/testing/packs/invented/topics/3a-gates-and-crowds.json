@@ -1,0 +1,651 @@
+{
+ "id": "3a-gates-and-crowds",
+ "concepts": [
+  {
+   "id": "c-flow",
+   "type": "equation",
+   "title": "The gate equation",
+   "part": "Gates",
+   "body": [
+    {
+     "kind": "text",
+     "text": "A gate has few openings. The flow is Top * crowd / (Half + crowd), so it levels off as the openings fill."
+    }
+   ],
+   "mistake": "Assuming the flow doubles with every crowd. That is nearly true only for a small crowd.",
+   "conditions": [
+    "The gate is invented."
+   ],
+   "needs": [],
+   "partOf": [],
+   "confusedWith": [],
+   "switches": [],
+   "group": "ways-to-show-flow",
+   "features": {
+    "vertical_axis": "flow",
+    "horizontal_axis": "crowd"
+   },
+   "uses": [
+    "teach",
+    "recall",
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "The gate equation exists.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about c-flow",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": []
+  },
+  {
+   "id": "c-half",
+   "type": "term",
+   "title": "Half crowd",
+   "part": "Gates",
+   "body": [
+    {
+     "kind": "text",
+     "text": "Half crowd is the crowd at which a gate runs at half of its top flow."
+    },
+    {
+     "kind": "table",
+     "head": [
+      "Crowd",
+      "Flow"
+     ],
+     "rows": [
+      [
+       "2",
+       "5"
+      ],
+      [
+       "6",
+       "7.5"
+      ]
+     ]
+    }
+   ],
+   "mistake": "Saying that half crowd is half of the top flow. That is a flow, and half crowd is a crowd.",
+   "conditions": [
+    "The gate is invented."
+   ],
+   "needs": [
+    "c-flow"
+   ],
+   "partOf": [],
+   "confusedWith": [],
+   "switches": [],
+   "uses": [
+    "teach",
+    "recall",
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "Half crowd exists.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about c-half",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "share of the top flow at half crowd",
+     "inputs": {
+      "crowd": 2,
+      "Half": 2
+     },
+     "expression": "crowd/(Half+crowd)",
+     "expected": 0.5,
+     "unit": "share",
+     "tolerance": 0.001
+    }
+   ]
+  },
+  {
+   "id": "c-plot",
+   "type": "experiment",
+   "title": "Reading a gate plot",
+   "part": "Gates",
+   "body": [
+    {
+     "kind": "text",
+     "text": "Count the flow for several crowds and draw one over the other, upside down. The line meets the vertical axis at 1/Top."
+    }
+   ],
+   "mistake": "Reading a higher line as a higher top flow. The axis is upside down.",
+   "conditions": [
+    "The gate is invented."
+   ],
+   "needs": [
+    "c-flow"
+   ],
+   "partOf": [],
+   "confusedWith": [],
+   "switches": [],
+   "group": "ways-to-show-flow",
+   "features": {
+    "vertical_axis": "1/flow",
+    "horizontal_axis": "1/crowd"
+   },
+   "uses": [
+    "teach",
+    "recall",
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "Reading a gate plot exists.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about c-plot",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": []
+  },
+  {
+   "id": "c-outside",
+   "type": "process",
+   "title": "Outside blocker",
+   "part": "Blockers",
+   "body": [
+    {
+     "kind": "text",
+     "text": "An outside blocker stands only where nobody is in the gate yet. A large crowd pushes it away, so the top flow is still reached."
+    }
+   ],
+   "mistake": "Thinking the top flow falls because the gate is blocked. A large crowd pushes the blocker away.",
+   "conditions": [
+    "The gate is invented."
+   ],
+   "needs": [],
+   "partOf": [],
+   "confusedWith": [
+    "c-inside",
+    "c-even"
+   ],
+   "switches": [
+    {
+     "if": "it stood inside instead",
+     "then": "c-inside"
+    },
+    {
+     "if": "it also stood inside, equally often",
+     "then": "c-even"
+    }
+   ],
+   "group": "kinds-of-blocker",
+   "features": {
+    "stands_at": "the outside only",
+    "half_crowd": "increases",
+    "top_flow": "unchanged"
+   },
+   "uses": [
+    "teach",
+    "recall",
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "Outside blocker exists.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about c-outside",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": []
+  },
+  {
+   "id": "c-inside",
+   "type": "process",
+   "title": "Inside blocker",
+   "part": "Blockers",
+   "body": [
+    {
+     "kind": "text",
+     "text": "An inside blocker waits until somebody is in the gate. Some openings are always out of use, so the top flow falls, and half crowd falls with it."
+    }
+   ],
+   "mistake": "Seeing the lower half crowd and calling the blocker helpful. The flow is lower for every crowd.",
+   "conditions": [
+    "The gate is invented."
+   ],
+   "needs": [],
+   "partOf": [],
+   "confusedWith": [
+    "c-outside",
+    "c-even"
+   ],
+   "switches": [
+    {
+     "if": "it stood outside instead",
+     "then": "c-outside"
+    },
+    {
+     "if": "it also stood outside, equally often",
+     "then": "c-even"
+    }
+   ],
+   "group": "kinds-of-blocker",
+   "features": {
+    "stands_at": "the inside only",
+    "half_crowd": "decreases",
+    "top_flow": "decreases, by the same factor as half crowd"
+   },
+   "uses": [
+    "teach",
+    "recall",
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "Inside blocker exists.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about c-inside",
+     "kind": "verbatim"
+    }
+   ],
+   "derived": [
+    "That both numbers fall together was worked out for this test."
+   ],
+   "calculations": []
+  },
+  {
+   "id": "c-uneven",
+   "type": "process",
+   "title": "Uneven blocker",
+   "part": "Blockers",
+   "body": [
+    {
+     "kind": "text",
+     "text": "An uneven blocker stands on both sides but prefers one. The top flow falls, and half crowd moves in the direction of the side it prefers."
+    }
+   ],
+   "mistake": "Learning one direction for half crowd. It depends on the side.",
+   "conditions": [
+    "The gate is invented."
+   ],
+   "needs": [],
+   "partOf": [],
+   "confusedWith": [
+    "c-even"
+   ],
+   "switches": [
+    {
+     "if": "it stood on both sides equally often",
+     "then": "c-even"
+    }
+   ],
+   "group": "kinds-of-blocker",
+   "features": {
+    "stands_at": "both, one more often",
+    "half_crowd": "increases if the outside is preferred, decreases if the inside is preferred",
+    "top_flow": "decreases"
+   },
+   "uses": [
+    "teach",
+    "recall",
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "Uneven blocker exists.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about c-uneven",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": []
+  },
+  {
+   "id": "c-even",
+   "type": "process",
+   "title": "Even blocker",
+   "part": "Blockers",
+   "body": [
+    {
+     "kind": "text",
+     "text": "An even blocker stands on both sides equally often. A fixed share of the openings is out of use, just as if somebody had bricked them up, and the rest work as before. A fixed share of the openings is out of use, just as if somebody had bricked them up, and the rest work as before. A fixed share of the openings is out of use, just as if somebody had bricked them up, and the rest work as before. A fixed share of the openings is out of use, just as if somebody had bricked them up, and the rest work as before. A fixed share of the openings is out of use, just as if somebody had bricked them up, and the rest work as before. The top flow falls and half crowd stays."
+    }
+   ],
+   "mistake": "Expecting a large crowd to bring the top flow back. That works only for an outside blocker.",
+   "conditions": [
+    "The gate is invented."
+   ],
+   "needs": [
+    "c-uneven"
+   ],
+   "partOf": [
+    "c-uneven"
+   ],
+   "confusedWith": [
+    "c-outside",
+    "c-inside"
+   ],
+   "switches": [
+    {
+     "if": "it could not stand inside",
+     "then": "c-outside"
+    },
+    {
+     "if": "it could not stand outside",
+     "then": "c-inside"
+    }
+   ],
+   "group": "kinds-of-blocker",
+   "features": {
+    "stands_at": "both, equally often",
+    "half_crowd": "unchanged",
+    "top_flow": "decreases"
+   },
+   "uses": [
+    "teach",
+    "recall",
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "Even blocker exists.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about c-even",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": []
+  }
+ ],
+ "groups": [
+  {
+   "id": "ways-to-show-flow",
+   "name": "Ways to show flow",
+   "features": [
+    {
+     "id": "vertical_axis",
+     "label": "Vertical axis"
+    },
+    {
+     "id": "horizontal_axis",
+     "label": "Horizontal axis"
+    }
+   ],
+   "members": [
+    "c-flow",
+    "c-plot"
+   ]
+  },
+  {
+   "id": "kinds-of-blocker",
+   "name": "Kinds of blocker",
+   "features": [
+    {
+     "id": "stands_at",
+     "label": "Stands at"
+    },
+    {
+     "id": "half_crowd",
+     "label": "Half crowd"
+    },
+    {
+     "id": "top_flow",
+     "label": "Top flow"
+    }
+   ],
+   "members": [
+    "c-outside",
+    "c-inside",
+    "c-uneven",
+    "c-even"
+   ],
+   "note": "Here, uneven means that one side is preferred."
+  }
+ ],
+ "figures": [],
+ "passages": [],
+ "questions": [
+  {
+   "id": "q-prediction",
+   "type": "process",
+   "level": "application",
+   "tests": [
+    "c-flow",
+    "c-half"
+   ],
+   "body": [
+    {
+     "kind": "text",
+     "text": "A gate has a half crowd of 2 people and lets 5 through at that crowd. How many get through when the crowd is 6?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "5",
+     "correct": false,
+     "reason": "There is still room.",
+     "misunderstanding": "Invented.",
+     "correctIf": "the gate were already full with 2 people."
+    },
+    {
+     "key": "B",
+     "text": "7.5",
+     "correct": true,
+     "reason": "Three quarters of 10."
+    },
+    {
+     "key": "C",
+     "text": "10",
+     "correct": false,
+     "reason": "That is the limit.",
+     "misunderstanding": "Invented.",
+     "correctIf": "the crowd were endless."
+    },
+    {
+     "key": "D",
+     "text": "15",
+     "correct": false,
+     "reason": "That is over the limit.",
+     "misunderstanding": "Invented.",
+     "correctIf": "both crowds were tiny."
+    }
+   ],
+   "explanation": "Double the first number to find the limit, then use the gate equation.",
+   "conditions": [],
+   "mistake": "Invented.",
+   "uses": [
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "The answer is right.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about q-prediction",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": []
+  },
+  {
+   "id": "q-plot",
+   "type": "process",
+   "level": "application",
+   "tests": [
+    "c-outside",
+    "c-plot"
+   ],
+   "body": [
+    {
+     "kind": "text",
+     "text": "A blocked gate lets the usual number through when the crowd is large."
+    },
+    {
+     "kind": "table",
+     "head": [
+      "Crowd",
+      "Share of normal"
+     ],
+     "rows": [
+      [
+       "small",
+       "35%"
+      ],
+      [
+       "large",
+       "98%"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": "How do the two lines of a gate plot lie?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Side by side",
+     "correct": false,
+     "reason": "An inside blocker does this.",
+     "misunderstanding": "Invented.",
+     "correctIf": "the blocker stood only inside."
+    },
+    {
+     "key": "B",
+     "text": "Crossing on the flat axis",
+     "correct": false,
+     "reason": "An even blocker does this.",
+     "misunderstanding": "Invented.",
+     "correctIf": "the blocker stood on both sides equally often."
+    },
+    {
+     "key": "C",
+     "text": "Crossing on the upright axis",
+     "correct": true,
+     "reason": "The limit is the same."
+    }
+   ],
+   "explanation": "The same limit means the same point on the upright axis.",
+   "conditions": [],
+   "mistake": "Invented.",
+   "uses": [
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "The answer is right.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about q-plot",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": []
+  },
+  {
+   "id": "q-kind",
+   "type": "process",
+   "level": "application",
+   "tests": [
+    "c-even"
+   ],
+   "body": [
+    {
+     "kind": "text",
+     "text": "A blocker is added to a gate."
+    },
+    {
+     "kind": "table",
+     "head": [
+      "",
+      "Half crowd",
+      "Top flow"
+     ],
+     "rows": [
+      [
+       "Alone",
+       "3",
+       "90"
+      ],
+      [
+       "Blocked",
+       "3",
+       "30"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": "Where does it stand?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "Only outside",
+     "correct": false,
+     "reason": "That is an outside blocker.",
+     "misunderstanding": "Invented.",
+     "correctIf": "the second number had stayed at 90 and the first had risen to 9."
+    },
+    {
+     "key": "B",
+     "text": "On both sides, more often outside",
+     "correct": false,
+     "reason": "That is an uneven blocker.",
+     "misunderstanding": "Invented.",
+     "correctIf": "the second number had fallen to 30 and the first had risen to 5."
+    },
+    {
+     "key": "C",
+     "text": "On both sides, equally often",
+     "correct": true,
+     "reason": "Only the limit fell."
+    },
+    {
+     "key": "D",
+     "text": "Only inside",
+     "correct": false,
+     "reason": "That is an inside blocker.",
+     "misunderstanding": "Invented.",
+     "correctIf": "both numbers had fallen to a third."
+    }
+   ],
+   "explanation": "A lower limit with the same half crowd means both sides equally.",
+   "conditions": [],
+   "mistake": "Invented.",
+   "uses": [
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "The answer is right.",
+     "source": "nobody-2020-gates",
+     "location": "page 1",
+     "quote": "invented words about q-kind",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": []
+  }
+ ]
+}

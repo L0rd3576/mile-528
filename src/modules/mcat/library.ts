@@ -1,11 +1,7 @@
-// Reads the content packs in `content/`. The short lists in each pack.json are in memory; a topic's text is read when it is opened.
+// Reads the installed content packs. The short lists in each pack.json are in memory; a topic's text is read when it is opened.
 import outline from '../../../docs/mcat-outline.json';
+import { figureFiles, packs, sourceFiles, topicFiles } from './installed';
 import type { Concept, ConceptType, Group, PackFile, Passage, Question, Source, TopicFile } from './pack';
-
-const packs = import.meta.glob<PackFile>('/content/*/pack.json', { eager: true, import: 'default' });
-const topicFiles = import.meta.glob<TopicFile>('/content/*/topics/*.json', { import: 'default' });
-const sourceFiles = import.meta.glob<Source[]>('/content/*/sources.json', { import: 'default' });
-const figureFiles = import.meta.glob<string>('/content/*/figures/*', { eager: true, query: '?url', import: 'default' });
 
 export { outline };
 export const categories = outline.sections.flatMap((s) => s.concepts.flatMap((c) => c.categories));

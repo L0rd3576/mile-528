@@ -1,12 +1,14 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { useAddress } from '../../core/navigation';
 import module from '.';
 import { Blocks } from './Blocks';
 import { categories, forReading, loadTopic, readable, topics } from './library';
 import type { PackFile, Source, TopicFile } from './pack';
 
-const TOPIC = '1a-control-of-enzyme-activity';
+vi.mock('./installed', () => import('./testing/installed'));
+
+const TOPIC = '3a-gates-and-crowds';
 function App() {
   return <module.Page path={useAddress().slice(1)} dated={async () => []} />;
 }
@@ -27,7 +29,7 @@ test('the outline lists every category, links the ones with content, and says ho
   await open();
   for (const c of categories) expect(screen.getByText(c.id), c.id).toBeTruthy();
   expect(screen.getByText(/1 of the 31 content categories has a topic so far/)).toBeTruthy();
-  expect(screen.getAllByRole('link', { name: 'Control of Enzyme Activity' })).toHaveLength(2);
+  expect(screen.getAllByRole('link', { name: 'Gates and Crowds' })).toHaveLength(2);
 });
 
 test('a topic is read from the first concept to the last', async () => {
@@ -37,26 +39,26 @@ test('a topic is read from the first concept to the last', async () => {
   for (let next; (next = screen.queryByRole('button', { name: /^Next/ })); seen.push(heading())) await follow(() => fireEvent.click(next!));
   expect(seen).toEqual(topics[0]!.concepts.map((c) => c.title));
   await follow(() => fireEvent.click(screen.getByRole('button', { name: 'Back to the topic' })));
-  expect(heading()).toBe('Control of Enzyme Activity');
+  expect(heading()).toBe('Gates and Crowds');
 });
 
 test('a concept shows the idea first and the sources last, and compares it with what it is confused with', async () => {
-  await open(`${TOPIC}/c-uncompetitive`);
+  await open(`${TOPIC}/c-inside`);
   expect(sections().filter((s) => !['Connections', 'In this topic'].includes(s ?? ''))).toEqual(['The idea', 'Often confused with', 'Common mistake', 'Conditions and limits', 'Sources']);
-  expect(document.querySelector('.ui-reading')?.textContent).toContain('so some enzyme is always out of action even when substrate is plentiful, and Vmax falls.');
+  expect(document.querySelector('.ui-reading')?.textContent).toContain('Some openings are always out of use, so the top flow falls');
   const table = within(screen.getByRole('table', { name: 'How they differ' }));
-  expect(table.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Feature', 'Uncompetitive inhibition', 'Competitive inhibition', 'Noncompetitive inhibition']);
-  expect(screen.getAllByText(/It would be this one if/).map((e) => e.textContent)).toEqual(['It would be this one if it also bound E, with equal affinity.', 'It would be this one if it bound E instead of ES.']);
-  expect(screen.getByText(/10\.1042\/bse0590001/).textContent).toContain('CC BY 3.0');
+  expect(table.getAllByRole('columnheader').map((h) => h.textContent)).toEqual(['Feature', 'Inside blocker', 'Outside blocker', 'Even blocker']);
+  expect(screen.getAllByText(/It would be this one if/).map((e) => e.textContent)).toEqual(['It would be this one if it stood outside instead.', 'It would be this one if it also stood outside, equally often.']);
+  expect(screen.getByText(/10\.0000\/gates/).textContent).toContain('CC BY 4.0');
 });
 
 test('a hidden concept cannot be reached or seen anywhere', async () => {
-  await open(`${TOPIC}/c-km`);
+  await open(`${TOPIC}/c-half`);
   expect(sections()).not.toContain('Often confused with');
   await open(TOPIC);
-  expect(document.body.innerHTML).not.toContain('c-kcat');
+  expect(document.body.innerHTML).not.toContain('c-top');
   cleanup();
-  location.hash = `#/mcat/${TOPIC}/c-kcat`;
+  location.hash = `#/mcat/${TOPIC}/c-top`;
   render(<App />);
   expect(await screen.findByText('This concept is not here')).toBeTruthy();
   await open('no-such-topic').catch(() => {});
@@ -64,16 +66,16 @@ test('a hidden concept cannot be reached or seen anywhere', async () => {
 });
 
 test('something approved only for another use is not shown for reading, nor are links to it', async () => {
-  const files = import.meta.glob<TopicFile>('/content/enzyme-kinetics/topics/*.json', { eager: true, import: 'default' });
-  const sources = Object.values(import.meta.glob<Source[]>('/content/enzyme-kinetics/sources.json', { eager: true, import: 'default' }))[0]!;
-  const packs = structuredClone(Object.values(import.meta.glob<PackFile>('/content/enzyme-kinetics/pack.json', { eager: true, import: 'default' })));
-  packs[0]!.topics[0]!.concepts.find((c) => c.id === 'c-competitive')!.uses = ['recall'];
+  const files = import.meta.glob<TopicFile>('./testing/packs/invented/topics/*.json', { eager: true, import: 'default' });
+  const sources = Object.values(import.meta.glob<Source[]>('./testing/packs/invented/sources.json', { eager: true, import: 'default' }))[0]!;
+  const packs = structuredClone(Object.values(import.meta.glob<PackFile>('./testing/packs/invented/pack.json', { eager: true, import: 'default' })));
+  packs[0]!.topics[0]!.concepts.find((c) => c.id === 'c-outside')!.uses = ['recall'];
   const entry = readable(packs)[0]!;
   const topic = forReading(entry, [{ file: Object.values(files)[0]!, sources, figureUrl: () => '' }], new Set(entry.concepts.map((c) => c.id)));
   expect(topic.lessons).toHaveLength(6);
   const links = topic.lessons.flatMap((l) => [...l.needs, ...l.partOf, ...l.confusedWith, ...l.switches.map((s) => s.then)]);
-  expect(links).not.toContain('c-competitive');
-  expect(topic.groups.flatMap((g) => g.members)).not.toContain('c-competitive');
+  expect(links).not.toContain('c-outside');
+  expect(topic.groups.flatMap((g) => g.members)).not.toContain('c-outside');
   expect((await loadTopic(topics[0]!)).lessons).toHaveLength(7);
 });
 

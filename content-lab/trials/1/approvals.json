@@ -25,13 +25,16 @@
   "round": "final-check"
  },
  "c-kcat": {
-  "status": "unverified",
-  "score": 2,
-  "uses": [],
-  "reason": "Condition 4 says rate ratio equals kcat ratio at equal Km; false when enzyme amounts differ, this concept's own scenario.",
+  "status": "approved",
+  "score": 4,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Quotes, equations and numbers confirmed; low-[S] comparison is true but omits its source's warning about comparing enzymes by kcat/Km.",
   "checked": "2026-12-22",
-  "round": "final-check3",
-  "note": "Reworded after the last check exactly as the checker asked. Hidden until a fresh check passes."
+  "round": "final-check4"
  },
  "c-double-reciprocal": {
   "status": "approved",
@@ -110,9 +113,9 @@
   "uses": [
    "practice question"
   ],
-  "reason": "Blind answer matches. All eight calculations recompute, quotes support their claims, and every wrong option fails.",
-  "checked": "2026-12-22",
-  "round": "final-check"
+  "reason": "Ratio recalculates to 0.60. Notes B, C and D give 1.0, 1.5 and 3.8, each matching only its option.",
+  "checked": "2026-12-23",
+  "round": "final-check5"
  },
  "q-plot-pattern": {
   "status": "approved",

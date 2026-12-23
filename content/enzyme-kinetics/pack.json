@@ -32,6 +32,16 @@
      ]
     },
     {
+     "id": "c-kcat",
+     "type": "relationship",
+     "title": "kcat is Vmax per unit of enzyme",
+     "uses": [
+      "teach",
+      "recall",
+      "practice question"
+     ]
+    },
+    {
      "id": "c-double-reciprocal",
      "type": "experiment",
      "title": "Reading a double-reciprocal (Lineweaver-Burk) plot",

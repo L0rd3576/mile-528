@@ -159,8 +159,22 @@
    "partOf": [
     "c-mm-equation"
    ],
-   "confusedWith": [],
-   "switches": [],
+   "confusedWith": [
+    "c-kcat"
+   ],
+   "switches": [
+    {
+     "if": "the units were per second instead of concentration",
+     "then": "c-kcat"
+    }
+   ],
+   "group": "kinetic-parameters",
+   "features": {
+    "answers": "how much substrate gives half of Vmax",
+    "units": "concentration",
+    "changes_if_enzyme_amount_doubles": "no",
+    "rate_constants_involved": "k1, k-1 and kcat"
+   },
    "uses": [
     "teach",
     "recall",
@@ -239,6 +253,184 @@
      "expected": 2,
      "unit": "uM",
      "tolerance": 0.001
+    }
+   ]
+  },
+  {
+   "id": "c-kcat",
+   "type": "relationship",
+   "title": "kcat is Vmax per unit of enzyme",
+   "part": "Enzyme kinetics",
+   "body": [
+    {
+     "kind": "text",
+     "text": "Vmax depends on how much enzyme is in the tube: twice the enzyme gives twice the Vmax. Dividing Vmax by the total enzyme concentration removes that effect and leaves kcat, the turnover number. kcat is how many substrate molecules one saturated enzyme molecule converts per unit time. It lets you compare the top speeds of two enzymes even when their assays used different amounts of enzyme. Below saturation, Km matters too. If two enzymes have different Km values, a molecule of the one with the lower kcat can work faster at low substrate, provided its Km is low enough."
+    }
+   ],
+   "mistake": "Treating Vmax as a fixed property of the enzyme and ranking enzymes by Vmax without checking how much enzyme each assay contained.",
+   "conditions": [
+    "All of the enzyme counted is active.",
+    "State whether the value is per enzyme molecule or per active site. For an enzyme with several sites the two differ.",
+    "Vmax and enzyme concentration must use matching units.",
+    "With equal Km values, the ratio of the rates per enzyme molecule equals the ratio of the kcat values at every [S]. At any [S], the initial rate per enzyme molecule is kcat[S] / (Km + [S]), for one substrate and Michaelis-Menten behavior."
+   ],
+   "needs": [
+    "c-mm-equation"
+   ],
+   "partOf": [],
+   "confusedWith": [
+    "c-km"
+   ],
+   "switches": [
+    {
+     "if": "the units were a concentration",
+     "then": "c-km"
+    }
+   ],
+   "group": "kinetic-parameters",
+   "features": {
+    "answers": "how many turnovers one saturated enzyme makes per unit time",
+    "units": "per time",
+    "changes_if_enzyme_amount_doubles": "no",
+    "rate_constants_involved": "kcat only"
+   },
+   "uses": [
+    "teach",
+    "recall",
+    "practice question"
+   ],
+   "checked": "2026-12-22",
+   "evidence": [
+    {
+     "claim": "Vmax equals kcat times enzyme concentration.",
+     "source": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 3",
+     "quote": "Vmax = kcat[E]",
+     "kind": "equation"
+    },
+    {
+     "claim": "kcat is molecules converted per enzyme molecule per unit time.",
+     "source": "robinson-2015-enzymes",
+     "location": "section 'Enzymes are potent catalysts', first paragraph",
+     "quote": "the number of substrate molecules that can be converted to product by a single enzyme molecule per unit time",
+     "kind": "verbatim"
+    },
+    {
+     "claim": "kcat is found from Vmax when the molar enzyme concentration is known.",
+     "source": "mcdonald-tipton-2022-parameters",
+     "location": "section '4. Simple Questions That Have to Be Asked', paragraph starting 'If the molar enzyme concentration'",
+     "quote": "If the molar enzyme concentration (e) is known, the activity is sometimes expressed as the rate constant kcat = Vmax/e",
+     "kind": "verbatim"
+    },
+    {
+     "claim": "Rate doubles when enzyme doubles.",
+     "source": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'The relationship between enzyme concentration'",
+     "quote": "if we double the enzyme concentration the reaction will proceed twice as fast",
+     "kind": "verbatim"
+    },
+    {
+     "claim": "Values may be reported per subunit instead of per whole enzyme.",
+     "source": "mcdonald-tipton-2022-parameters",
+     "location": "section '4. Simple Questions That Have to Be Asked', paragraph starting 'If the molar enzyme concentration'",
+     "quote": "some workers have treated oligomeric enzymes in terms of the number of catalytic subunits rather than as a single entity",
+     "kind": "verbatim"
+    },
+    {
+     "claim": "Vmax, and so kcat, describes the enzyme at saturating substrate.",
+     "source": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', paragraph after Eq 2",
+     "quote": "Vmax is the maximum rate of catalysis in the theoretical presence of an infinite quantity of substrate",
+     "kind": "verbatim"
+    },
+    {
+     "claim": "At low [S] the rate depends on the ratio kcat/Km, so Km matters too.",
+     "source": "mcdonald-tipton-2022-parameters",
+     "location": "section '5. What Effective Parameters Might Be Needed', paragraph starting 'The ratio kcat/Km has been termed'",
+     "quote": "The ratio kcat/Km has been termed the specificity constant [38], since it represents the apparent first-order rate constant for a single substrate reaction when [S] ≪ Km",
+     "kind": "verbatim"
+    },
+    {
+     "claim": "Used with Vmax = kcat[E] to get the rate per enzyme at any [S].",
+     "source": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 2",
+     "quote": "v0 = d[P]/dt = -d[S]/dt = Vmax[S] / (Km + [S])",
+     "kind": "equation"
+    }
+   ],
+   "derived": [
+    "Rate per enzyme molecule = kcat[S] / (Km + [S]) comes from combining Wang Eq 2 and Eq 3. The statement that a lower-kcat enzyme can be faster at low [S] is worked out from it, with invented example values. So is the statement about equal Km values: [S] / (Km + [S]) is then the same for both enzymes and cancels from the ratio."
+   ],
+   "calculations": [
+    {
+     "what": "kcat",
+     "inputs": {
+      "Vmax": 12,
+      "E": 0.03
+     },
+     "expression": "Vmax/E",
+     "expected": 400,
+     "unit": "per second",
+     "tolerance": 0.001
+    },
+    {
+     "what": "Vmax after doubling the enzyme",
+     "inputs": {
+      "kcat": 400,
+      "E": 0.03
+     },
+     "expression": "kcat*E*2",
+     "expected": 24,
+     "unit": "uM/s",
+     "tolerance": 0.001
+    },
+    {
+     "what": "rate per enzyme at low [S], example enzyme X (higher kcat, higher Km)",
+     "inputs": {
+      "kcat": 400,
+      "Km": 99,
+      "S": 1
+     },
+     "expression": "kcat*S/(Km+S)",
+     "expected": 4,
+     "unit": "per second",
+     "tolerance": 0.001
+    },
+    {
+     "what": "rate per enzyme at low [S], example enzyme Y (lower kcat, lower Km): faster than X",
+     "inputs": {
+      "kcat": 100,
+      "Km": 4,
+      "S": 1
+     },
+     "expression": "kcat*S/(Km+S)",
+     "expected": 20,
+     "unit": "per second",
+     "tolerance": 0.001
+    },
+    {
+     "what": "rate per enzyme near saturation, enzyme X: faster than Y",
+     "inputs": {
+      "kcat": 400,
+      "Km": 99,
+      "S": 10000
+     },
+     "expression": "kcat*S/(Km+S)",
+     "expected": 396.08,
+     "unit": "per second",
+     "tolerance": 0.01
+    },
+    {
+     "what": "rate per enzyme near saturation, enzyme Y",
+     "inputs": {
+      "kcat": 100,
+      "Km": 4,
+      "S": 10000
+     },
+     "expression": "kcat*S/(Km+S)",
+     "expected": 99.96,
+     "unit": "per second",
+     "tolerance": 0.01
     }
    ]
   },
@@ -997,6 +1189,32 @@
    ]
   },
   {
+   "id": "kinetic-parameters",
+   "name": "Kinetic parameters",
+   "features": [
+    {
+     "id": "answers",
+     "label": "Answers"
+    },
+    {
+     "id": "units",
+     "label": "Units"
+    },
+    {
+     "id": "changes_if_enzyme_amount_doubles",
+     "label": "Changes if enzyme amount doubles"
+    },
+    {
+     "id": "rate_constants_involved",
+     "label": "Rate constants involved"
+    }
+   ],
+   "members": [
+    "c-km",
+    "c-kcat"
+   ]
+  },
+  {
    "id": "reversible-inhibition-modes",
    "name": "Reversible inhibition modes",
    "features": [
@@ -1159,6 +1377,215 @@
      "expression": "v*S2/S1",
      "expected": 90,
      "unit": "uM/s",
+     "tolerance": 0.001
+    }
+   ]
+  },
+  {
+   "id": "q-turnover-comparison",
+   "type": "relationship",
+   "level": "application",
+   "tests": [
+    "c-kcat"
+   ],
+   "body": [
+    {
+     "kind": "text",
+     "text": "A wild-type enzyme and a point mutant are assayed under the same conditions, but with different amounts of enzyme. All of the enzyme in each assay is active."
+    },
+    {
+     "kind": "table",
+     "head": [
+      "Enzyme",
+      "Vmax (uM/s)",
+      "Total enzyme (uM)"
+     ],
+     "rows": [
+      [
+       "Wild type",
+       "40",
+       "0.20"
+      ],
+      [
+       "Mutant",
+       "60",
+       "0.50"
+      ]
+     ]
+    },
+    {
+     "kind": "text",
+     "text": "What is the ratio of the mutant's turnover number to the wild type's?"
+    }
+   ],
+   "options": [
+    {
+     "key": "A",
+     "text": "0.60",
+     "correct": true,
+     "reason": "Turnover number is Vmax divided by total enzyme: 120 per second for the mutant and 200 per second for wild type. 120/200 = 0.60."
+    },
+    {
+     "key": "B",
+     "text": "1.0",
+     "correct": false,
+     "reason": "The mutant assay had 2.5 times as much enzyme, so equal turnover numbers would give a mutant Vmax of 100 uM/s. It was only 60 uM/s.",
+     "misunderstanding": "Assumes each mutant molecule works as fast as a wild-type molecule, so never checks whether Vmax rose as much as the enzyme did.",
+     "correctIf": "the mutant's Vmax were 100 uM/s at 0.50 uM enzyme."
+    },
+    {
+     "key": "C",
+     "text": "1.5",
+     "correct": false,
+     "reason": "This compares Vmax values (60/40) and ignores that the mutant assay contained more enzyme.",
+     "misunderstanding": "Uses Vmax as if it were a per-enzyme rate.",
+     "correctIf": "both assays had contained the same enzyme concentration and still given these Vmax values."
+    },
+    {
+     "key": "D",
+     "text": "3.8",
+     "correct": false,
+     "reason": "This multiplies Vmax by enzyme concentration in each assay instead of dividing.",
+     "misunderstanding": "Inverts the relationship between Vmax, kcat and enzyme concentration.",
+     "correctIf": "the mutant's Vmax were about 380 uM/s at 0.50 uM enzyme."
+    }
+   ],
+   "explanation": "Compare how much Vmax rose with how much enzyme was added. The mutant assay had 2.5 times as much enzyme but only 1.5 times the Vmax. Each mutant molecule therefore converts less substrate per second at saturation: 1.5/2.5 = 0.60 of the wild-type value.",
+   "conditions": [
+    "Turnover number is counted per enzyme molecule for both proteins.",
+    "Turnover number compares the enzymes at saturating substrate. No Km is given, so the data do not show which enzyme is faster at low substrate."
+   ],
+   "mistake": "Ranking enzymes by Vmax without correcting for the amount of enzyme.",
+   "uses": [
+    "practice question"
+   ],
+   "checked": "2026-12-23",
+   "evidence": [
+    {
+     "claim": "Vmax = kcat[E], so kcat = Vmax/[E].",
+     "source": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 3",
+     "quote": "Vmax = kcat[E]",
+     "kind": "equation"
+    },
+    {
+     "claim": "Turnover number is a per-enzyme rate.",
+     "source": "robinson-2015-enzymes",
+     "location": "section 'Enzymes are potent catalysts', first paragraph",
+     "quote": "the number of substrate molecules that can be converted to product by a single enzyme molecule per unit time",
+     "kind": "verbatim"
+    },
+    {
+     "claim": "More enzyme gives a proportionally higher rate.",
+     "source": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'The relationship between enzyme concentration'",
+     "quote": "if we double the enzyme concentration the reaction will proceed twice as fast",
+     "kind": "verbatim"
+    },
+    {
+     "claim": "Vmax, and so turnover number, describes the enzyme at saturating substrate.",
+     "source": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', paragraph after Eq 2",
+     "quote": "Vmax is the maximum rate of catalysis in the theoretical presence of an infinite quantity of substrate",
+     "kind": "verbatim"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "option A",
+     "inputs": {
+      "Vm": 60,
+      "Em": 0.5,
+      "Vw": 40,
+      "Ew": 0.2
+     },
+     "expression": "(Vm/Em)/(Vw/Ew)",
+     "expected": 0.6,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option C",
+     "inputs": {
+      "Vm": 60,
+      "Vw": 40
+     },
+     "expression": "Vm/Vw",
+     "expected": 1.5,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D",
+     "inputs": {
+      "Vm": 60,
+      "Em": 0.5,
+      "Vw": 40,
+      "Ew": 0.2
+     },
+     "expression": "(Vm*Em)/(Vw*Ew)",
+     "expected": 3.8,
+     "unit": "ratio",
+     "tolerance": 0.06
+    },
+    {
+     "what": "option B check: ratio if mutant Vmax were 100",
+     "inputs": {
+      "Vm": 100,
+      "Em": 0.5,
+      "Vw": 40,
+      "Ew": 0.2
+     },
+     "expression": "(Vm/Em)/(Vw/Ew)",
+     "expected": 1,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D check: ratio if mutant Vmax were 380",
+     "inputs": {
+      "Vm": 380,
+      "Em": 0.5,
+      "Vw": 40,
+      "Ew": 0.2
+     },
+     "expression": "(Vm/Em)/(Vw/Ew)",
+     "expected": 3.8,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "enzyme ratio, mutant to wild type",
+     "inputs": {
+      "Em": 0.5,
+      "Ew": 0.2
+     },
+     "expression": "Em/Ew",
+     "expected": 2.5,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "mutant Vmax if turnover numbers were equal",
+     "inputs": {
+      "Vw": 40,
+      "Em": 0.5,
+      "Ew": 0.2
+     },
+     "expression": "Vw*Em/Ew",
+     "expected": 100,
+     "unit": "uM/s",
+     "tolerance": 0.001
+    },
+    {
+     "what": "Vmax ratio divided by enzyme ratio",
+     "inputs": {
+      "rV": 1.5,
+      "rE": 2.5
+     },
+     "expression": "rV/rE",
+     "expected": 0.6,
+     "unit": "ratio",
      "tolerance": 0.001
     }
    ]

@@ -1,0 +1,15 @@
+{
+  "given": {
+    "kinds-of-blocker": "A blocked opening lets nobody through."
+  },
+  "sentences": {
+    "half_crowd": {
+      "unchanged": "Half crowd stays the same.",
+      "increases if the outside is preferred, decreases if the inside is preferred": "Half crowd rises with some of these and falls with others."
+    },
+    "top_flow": {
+      "unchanged": "The top flow stays the same.",
+      "decreases, by the same factor as half crowd": "The top flow falls by the same factor as half crowd."
+    }
+  }
+}

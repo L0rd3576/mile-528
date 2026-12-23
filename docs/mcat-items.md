@@ -1,6 +1,8 @@
-# Every study item of the topic, as read and approved
+# Every study item, as read and approved
 
-Made by `src/modules/mcat/study/items.test.ts`. Read every change before accepting it.
+Made by `src/modules/mcat/content.test.tsx`. Read every change before accepting it.
+
+# Control of Enzyme Activity
 
 ## Flashcard
 
@@ -27,6 +29,12 @@ Answer: Km is the substrate concentration at which an enzyme works at half of it
 Step recall (recall; c-km)
 **Km, the Michaelis constant** A common mistake is saying that Km is half of Vmax. Why is that wrong?
 Answer: Half of Vmax is a rate. Km is the substrate concentration that produces that rate.
+
+### flashcard/c-kcat/explain
+
+Step recall (recall; c-kcat)
+**kcat is Vmax per unit of enzyme** Why is this so, and what is it useful for? Explain it before you look.
+Answer: Vmax depends on how much enzyme is in the tube: twice the enzyme gives twice the Vmax. Dividing Vmax by the total enzyme concentration removes that effect and leaves kcat, the turnover number. kcat is how many substrate molecules one saturated enzyme molecule converts per unit time. It lets you compare the top speeds of two enzymes even when their assays used different amounts of enzyme. Below saturation, Km matters too. If two enzymes have different Km values, a molecule of the one with the lower kcat can work faster at low substrate, provided its Km is low enough.
 
 ### flashcard/c-double-reciprocal/explain
 
@@ -84,6 +92,7 @@ Answer: That works only for competitive inhibitors.
 
 ### Refused
 
+- c-kcat: mistake: it does not say what people do and then why it is wrong
 - c-noncompetitive: explain: its explanation has 122 words, too many to compare an answer with
 
 ## Flip the question
@@ -125,6 +134,60 @@ Which change would make option D the right answer?
 - If both substrate concentrations were far below Km, where rate is nearly proportional to [S].
 Answer: If both substrate concentrations were far below Km, where rate is nearly proportional to [S].
 Why: This triples the rate because [S] tripled, and it is higher than Vmax (60 uM/s).
+
+### flip/q-turnover-comparison/choose
+
+Step answer (apply; c-kcat)
+**Control of Enzyme Activity** A wild-type enzyme and a point mutant are assayed under the same conditions, but with different amounts of enzyme. All of the enzyme in each assay is active.
+| Enzyme | Vmax (uM/s) | Total enzyme (uM) |
+| Wild type | 40 | 0.20 |
+| Mutant | 60 | 0.50 |
+What is the ratio of the mutant's turnover number to the wild type's?
+- A. 0.60
+- B. 1.0
+- C. 1.5
+- D. 3.8
+Answer: A. 0.60
+Why: Compare how much Vmax rose with how much enzyme was added. The mutant assay had 2.5 times as much enzyme but only 1.5 times the Vmax. Each mutant molecule therefore converts less substrate per second at saturation: 1.5/2.5 = 0.60 of the wild-type value.
+
+Step choose-B (apply; c-kcat)
+**Control of Enzyme Activity** A wild-type enzyme and a point mutant are assayed under the same conditions, but with different amounts of enzyme. All of the enzyme in each assay is active.
+| Enzyme | Vmax (uM/s) | Total enzyme (uM) |
+| Wild type | 40 | 0.20 |
+| Mutant | 60 | 0.50 |
+What is the ratio of the mutant's turnover number to the wild type's?
+Which change would make option B the right answer?
+- If the mutant's Vmax were 100 uM/s at 0.50 uM enzyme.
+- If both assays had contained the same enzyme concentration and still given these Vmax values.
+- If the mutant's Vmax were about 380 uM/s at 0.50 uM enzyme.
+Answer: If the mutant's Vmax were 100 uM/s at 0.50 uM enzyme.
+Why: The mutant assay had 2.5 times as much enzyme, so equal turnover numbers would give a mutant Vmax of 100 uM/s. It was only 60 uM/s.
+
+Step choose-C (apply; c-kcat)
+**Control of Enzyme Activity** A wild-type enzyme and a point mutant are assayed under the same conditions, but with different amounts of enzyme. All of the enzyme in each assay is active.
+| Enzyme | Vmax (uM/s) | Total enzyme (uM) |
+| Wild type | 40 | 0.20 |
+| Mutant | 60 | 0.50 |
+What is the ratio of the mutant's turnover number to the wild type's?
+Which change would make option C the right answer?
+- If the mutant's Vmax were 100 uM/s at 0.50 uM enzyme.
+- If both assays had contained the same enzyme concentration and still given these Vmax values.
+- If the mutant's Vmax were about 380 uM/s at 0.50 uM enzyme.
+Answer: If both assays had contained the same enzyme concentration and still given these Vmax values.
+Why: This compares Vmax values (60/40) and ignores that the mutant assay contained more enzyme.
+
+Step choose-D (apply; c-kcat)
+**Control of Enzyme Activity** A wild-type enzyme and a point mutant are assayed under the same conditions, but with different amounts of enzyme. All of the enzyme in each assay is active.
+| Enzyme | Vmax (uM/s) | Total enzyme (uM) |
+| Wild type | 40 | 0.20 |
+| Mutant | 60 | 0.50 |
+What is the ratio of the mutant's turnover number to the wild type's?
+Which change would make option D the right answer?
+- If the mutant's Vmax were 100 uM/s at 0.50 uM enzyme.
+- If both assays had contained the same enzyme concentration and still given these Vmax values.
+- If the mutant's Vmax were about 380 uM/s at 0.50 uM enzyme.
+Answer: If the mutant's Vmax were about 380 uM/s at 0.50 uM enzyme.
+Why: This multiplies Vmax by enzyme concentration in each assay instead of dividing.
 
 ### flip/q-plot-pattern/choose
 
@@ -295,6 +358,7 @@ Why: Binding only ES is uncompetitive inhibition, which lowers Km by the same fa
 ### Refused
 
 - q-rate-prediction: edit the details: it does not state two or more named features that could be changed
+- q-turnover-comparison: edit the details: it does not state two or more named features that could be changed
 - q-plot-pattern: edit the details: it does not state two or more named features that could be changed
 
 ## Which one is it?
@@ -302,7 +366,8 @@ Why: Binding only ES is uncompetitive inhibition, which lowers Km by the same fa
 ### which-one/c-competitive/binds_enzyme_substrate_complex_ES
 
 Step pick (recognise; c-competitive)
-**Reversible inhibition modes** This is true of only one of these: It cannot bind the enzyme-substrate complex (ES).
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: It cannot bind the enzyme-substrate complex (ES).
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -312,7 +377,8 @@ Answer: Competitive inhibition
 ### which-one/c-competitive/apparent_Vmax
 
 Step pick (recognise; c-competitive)
-**Reversible inhibition modes** This is true of only one of these: The apparent Vmax stays the same.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: The apparent Vmax stays the same.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -322,7 +388,8 @@ Answer: Competitive inhibition
 ### which-one/c-competitive/saturating_substrate_restores_Vmax
 
 Step pick (recognise; c-competitive)
-**Reversible inhibition modes** This is true of only one of these: With enough substrate, the rate still approaches the original Vmax.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: With enough substrate, the rate still approaches the original Vmax.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -332,7 +399,8 @@ Answer: Competitive inhibition
 ### which-one/c-competitive/double_reciprocal_lines_cross
 
 Step pick (recognise; c-competitive)
-**Reversible inhibition modes** This is true of only one of these: On a double-reciprocal plot, the lines with and without it cross on the y-axis.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: On a double-reciprocal plot, the lines with and without it cross on the y-axis.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -342,7 +410,8 @@ Answer: Competitive inhibition
 ### which-one/c-uncompetitive/binds_free_enzyme_E
 
 Step pick (recognise; c-uncompetitive)
-**Reversible inhibition modes** This is true of only one of these: It cannot bind the free enzyme (E).
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: It cannot bind the free enzyme (E).
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -352,7 +421,8 @@ Answer: Uncompetitive inhibition
 ### which-one/c-uncompetitive/apparent_Vmax
 
 Step pick (recognise; c-uncompetitive)
-**Reversible inhibition modes** This is true of only one of these: The apparent Vmax falls by the same factor as the apparent Km.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: The apparent Vmax falls by the same factor as the apparent Km.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -362,27 +432,19 @@ Answer: Uncompetitive inhibition
 ### which-one/c-uncompetitive/double_reciprocal_lines_cross
 
 Step pick (recognise; c-uncompetitive)
-**Reversible inhibition modes** This is true of only one of these: On a double-reciprocal plot, the lines with and without it are parallel.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: On a double-reciprocal plot, the lines with and without it are parallel.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
 - Noncompetitive inhibition
 Answer: Uncompetitive inhibition
 
-### which-one/c-mixed/relative_affinity
-
-Step pick (recognise; c-mixed)
-**Reversible inhibition modes** This is true of only one of these: It binds both the free enzyme and the enzyme-substrate complex, but one more tightly than the other.
-- Competitive inhibition
-- Uncompetitive inhibition
-- Mixed inhibition
-- Noncompetitive inhibition
-Answer: Mixed inhibition
-
 ### which-one/c-mixed/apparent_Km
 
 Step pick (recognise; c-mixed)
-**Reversible inhibition modes** This is true of only one of these: The apparent Km can go up or down, depending on which form of the enzyme it prefers.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: The apparent Km rises with some inhibitors of this kind and falls with others.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -392,27 +454,19 @@ Answer: Mixed inhibition
 ### which-one/c-mixed/double_reciprocal_lines_cross
 
 Step pick (recognise; c-mixed)
-**Reversible inhibition modes** This is true of only one of these: On a double-reciprocal plot, the lines with and without it cross, but not on either axis.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: On a double-reciprocal plot, the lines with and without it cross, but not on either axis.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
 - Noncompetitive inhibition
 Answer: Mixed inhibition
 
-### which-one/c-noncompetitive/relative_affinity
-
-Step pick (recognise; c-noncompetitive)
-**Reversible inhibition modes** This is true of only one of these: It binds the free enzyme and the enzyme-substrate complex equally tightly.
-- Competitive inhibition
-- Uncompetitive inhibition
-- Mixed inhibition
-- Noncompetitive inhibition
-Answer: Noncompetitive inhibition
-
 ### which-one/c-noncompetitive/apparent_Km
 
 Step pick (recognise; c-noncompetitive)
-**Reversible inhibition modes** This is true of only one of these: The apparent Km stays the same.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: The apparent Km stays the same.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -422,7 +476,8 @@ Answer: Noncompetitive inhibition
 ### which-one/c-noncompetitive/double_reciprocal_lines_cross
 
 Step pick (recognise; c-noncompetitive)
-**Reversible inhibition modes** This is true of only one of these: On a double-reciprocal plot, the lines with and without it cross on the x-axis.
+**Reversible inhibition modes** In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive. Enzyme that is carrying inhibitor makes no product.
+This is true of only one of these: On a double-reciprocal plot, the lines with and without it cross on the x-axis.
 - Competitive inhibition
 - Uncompetitive inhibition
 - Mixed inhibition
@@ -432,7 +487,8 @@ Answer: Noncompetitive inhibition
 ### Refused
 
 - c-mm-equation: its group has only 2 concepts to choose from, and 3 are needed
-- c-km: it has no named features to tell it from others
+- c-km: its group has only 2 concepts to choose from, and 3 are needed
+- c-kcat: its group has only 2 concepts to choose from, and 3 are needed
 - c-double-reciprocal: its group has only 2 concepts to choose from, and 3 are needed
 - c-competitive: "Binds free enzyme E: yes" can also be true of Mixed inhibition, Noncompetitive inhibition
 - c-competitive: "Relative affinity: binds E only" has no sentence in clues.json
@@ -443,9 +499,15 @@ Answer: Noncompetitive inhibition
 - c-uncompetitive: "Saturating substrate restores Vmax: no" can also be true of Mixed inhibition, Noncompetitive inhibition
 - c-mixed: "Binds free enzyme E: yes" can also be true of Competitive inhibition, Noncompetitive inhibition
 - c-mixed: "Binds enzyme substrate complex ES: yes" can also be true of Uncompetitive inhibition, Noncompetitive inhibition
+- c-mixed: "Relative affinity: unequal for E and ES" has no sentence in clues.json
 - c-mixed: "Apparent Vmax: decreases" can also be true of Uncompetitive inhibition, Noncompetitive inhibition
 - c-mixed: "Saturating substrate restores Vmax: no" can also be true of Uncompetitive inhibition, Noncompetitive inhibition
 - c-noncompetitive: "Binds free enzyme E: yes" can also be true of Competitive inhibition, Mixed inhibition
 - c-noncompetitive: "Binds enzyme substrate complex ES: yes" can also be true of Uncompetitive inhibition, Mixed inhibition
+- c-noncompetitive: "Relative affinity: equal for E and ES" has no sentence in clues.json
 - c-noncompetitive: "Apparent Vmax: decreases" can also be true of Uncompetitive inhibition, Mixed inhibition
 - c-noncompetitive: "Saturating substrate restores Vmax: no" can also be true of Uncompetitive inhibition, Mixed inhibition
+
+## Concepts that cannot come back in a second activity
+
+None.

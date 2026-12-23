@@ -9,10 +9,12 @@ import { defineActivity, type Item } from '../../study/activity';
 import { marked, Pick } from '../../study/keys';
 import clues from './clues.json';
 
-type Data = { group: Group; clue: string; options: Lesson[]; right: Lesson };
+type Data = { group: Group; given: string; clue: string; options: Lesson[]; right: Lesson };
 
 /** Features are short labels for tables. A clue is a sentence, so a value without one is refused. */
-const sentences = clues as Record<string, Record<string, string> | undefined>;
+const sentences = clues.sentences as Record<string, Record<string, string> | undefined>;
+/** What a group's sentences take for granted, besides its own note. A sentence that repeats either would give its answer away. */
+const granted = clues.given as Record<string, string | undefined>;
 
 /** With two choices, half of all guesses are right. */
 const FEWEST = 3;
@@ -32,6 +34,7 @@ export default defineActivity<Data, string>({
     const kept = new Set([c, ...rivals.slice(0, MOST - 1)]);
     const options = members.filter((l) => kept.has(l));
     const refused: string[] = [];
+    const given = [group.note, granted[group.id]].filter(Boolean).join(' ');
     const items = group.features.flatMap((feature): Item<Data>[] => {
       const value = c.features![feature.id]!;
       const also = members.filter((l) => l !== c && fit(l.features?.[feature.id] ?? '', value));
@@ -48,8 +51,8 @@ export default defineActivity<Data, string>({
         id: `${c.id}/${feature.id}`,
         stages: [{
           id: 'pick', concepts: [c.id], thinking: 'recognise',
-          shown: { title: group.name, body: [{ kind: 'text', text: `This is true of only one of these: ${clue}` }], choices: options.map((o) => o.title), answer: c.title },
-          data: { group, clue, options, right: c },
+          shown: { title: group.name, body: [...(given ? [{ kind: 'text' as const, text: given }] : []), { kind: 'text', text: `This is true of only one of these: ${clue}` }], choices: options.map((o) => o.title), answer: c.title },
+          data: { group, given, clue, options, right: c },
         }],
       }];
     });
@@ -58,8 +61,10 @@ export default defineActivity<Data, string>({
   check: (d, given) => given === d.right.id,
   say: (d, given) => d.options.find((o) => o.id === given)?.title ?? '',
   Ask: ({ data: d, given, give, correct }) => (
-    <Section title={d.group.name} note="This is true of only one of these.">
+    <Section title={d.group.name}>
       <div className="ui-ask">
+        {d.given && <p className="ui-muted ui-text"><Text>{d.given}</Text></p>}
+        <p className="ui-muted">This is true of only one of these:</p>
         <div className="ui-reading"><p><Text>{d.clue}</Text></p></div>
         <Pick
           label="Which one is it?" value={given} onChange={give} disabled={correct !== null}
@@ -74,7 +79,7 @@ export default defineActivity<Data, string>({
     return (
       <>
         <Message tone={correct ? 'good' : 'bad'} title={correct ? 'Correct' : `Not correct: it is ${d.right.title}`}>
-          {correct || !change ? d.group.note ?? 'The table on the topic page compares all of them.' : <>{picked?.title} would be right if <Text>{change.if}</Text>.</>}
+          {correct || !change ? 'The table on the topic page compares all of them.' : <>{picked?.title} would be right if <Text>{change.if}</Text>.</>}
         </Message>
         {!correct && picked && <div className="ui-after"><Section title="How they differ"><Comparison group={{ ...d.group, note: undefined }} lessons={[d.right, picked]} onlyDifferent /></Section></div>}
       </>

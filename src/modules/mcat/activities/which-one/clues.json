@@ -1,29 +1,30 @@
 {
-  "binds_free_enzyme_E": {
-    "no": "It cannot bind the free enzyme (E)."
+  "given": {
+    "reversible-inhibition-modes": "Enzyme that is carrying inhibitor makes no product."
   },
-  "binds_enzyme_substrate_complex_ES": {
-    "no": "It cannot bind the enzyme-substrate complex (ES)."
-  },
-  "relative_affinity": {
-    "equal for E and ES": "It binds the free enzyme and the enzyme-substrate complex equally tightly.",
-    "unequal for E and ES": "It binds both the free enzyme and the enzyme-substrate complex, but one more tightly than the other."
-  },
-  "apparent_Km": {
-    "unchanged": "The apparent Km stays the same.",
-    "increases if E is preferred, decreases if ES is preferred": "The apparent Km can go up or down, depending on which form of the enzyme it prefers."
-  },
-  "apparent_Vmax": {
-    "unchanged": "The apparent Vmax stays the same.",
-    "decreases, by the same factor as Km": "The apparent Vmax falls by the same factor as the apparent Km."
-  },
-  "saturating_substrate_restores_Vmax": {
-    "yes": "With enough substrate, the rate still approaches the original Vmax."
-  },
-  "double_reciprocal_lines_cross": {
-    "on the y-axis": "On a double-reciprocal plot, the lines with and without it cross on the y-axis.",
-    "on the x-axis": "On a double-reciprocal plot, the lines with and without it cross on the x-axis.",
-    "off both axes": "On a double-reciprocal plot, the lines with and without it cross, but not on either axis.",
-    "nowhere: the lines are parallel": "On a double-reciprocal plot, the lines with and without it are parallel."
+  "sentences": {
+    "binds_free_enzyme_E": {
+      "no": "It cannot bind the free enzyme (E)."
+    },
+    "binds_enzyme_substrate_complex_ES": {
+      "no": "It cannot bind the enzyme-substrate complex (ES)."
+    },
+    "apparent_Km": {
+      "unchanged": "The apparent Km stays the same.",
+      "increases if E is preferred, decreases if ES is preferred": "The apparent Km rises with some inhibitors of this kind and falls with others."
+    },
+    "apparent_Vmax": {
+      "unchanged": "The apparent Vmax stays the same.",
+      "decreases, by the same factor as Km": "The apparent Vmax falls by the same factor as the apparent Km."
+    },
+    "saturating_substrate_restores_Vmax": {
+      "yes": "With enough substrate, the rate still approaches the original Vmax."
+    },
+    "double_reciprocal_lines_cross": {
+      "on the y-axis": "On a double-reciprocal plot, the lines with and without it cross on the y-axis.",
+      "on the x-axis": "On a double-reciprocal plot, the lines with and without it cross on the x-axis.",
+      "off both axes": "On a double-reciprocal plot, the lines with and without it cross, but not on either axis.",
+      "nowhere: the lines are parallel": "On a double-reciprocal plot, the lines with and without it are parallel."
+    }
   }
 }

@@ -23,7 +23,8 @@ Each folder is a pack: everything the app teaches from, with its sources. The fo
 ## Study items
 Activities (`src/modules/mcat/activities`) make items from this content. `docs/mcat-items.md` lists every item and every refusal.
 When content changes, a test fails until someone has read the new list and run `npx vitest run src/modules/mcat -u`.
-New feature values need a sentence in `which-one/clues.json`, or that activity refuses them.
+New feature values need a sentence in `which-one/clues.json`, or that activity refuses them. What a group's sentences take for
+granted goes in the group's note or under `given` there. Both are shown above every sentence, so no sentence may repeat them.
 
 ## Add or update a trial
 `node tools/content.mjs convert content-lab/trials/1 enzyme-kinetics "Enzyme kinetics"`
