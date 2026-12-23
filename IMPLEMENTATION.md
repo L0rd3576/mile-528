@@ -124,11 +124,6 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 - Done when: Every arrangement passes the same behavior tests, so none can lose an action. Each works with no data, a little, and years of it. Adding a style's home touches only its folder. One obvious next action. User wants to open it.
 - Not included: Copying another app's art, wording or layout.
 
-## Checkpoint A - two weeks of real use
-Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.
-
-## Phase 3 - Experiences in depth
-
 ### S10 - Guided brainstorm
 - Read: 6.1
 - Build: Question sets as data, one at a time, quick and deep versions, autosave.
@@ -136,44 +131,29 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 - Done when: Closing midway loses nothing, tested by killing the app between answers. Every type has a quick and a deep set, and no set asks something its type cannot answer. A session can be repeated later without overwriting earlier answers. Answers show on the experience, each with its date, and can be edited or deleted with undo. Someone with one vague memory still finishes the quick set with something useful. Screenshots reviewed in all three styles. User tries it on a real experience (may come later).
 - Not included: Generated text.
 
-### S11 - Writing workspace
-- Read: 6, 6.1
-- Build: Note cards beside the editor, versions, AMCAS and AACOMAS limits.
-- Done when: Limits verified against current official guides.
-- Not included: Exporting to application sites.
-
-### S12 - Where do I start?
-- Read: 6.2
-- Build: Catch-up flow, area overview, next small step.
-- Done when: A user with no data and a user with 40 lab hours each get sensible, different steps. Claims are cited.
-- Not included: Scores or admission odds.
-
-## Phase 4 - Timeline in depth
-
-### S13 - Semester planner
-- Read: 7
-- Build: Courses, credits, grades, tags, move between terms.
-- Done when: Works by mouse and keyboard. Undo works.
-- Not included: GPA.
-
-### S14 - Multi-year visual timeline
-- Read: 7
-- Build: Zoomable view with experiences, courses, MCAT and milestones.
-- Done when: Readable at 1 and 6 years with 30 experiences.
-- Not included: Calendar sync.
-
-## Checkpoint B - user plans every remaining semester
-**Remind the user:** find someone who knows the science (tutor, TA, strong MCAT scorer) to review content samples.
-
+## Checkpoint A - two weeks of real use
 Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.
 
-## Phase 5 - MCAT in depth
+## Phase 3 - Library
+The main focus. Content trials 2 and 3 finish first (`content-lab/DIRECTIVE.md`), then steady production in small checked batches beside the coding steps.
 
 ### S15 - Mastery model
 - Read: 5.4
 - Build: Script that runs sample students through the formula.
 - Done when: User agrees with the results for steady, guessing, rusty and overconfident students.
 - Not included: UI.
+
+### S18 - Knowledge library production
+- Read: 5.5, 5.9, 5.12
+- Build: Writing template, source check, coverage report by topic and concept type, first full content category.
+- Done when: User checks the first batch before more are made. Every new concept works in at least two activities.
+- Not included: Written passages.
+
+### S19 - Question packs
+- Read: 5.5, 5.6
+- Build: First count questions per AAMC topic in both books by script, then import (S7: user approved the questions, without individual ratings; treat them as basics practice, not MCAT-style). Decide where explanations come from: OpenStax gives none for multiple choice, and its AI terms stop a session from reading the questions.
+- Done when: Every item has a source, attribution and checked answer.
+- Not included: Original questions.
 
 ### S16 - Mastery views
 - Read: 5.1, 5.4
@@ -187,17 +167,18 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 - Done when: Matches published FSRS test cases. New activities need no content changes.
 - Not included: Anki import, the feed.
 
-### S18 - Knowledge library production
-- Read: 5.5, 5.9, 5.12
-- Build: Writing template, source check, coverage report by topic and concept type, first full content category.
-- Done when: User checks the first batch before more are made. Every new concept works in at least two activities.
-- Not included: Written passages.
+### S23 - Lesson coverage
+- Read: 5.5
+- Build: Remaining science topics in reviewed batches, highest-value first.
+- Done when: Coverage report shows no unlabelled gaps.
+- Not included: CARS passages.
 
-### S19 - Question packs
-- Read: 5.5, 5.6
-- Build: First count questions per AAMC topic in both books by script, then import (S7: user approved the questions, without individual ratings; treat them as basics practice, not MCAT-style). Decide where explanations come from: OpenStax gives none for multiple choice, and its AI terms stop a session from reading the questions.
-- Done when: Every item has a source, attribution and checked answer.
-- Not included: Original questions.
+## Checkpoint B - one month of study use
+Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.
+
+**Remind the user:** find someone who knows the science (tutor, TA, strong MCAT scorer) to review content samples.
+
+## Phase 4 - Studying in depth
 
 ### S20 - Study plans
 - Read: 5.2
@@ -217,13 +198,34 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 - Done when: Timer survives sleep, pause and restart.
 - Not included: Full-length tests.
 
-### S23 - Lesson coverage
-- Read: 5.5
-- Build: Remaining science topics in reviewed batches, highest-value first.
-- Done when: Coverage report shows no unlabelled gaps.
-- Not included: CARS passages.
+## Phase 5 - Experiences and timeline in depth
+May move earlier if the user starts logging and needs them.
 
-## Checkpoint C - one month of study use
+### S11 - Writing workspace
+- Read: 6, 6.1
+- Build: Note cards beside the editor, versions, AMCAS and AACOMAS limits.
+- Done when: Limits verified against current official guides.
+- Not included: Exporting to application sites.
+
+### S12 - Where do I start?
+- Read: 6.2
+- Build: Catch-up flow, area overview, next small step.
+- Done when: A user with no data and a user with 40 lab hours each get sensible, different steps. Claims are cited.
+- Not included: Scores or admission odds.
+
+### S13 - Semester planner
+- Read: 7
+- Build: Courses, credits, grades, tags, move between terms.
+- Done when: Works by mouse and keyboard. Undo works.
+- Not included: GPA.
+
+### S14 - Multi-year visual timeline
+- Read: 7
+- Build: Zoomable view with experiences, courses, MCAT and milestones.
+- Done when: Readable at 1 and 6 years with 30 experiences.
+- Not included: Calendar sync.
+
+## Checkpoint C - user plans every remaining semester
 Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dropped based on the answers.
 
 ## Release
@@ -233,6 +235,9 @@ Questions to ask are in PROCESS.md. Later steps may be reordered, changed or dro
 - Build: First-run flow, updates, help, license notices.
 - Done when: Clean computer starts empty. Updating keeps old data.
 - Not included: App stores.
+
+## Phase 6 - Games
+Not planned in steps yet. DESIGN 5.13 holds the decisions. Plan it with the user when the library covers enough for a long game without repeats.
 
 ## Later, planned separately
 Original question pipeline (DESIGN 5.8), CARS (its own design, approach not chosen), full-length tests, feed, more styles, sync, phone, Mac, GPA, school list, essays, letters, interviews.

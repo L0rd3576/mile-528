@@ -125,3 +125,5 @@ One line each: choice, then reason. Add new lines at the end. To reverse one, ad
 - D122 `docs/mcat-items.md` holds every item, and a test fails when it changes: new wording must be read before it ships.
 - D123 Large tables are read with named queries in `src-tauri/queries`. The app and the screen tests run the same files, so they cannot differ.
 - D124 A flashcard is not made from an explanation over 110 words: nobody can fairly compare an answer with that much text.
+- D125 Library production comes right after the thin versions, before experiences and timeline in depth, and games come after release: user's choice. Games use up questions faster than anything else, so they need the library first.
+- D126 Games get questions only through the study system, never their own: one library serves every game, and each player can get questions at their own level.

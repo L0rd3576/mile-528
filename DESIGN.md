@@ -156,13 +156,23 @@ Tags: [DECIDED] = user's answer. [DEFAULT] = proposed, not yet confirmed. [OPEN]
 - [DECIDED] Start with very small trials that improve the process each time. Quality over quantity until the user says otherwise.
 - Content status is approved, unverified, rejected or retired, and approval is stored per use. This replaces the status list in 5.5.
 
-### 5.13 Games (large, later; under discussion)
-- [DECIDED] A big games section for studying: many games, against the computer and online with others. Ideas so far: classic board games (property trading, race home, four in a row, hidden ships), many short party games, some played with several controllers.
-- [DECIDED] Eventually a party board mode: players travel a large board and play many small games along the way, all with MCAT questions.
-- [DECIDED] The question and knowledge library stays the main goal. Games draw on it.
-- [DEFAULT] A game never contains questions. It asks the study system for one, any suitable study style can supply it, and the answer counts toward reviews and mastery like any other.
-- [DEFAULT] Original names, art, boards and rules text. Commercial names stay out of the app and this public repository.
-- [OPEN] Online play against section 3 (no accounts, no server), who pays for and runs it, order of games, look, controllers.
+### 5.13 Games (large, after the library)
+- [DECIDED] A big games section for studying: many games, against the computer and with others. Board games and quick games, later a party board mode where players travel a large board and play small games along the way.
+- [DECIDED] The library comes first. Games are built after it has grown.
+- [DECIDED] A game never contains questions. It asks the study system for one and gets back right or wrong. Every study style and topic works in every game, and answers count toward reviews and mastery.
+- [DECIDED] Content is set by the players: review, topics, exam sections, what is hard for them, and more. Everyone can get content that suits only them, or all can play the same set.
+- [DECIDED] Players bet on their confidence. Confident and wrong hurts.
+- [DECIDED] Luck adds surprise, but knowledge usually wins. Settings can shift this.
+- [DECIDED] A middle ground between play and study. Games are allowed to be games; long waits are filled with something useful, and the share of study can be adjusted.
+- [DECIDED] Player counts and lengths differ by game. The party mode is long but adjustable: board length, which games appear, and more.
+- [DECIDED] Some games have 3D characters the player controls directly, very unlike the rest of the app. The look is decided per game.
+- [DECIDED] First mostly one player against the computer, then the same network, then friends online with room codes and no accounts. Online comes last.
+- [DECIDED] Our own names, boards and art. Commercial names stay out of the app and this public repository.
+- [DEFAULT] Order: a small two-player board game against the computer, a very different second game, several players at one computer, same network, small party games, the party board, online.
+- [DEFAULT] The question interface knows nothing about screens, so a game built in another engine can use it too.
+- [DEFAULT] Questions a player imported privately are never sent to other players.
+- [OPEN] 3D engine: inside the app, or a separate program that the app starts. Decide with a small test of each.
+- [OPEN] Name of the party mode, look of each game, who runs an online server.
 
 ## 6. Experiences
 - [DECIDED] Cover every common premed experience type.
