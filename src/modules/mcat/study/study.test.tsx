@@ -73,7 +73,8 @@ const only = (id: string, key: string): Activities => {
 
 test('a whole session works with the keyboard alone, from the topic to the end', async () => {
   await open(TOPIC);
-  fireEvent.click(screen.getByRole('button', { name: 'Practice' }));
+  // The first read of a topic's file can take longer than settle() waits.
+  fireEvent.click(await screen.findByRole('button', { name: 'Practice' }));
   expect(location.hash).toBe(`#/mcat/study/${TOPIC}`);
   await open('study', TOPIC);
   let items = 0;

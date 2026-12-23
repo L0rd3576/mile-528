@@ -1,0 +1,137 @@
+{
+ "c-density": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall"
+  ],
+  "reason": "Definition, water value and gas caveat match quotes and OpenStax 11.2; all three calculations reproduce.",
+  "checked": "2026-12-23",
+  "round": "check-a"
+ },
+ "c-hydrostatic-pressure": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall"
+  ],
+  "reason": "All ten quotes verified in context; OpenStax 11.4 agrees; 19,600 and 120,900 Pa reproduce.",
+  "checked": "2026-12-23",
+  "round": "check-a"
+ },
+ "c-buoyancy": {
+  "status": "approved",
+  "score": 4,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Quotes and OpenStax confirm it. Trivial doubt: 'difference stays the same' with depth assumes the object is not compressed.",
+  "checked": "2026-12-23",
+  "round": "final-check"
+ },
+ "c-floating-fraction": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question",
+   "feed"
+  ],
+  "reason": "Source ratio, worked cases and OpenStax fraction-submerged equation all state it. Average density and forces are conditioned.",
+  "checked": "2026-12-23",
+  "round": "final-check"
+ },
+ "c-weighing-in-liquid": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Formula matches source line 290 and OpenStax 11.7; 5.4/2.0 = 2.7 reproduces; no counterexample under stated conditions.",
+  "checked": "2026-12-23",
+  "round": "check-a"
+ },
+ "c-continuity": {
+  "status": "approved",
+  "score": 4,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Quotes, OpenStax and recalculation confirm it. Trivial doubt: recall prompt 'what stays the same' also fits mass flow or density.",
+  "checked": "2026-12-23",
+  "round": "final-check"
+ },
+ "c-bernoulli": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Equation, conditions and same-height limit match both cited sources and OpenStax 12.2; 4000 Pa reproduces.",
+  "checked": "2026-12-23",
+  "round": "check-a"
+ },
+ "c-poiseuille": {
+  "status": "approved",
+  "score": 4,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Equation, 16-fold result and blood caveat confirmed. Trivial doubt: steady flow is missing, though the cited Alexy quote includes it.",
+  "checked": "2026-12-23",
+  "round": "final-check"
+ },
+ "q-narrowing-pipe": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Blind answer matches. Inputs match the stem, recalculation gives 144 kPa, and all three would-be notes hold.",
+  "checked": "2026-12-23",
+  "round": "final-check"
+ },
+ "q-block-new-liquid": {
+  "status": "approved",
+  "score": 4,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Blind answer matches; key is exactly 56%. Trivial doubt: option D is 87.5% rounded, and the stem never mentions rounding.",
+  "checked": "2026-12-23",
+  "round": "final-check"
+ },
+ "q-metal-in-oil": {
+  "status": "approved",
+  "score": 5,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Key and every 'would be correct if' reproduce; source formula and OpenStax 11.7 agree; one best answer, plausible distractors.",
+  "checked": "2026-12-23",
+  "round": "check-a"
+ },
+ "q-two-tubes": {
+  "status": "approved",
+  "score": 4,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Blind answer matches; all notes recalculate. Trivial doubt: 'times greater' is loose, and equal viscosity is implied, not stated.",
+  "checked": "2026-12-23",
+  "round": "final-check"
+ }
+}

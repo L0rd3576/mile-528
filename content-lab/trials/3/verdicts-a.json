@@ -1,0 +1,132 @@
+[
+ {
+  "id": "c-density",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall"
+  ],
+  "reason": "Definition, water value and gas caveat match quotes and OpenStax 11.2; all three calculations reproduce.",
+  "fault": "none",
+  "blind": "n/a (concept)",
+  "raise": ""
+ },
+ {
+  "id": "c-hydrostatic-pressure",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall"
+  ],
+  "reason": "All ten quotes verified in context; OpenStax 11.4 agrees; 19,600 and 120,900 Pa reproduce.",
+  "fault": "none",
+  "blind": "n/a (concept)",
+  "raise": ""
+ },
+ {
+  "id": "c-buoyancy",
+  "score": 2,
+  "uses": [],
+  "reason": "Calculation enters 500 cm^3 as 0.005 m^3; it is 0.0005 m^3, so force is 4.9 N, not 49 N.",
+  "fault": "science",
+  "blind": "n/a (concept)",
+  "raise": "Set V to 0.0005 and expected to 4.9 N. The explanation, common mistake and quotes all checked out."
+ },
+ {
+  "id": "c-floating-fraction",
+  "score": 2,
+  "uses": [],
+  "reason": "Condition wrongly defines object density as its material's density; must be average density, or steel ships would sink.",
+  "fault": "science",
+  "blind": "n/a (concept)",
+  "raise": "Define object density as total mass divided by total volume, including hollow spaces (OpenStax 11.7 says 'average density of the object'). The rest checked out."
+ },
+ {
+  "id": "c-weighing-in-liquid",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Formula matches source line 290 and OpenStax 11.7; 5.4/2.0 = 2.7 reproduces; no counterexample under stated conditions.",
+  "fault": "none",
+  "blind": "n/a (concept)",
+  "raise": ""
+ },
+ {
+  "id": "c-continuity",
+  "score": 2,
+  "uses": [],
+  "reason": "Line 352 quote describes mass per time (rho A v), not the attached claim that volume flow Q is constant.",
+  "fault": "evidence",
+  "blind": "n/a (concept)",
+  "raise": "Replace that quote with line 362, which says Q is volume per unit time and is constant for an incompressible fluid. The science itself is correct."
+ },
+ {
+  "id": "c-bernoulli",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Equation, conditions and same-height limit match both cited sources and OpenStax 12.2; 4000 Pa reproduces.",
+  "fault": "none",
+  "blind": "n/a (concept)",
+  "raise": ""
+ },
+ {
+  "id": "c-poiseuille",
+  "score": 5,
+  "uses": [
+   "teach",
+   "recall",
+   "practice question"
+  ],
+  "reason": "Equation, assumptions, same-pressure limit and blood caveat verified; OpenStax 12.4 agrees; 16-fold flow reproduces.",
+  "fault": "none",
+  "blind": "n/a (concept)",
+  "raise": ""
+ },
+ {
+  "id": "q-narrowing-pipe",
+  "score": 4,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Key and all option notes recalculated correctly; trivial doubt: real water here has Reynolds number near 45,000, not laminar.",
+  "fault": "none",
+  "blind": "A",
+  "raise": "Call the water an ideal fluid in smooth, steady flow, or choose numbers for which laminar flow is realistic."
+ },
+ {
+  "id": "q-block-new-liquid",
+  "score": 2,
+  "uses": [],
+  "reason": "Stem gives away the answer: 'rides higher, with just over half submerged' fits only 56%, so no physics is needed.",
+  "fault": "none",
+  "blind": "B",
+  "raise": "End that sentence after 'density 1250 kg/m^3'. Key, distractors and option notes are otherwise correct. Fault is item writing, which the fault list does not cover."
+ },
+ {
+  "id": "q-metal-in-oil",
+  "score": 5,
+  "uses": [
+   "practice question"
+  ],
+  "reason": "Key and every 'would be correct if' reproduce; source formula and OpenStax 11.7 agree; one best answer, plausible distractors.",
+  "fault": "none",
+  "blind": "C",
+  "raise": ""
+ },
+ {
+  "id": "q-two-tubes",
+  "score": 2,
+  "uses": [],
+  "reason": "Never states equal pressure differences, so the ratio is undetermined; tubes in series would give 1, not 32.",
+  "fault": "science",
+  "blind": "D, but only by assuming equal pressure differences, which the stem does not state",
+  "raise": "State in the stem that both tubes have the same pressure difference between their ends, and add it to the explanation and conditions."
+ }
+]

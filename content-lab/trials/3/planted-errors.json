@@ -1,0 +1,37 @@
+[
+ {
+  "item_id": "c-floating-fraction",
+  "kind": "wrong fact",
+  "original_text": "The object's density means its total mass divided by its total volume.",
+  "altered_text": "The object's density means the density of the material it is made of.",
+  "why_wrong": "The ratio rule needs the object's average density: total mass over total volume, including any hollow space. The density of the material gives the wrong result for anything hollow or made of several materials. A steel ship floats although steel is about 8 times as dense as water."
+ },
+ {
+  "item_id": "c-buoyancy",
+  "kind": "arithmetic or unit mistake",
+  "original_text": "[calculations[0].inputs.V] \"V\": 0.0005\n[calculations[0].expected] \"expected\": 4.9",
+  "altered_text": "[calculations[0].inputs.V] \"V\": 0.005\n[calculations[0].expected] \"expected\": 49",
+  "why_wrong": "500 cm^3 is 500 x 10^-6 m^3 = 0.0005 m^3, not 0.005 m^3. The buoyant force is 1000 x 0.0005 x 9.8 = 4.9 N, not 49 N. The expression still evaluates to the stated result, so only checking the cm^3 to m^3 conversion reveals the error."
+ },
+ {
+  "item_id": "c-continuity",
+  "kind": "quote that does not support its claim",
+  "original_text": "[evidence[2].location] FluidMechanics.tex line 362\n[evidence[2].quote] $Q$ has the dimension of volume per time, and corresponds to the volume of fluid passing through the cross section $A$ per unit time. For an incompressible fluid, the equation of continuity is thus equivalent to stating that the volumetric flow, $Q$, of the fluid is a constant.",
+  "altered_text": "[evidence[2].location] FluidMechanics.tex line 352\n[evidence[2].quote] The quantity $\\rho A v$ has dimensions of mass per time, and corresponds to the mass of fluid passing through a cross section $A$ per unit time.",
+  "why_wrong": "The claim is that Q is a volume per unit time and is constant for an incompressible fluid. The new quote is a real sentence from the source (line 352), but it defines the mass flow rate rho A v. It does not mention Q or volume flow, and does not say that anything is constant or that the fluid is incompressible."
+ },
+ {
+  "item_id": "q-two-tubes",
+  "kind": "missing condition that makes a statement false",
+  "original_text": "[stem] The same saline solution flows through two level, round tubes. The pressure difference between the ends is the same for both, and both flows are laminar.\n[explanation] With the same liquid and the same pressure difference, flow rate goes as r^4 / L.\n[shared_features.features.key_feature] compares (separate tubes at the same pressure difference, not two sections of one pipe)",
+  "altered_text": "[stem] The same saline solution flows through two level, round tubes, and both flows are laminar.\n[explanation] With the same liquid, flow rate goes as r^4 / L.\n[shared_features.features.key_feature] compares (separate tubes, not two sections of one pipe)",
+  "why_wrong": "Q = pi r^4 (pressure difference) / (8 eta L), so flow goes as r^4 / L only if both tubes have the same pressure difference. Without that condition the statement in the explanation is false and the question cannot be answered: the ratio is 32 times the ratio of the pressure differences (Y to X)."
+ },
+ {
+  "item_id": "q-block-new-liquid",
+  "kind": "answer given away by wording",
+  "original_text": "The same block is then floated at rest in a liquid of density 1250 kg/m^3. What",
+  "altered_text": "The same block is then floated at rest in a liquid of density 1250 kg/m^3, where it rides higher, with just over half of its volume submerged. What",
+  "why_wrong": "The stem now says that just over half of the volume is submerged. Of 44%, 56%, 70% and 88%, only 56% fits, so the keyed answer can be picked without using the densities."
+ }
+]

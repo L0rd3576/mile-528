@@ -1,0 +1,110 @@
+[
+  {
+    "id": "c-density",
+    "score": 5,
+    "uses": ["teach", "recall"],
+    "reason": "Quotes found and support the claims; second source agrees; all three numbers recalculated.",
+    "fault": "none",
+    "raise": "",
+    "blind": ""
+  },
+  {
+    "id": "c-hydrostatic-pressure",
+    "score": 5,
+    "uses": ["teach", "recall"],
+    "reason": "Quotes support equation, depth rule, container shape and gauge pressure; numbers recalculated; second source agrees.",
+    "fault": "none",
+    "raise": "",
+    "blind": ""
+  },
+  {
+    "id": "c-buoyancy",
+    "score": 2,
+    "uses": [],
+    "reason": "Calculation enters 500 cm^3 as 0.005 m^3; it is 0.0005 m^3, so the force is 4.9 N, not 49 N.",
+    "fault": "science",
+    "raise": "Make the volume and result agree with the words: V = 0.0005 m^3 and 4.9 N (or describe the object as 5000 cm^3). The explanation, common mistake and quotes held up.",
+    "blind": ""
+  },
+  {
+    "id": "c-floating-fraction",
+    "score": 2,
+    "uses": [],
+    "reason": "Condition says object density means its material's density. False for hollow objects: steel ships float. Average density is what counts.",
+    "fault": "science",
+    "raise": "Define object density as total mass divided by total volume, including enclosed air, and cite a source for it (OpenStax College Physics 2e section 11.7 uses average density). The rest held up.",
+    "blind": ""
+  },
+  {
+    "id": "c-weighing-in-liquid",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question"],
+    "reason": "Source derives this exact formula; second source confirms it for any known fluid; 2.7 recalculated.",
+    "fault": "none",
+    "raise": "",
+    "blind": ""
+  },
+  {
+    "id": "c-continuity",
+    "score": 2,
+    "uses": [],
+    "reason": "Claim that Q is constant volume per time cites a quote about mass per time. Science is right.",
+    "fault": "evidence",
+    "raise": "Replace the FluidMechanics.tex line 352 quote with line 362, which says Q is the volume passing per unit time and is constant for an incompressible fluid.",
+    "blind": ""
+  },
+  {
+    "id": "c-bernoulli",
+    "score": 5,
+    "uses": ["teach", "recall", "practice question"],
+    "reason": "Both sources support the equation, direction and conditions; third source agrees; 4000 Pa recalculated.",
+    "fault": "none",
+    "raise": "",
+    "blind": ""
+  },
+  {
+    "id": "c-poiseuille",
+    "score": 4,
+    "uses": ["teach", "recall", "practice question"],
+    "reason": "Equation, conditions and factor of 16 confirmed. Trivial doubt: Q is never defined as volume per second.",
+    "fault": "none",
+    "raise": "Say that Q is the volume flowing per second, or list c-continuity under needs, since Q = A v is also used in the common mistake.",
+    "blind": ""
+  },
+  {
+    "id": "q-narrowing-pipe",
+    "score": 5,
+    "uses": ["practice question"],
+    "reason": "Blind answer matches; every option and 'would be correct if' note recalculated; one best answer.",
+    "fault": "none",
+    "raise": "",
+    "blind": "A"
+  },
+  {
+    "id": "q-block-new-liquid",
+    "score": 2,
+    "uses": [],
+    "reason": "Stem says 'just over half of its volume submerged'. Only 56% fits, so it gives away the answer.",
+    "fault": "none",
+    "raise": "Delete 'where it rides higher, with just over half of its volume submerged'. Key, numbers and option notes are correct without it.",
+    "blind": "B"
+  },
+  {
+    "id": "q-metal-in-oil",
+    "score": 5,
+    "uses": ["practice question"],
+    "reason": "Blind answer matches; every option and 'would be correct if' note recalculated; source derives the formula.",
+    "fault": "none",
+    "raise": "",
+    "blind": "C"
+  },
+  {
+    "id": "q-two-tubes",
+    "score": 2,
+    "uses": [],
+    "reason": "No equal pressure difference is stated, so the flow ratio is undetermined and any option could be true.",
+    "fault": "science",
+    "raise": "State in the stem that the pressure difference between the ends is the same for both tubes, and add that condition to the explanation and conditions.",
+    "blind": "D (only by assuming equal pressure differences)"
+  }
+]

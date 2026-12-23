@@ -13,3 +13,8 @@ For each item, in this order:
 Return per item: uses approved, score 1 to 5, a reason of 20 words or fewer, and what would raise the score. Apply the evidence ceilings in DIRECTIVE.md.
 
 Do not fix items. Do not soften a score because the rest is good. Rejecting everything is also a failure: name the exact problem.
+
+## Learned in trial 3
+- Compare every calculation input and unit with the words it stands for. A wrong input still calculates cleanly.
+- If you had to add a condition to answer a question, and it changes the answer, it is not a match. The question goes back.
+- Use the fault `writing` when the science is sound but the question gives itself away or is unclear.

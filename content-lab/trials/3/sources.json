@@ -1,0 +1,106 @@
+[
+  {
+    "id": "martin-building-models-fluids",
+    "title": "Introductory Physics: Building Models to Describe Our World, chapter \"Fluid Mechanics\" (Ryan D. Martin, Emma Neary, Joshua Rinaldo, Olivia Woodman)",
+    "publisher": "The authors, via the OSTP repository on GitHub (original source files)",
+    "url": "https://github.com/OSTP/PhysicsArtofModelling/blob/master/tex/FluidMechanics.tex",
+    "other_urls": [
+      "https://raw.githubusercontent.com/OSTP/PhysicsArtofModelling/master/tex/FluidMechanics.tex",
+      "https://phys.libretexts.org/Bookshelves/University_Physics/Book%3A_Introductory_Physics_-_Building_Models_to_Describe_Our_World_%28Martin_Neary_Rinaldo_and_Woodman%29/15%3A_Fluid_Mechanics"
+    ],
+    "date": "Chapter file last changed 2025-08-19 (commit 7c32c51)",
+    "license": "CC BY-SA 4.0",
+    "license_wording": "Introductory Physics: Building Models to Describe Our World by Ryan D. Martin, Emma Neary, Joshua Rinaldo, and Olivia Woodman is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License. Based on a work at https://github.com/OSTP/PhysicsArtofModelling.",
+    "license_url": "https://github.com/OSTP/PhysicsArtofModelling",
+    "ai_use_terms": "None found in the repository README. GitHub's Acceptable Use Policies (section 7) limit scraping of the service, so open or download this one file rather than crawling the site. The LibreTexts copy is for reading by a person only: LibreTexts' own site terms were not found or read.",
+    "label": "include",
+    "label_conditions": "ShareAlike: any app text or figure adapted from this chapter must itself be offered under CC BY-SA 4.0, with credit, a license link and a note of changes. If that is not acceptable for the app, treat this source as fact-check.",
+    "topics_covered": [
+      "Pressure (P = F/A)",
+      "Hydrostatic pressure, pressure vs. depth",
+      "Pascal's principle, hydraulic lift",
+      "Gauge pressure, manometer, barometer",
+      "Density (used throughout, and found from weights in air and water)",
+      "Buoyancy, Archimedes' principle, fraction submerged",
+      "Continuity equation (Av = constant if incompressible)",
+      "Bernoulli's equation, with derivation and worked examples",
+      "Viscosity",
+      "Poiseuille flow, resistance, fourth power of radius, resistances in parallel",
+      "Laminar vs. turbulent flow (description only)"
+    ],
+    "known_weaknesses": [
+      "Explains wing lift by streamlines being squeezed above the wing (tex line 452). NASA's Venturi Theory page calls this explanation incorrect. Do not use it.",
+      "IV drip problem (tex line 737) puts the pressure in the patient's veins at 80 mmHg above atmospheric. That is a typical arterial value, far too high for an arm vein, so its answers (13457 Pa, 1.4 m) are not realistic. The low venous value was not checked against a source here.",
+      "Unit typo in the kitchen faucet example (tex line 499): radius written as 0.01 cm, should be 0.01 m. The result, 0.318 m/s, is right for 0.01 m.",
+      "The sentence introducing Poiseuille's equation calls the radius R, but the equation uses r, and R is also the resistance.",
+      "The 16-fold flow increase for a doubled radius holds only at the same pressure difference, length and viscosity. The text does not repeat this.",
+      "Calculus-based in places (dP/dy, integration). The MCAT does not need this.",
+      "Not found in the chapter: specific gravity, Venturi effect by name, pitot tube, Reynolds number, high speed as the cause of turbulence. Surface tension appears only as a suggested experiment.",
+      "Little on blood flow."
+    ],
+    "date_checked": "2026-12-22"
+  },
+  {
+    "id": "nasa-glenn-bga-fluids",
+    "title": "Beginners Guide to Aeronautics: Bernoulli's Equation, with the Pitot-Static Tube, Mass Flow Rate, Venturi Theory, Boundary Layer and Similarity Parameters pages",
+    "publisher": "NASA Glenn Research Center",
+    "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/bernoullis-equation/",
+    "other_urls": [
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/pitot-static-tube-speedometer/",
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate/",
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/venturi-theory/",
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/boundary-layer/",
+      "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/similarity-parameters/"
+    ],
+    "date": "Last updated: Bernoulli 2024-07-19; Pitot 2025-08-13; Mass Flow Rate 2024-07-17; Venturi 2025-09-09; Boundary Layer 2024-07-17; Similarity Parameters not recorded",
+    "license": "No named license. NASA content is generally not subject to copyright in the United States.",
+    "license_wording": "NASA content – images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format – generally are not subject to copyright in the United States. You may use this material for educational or informational purposes, including photo collections, textbooks, public exhibits, computer graphical simulations and Internet Web pages.",
+    "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "ai_use_terms": "AI use is allowed with conditions; the page now calls AI \"super intelligence (SI)\". Quotes: \"NASA cannot verify the accuracy of information once it's incorporated into a large language model. Therefore, attribution of the information directly to NASA is not permitted.\" \"As a statement of fact, you can acknowledge your SI tool includes NASA source material, but do not imply any review or permission was granted by NASA for its specific use.\" \"References like 'according to NASA' or similar are prohibited in SI products.\" The NASA insignia may not appear with AI-generated imagery.",
+    "label": "fact-check",
+    "label_reason": "\"Include\" needs attribution, but NASA does not permit AI output to be attributed directly to it. The usage wording also lists images, audio, video and media files, and does not name page text.",
+    "topics_covered": [
+      "Bernoulli's equation at constant height, static and dynamic pressure, and its assumptions",
+      "Pitot tube",
+      "Continuity as conservation of mass, mass flow rate = density x area x velocity",
+      "Venturi nozzle (narrowing speeds up the flow), and why it does not explain wing lift",
+      "Turbulence at higher Reynolds number (boundary layers), Reynolds number"
+    ],
+    "known_weaknesses": [
+      "Written about air and aircraft, not blood or liquids in pipes.",
+      "The main Bernoulli form leaves out the height term (rho g h), which the MCAT form includes.",
+      "The Venturi page is about a wrong theory of lift. Only its nozzle paragraph supports the Venturi effect.",
+      "The mass flow equations on the Venturi page print density as r, which can be misread as radius.",
+      "Turbulence is described for boundary layers. The pages read give no critical Reynolds number for pipes or vessels.",
+      "Includes enthalpy and compressible flow, beyond MCAT level.",
+      "The pages read do not cover hydrostatic pressure, Archimedes' principle, Poiseuille flow or surface tension."
+    ],
+    "date_checked": "2026-12-22"
+  },
+  {
+    "id": "alexy-2022-blood-properties",
+    "title": "Physical Properties of Blood and their Relationship to Clinical Conditions (Alexy et al.), Frontiers in Physiology, volume 13, doi 10.3389/fphys.2022.906768",
+    "publisher": "Frontiers Media",
+    "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2022.906768/full",
+    "date": "2022-07-06",
+    "license": "CC BY 4.0",
+    "license_wording": "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms.",
+    "license_url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2022.906768/full",
+    "ai_use_terms": "Not confirmed. The current site terms (https://www.frontiersin.org/legal/terms-and-conditions) returned only a footer when opened. A 2015 page for registered users prohibits \"Any automated or robotic data collection, scraping or crawling Frontiers websites\" and does not mention AI. A search summary says the current terms permit some text and data mining, but that wording was not read on the page.",
+    "label": "fact-check",
+    "label_reason": "The article's license would allow \"include\". Held at fact-check until a person reads the current site terms. Open this one article only; do not crawl the site.",
+    "topics_covered": [
+      "Hagen-Poiseuille equation applied to blood vessels",
+      "Assumptions behind it: incompressible, Newtonian, laminar without acceleration",
+      "Vascular resistance as pressure drop over flow",
+      "Blood viscosity, shear thinning, why blood is not a Newtonian fluid"
+    ],
+    "known_weaknesses": [
+      "Clinical review, much more detailed than the MCAT needs. Use only the sections on blood viscosity and the hemodynamic impact of blood properties.",
+      "Its Hagen-Poiseuille formula uses R for both resistance and radius, and runs two formulas together. Take the formula from the Martin textbook instead.",
+      "No Bernoulli, Reynolds number or surface tension found. Turbulence appears only for medical devices.",
+      "Does not cover density, buoyancy or hydrostatic pressure as topics."
+    ],
+    "date_checked": "2026-12-22"
+  }
+]

@@ -113,6 +113,14 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 - Done when: Over a long simulated session the styles match the weights when every style fits. Unsuitable styles fall back sensibly. A style set to zero never appears. A new activity shows up in the menu with no menu edits.
 - Not included: Study plans across weeks.
 
+### S8e - Equations, and fluids as the second topic
+- Read: 5.9, 5.12
+- Build: Real math display everywhere content is shown (reader, practice, answers, features, tables, saved answers, reports), readable source quotes, topics that cover several AAMC subtopics. Then fluids from `content-lab/trials/3` as a pack.
+- Notes: Converting trial 3 stops on `quote_kind` values for LaTeX. Three real gaps. (1) Equations are typed as text: `rho g h`, `P0`, `v2^2`, `kg/m^3`, `(1/2)`. Choose one math notation for content (`$...$` LaTeX is the likely one) and a renderer that works offline, looks right in every style and can be read by a screen reader. Mark up the trial's equations and units without changing a word or number, and prove it with a script that turns the markup back into the original text. Say in `content-lab/roles/writer.md` which notation to use from now on. (2) Quotes are raw LaTeX with source commands (`\\SI`, `\\ref`, `\\correct`). Show them as a reader of the book would see them, and keep the exact original in the data. (3) The converter makes one topic per AAMC subtopic, so fluids would become seven topics and break its group. Let a topic state its own name and the subtopics it covers. Show the fluids subtopics with no content yet as not covered: Pascal's law, specific gravity, surface tension, turbulence, Venturi effect, pitot tube.
+- "Which one is it?" for fluids: write clue sentences only where a feature value fits exactly one relation, and list them in PROGRESS.md as unchecked. The coordinator has them checked by the lab.
+- Done when: Every fluids page and item is read and listed, and looks like a textbook in all three styles and at a narrow width. Old saved answers still open. Enzyme content is unchanged. All three activities run on fluids, or say why not. No activity was changed only to suit fluids.
+- Not included: New content, graphs and figures.
+
 ### S9 - Missed questions and outside scores
 - Read: 5.5, 11
 - Build: Log a missed question from any resource (topic, reason, confidence, own notes), log test scores, links to free AAMC and Khan material.

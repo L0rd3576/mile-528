@@ -1,0 +1,1889 @@
+{
+ "concepts": [
+  {
+   "id": "c-density",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Density, specific gravity",
+   "type": "term",
+   "title": "Density",
+   "explanation": "Density is mass divided by volume: how much mass sits in each unit of space. It lets you compare materials without worrying about sample size. In a uniform material, twice the volume contains twice the mass, so the density is unchanged. Water is a useful reference point, at about 1000 kg/m^3, which is the same as 1 g/cm^3.",
+   "conditions": [
+    "Uniform sample.",
+    "Liquids are treated as incompressible, so their density stays constant. The density of a gas depends on its pressure."
+   ],
+   "common_mistake": "Assuming the heavier of two objects must be the denser one. A 300 g object that fills 400 cm^3 has a density of 0.75 g/cm^3. A 100 g object that fills 50 cm^3 has a density of 2.0 g/cm^3.",
+   "links": {
+    "needs": [],
+    "part_of": [
+     "topic: fluids at rest"
+    ],
+    "confused_with": []
+   },
+   "shared_features": {
+    "group": null,
+    "group_members": [],
+    "features": {
+     "formula": "mass / volume",
+     "changes_if_sample_size_doubles": "no"
+    }
+   },
+   "feature_switches": [],
+   "calculations": [
+    {
+     "what": "density of the 300 g object",
+     "inputs": {
+      "m": 300,
+      "V": 400
+     },
+     "expression": "m/V",
+     "expected": 0.75,
+     "unit": "g/cm^3",
+     "tolerance": 0.001
+    },
+    {
+     "what": "density of the 100 g object",
+     "inputs": {
+      "m": 100,
+      "V": 50
+     },
+     "expression": "m/V",
+     "expected": 2.0,
+     "unit": "g/cm^3",
+     "tolerance": 0.001
+    },
+    {
+     "what": "1 g/cm^3 in kg/m^3",
+     "inputs": {
+      "kg_per_g": 0.001,
+      "m_per_cm": 0.01
+     },
+     "expression": "kg_per_g/m_per_cm**3",
+     "expected": 1000,
+     "unit": "kg/m^3",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "First step for the whole topic."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: what is density the ratio of?"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Density is mass divided by volume (M is mass, V is volume).",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (example)', FluidMechanics.tex line 290",
+     "quote": "\\rho = \\frac{M}{V}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Mass is density times volume, so twice the volume of a uniform material has twice the mass.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'The effect of gravity', FluidMechanics.tex line 69",
+     "quote": "m = \\rho V = \\rho Ah",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "V is volume and rho is density.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'The effect of gravity', FluidMechanics.tex line 71",
+     "quote": "where, $V=Ah$, is the volume of the fluid, and, $\\rho$, its density.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Density of water.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Measuring pressure (example)', FluidMechanics.tex line 221",
+     "quote": "Using a manometer filled with water ($\\rho=\\SI{1e3}{kg/m^3}$)",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Constant density suits a liquid; the density of a gas depends on pressure.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'The effect of gravity', FluidMechanics.tex line 96",
+     "quote": "We have assumed that the density of the fluid, $\\rho$, is constant, and that the fluid cannot be compressed. This is a very good approximation for a liquid such as water, but not for a gas, whose density will depend on its pressure.",
+     "quote_kind": "verbatim, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "c-hydrostatic-pressure",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Hydrostatic pressure > Hydrostatic pressure; P = rho g h (pressure vs. depth)",
+   "type": "equation",
+   "title": "Pressure and depth in a liquid at rest",
+   "explanation": "Picture a thin layer of still liquid. It has weight, yet it does not fall, so the liquid beneath must push up on it harder than the liquid above pushes down. Pressure therefore rises with depth. Going down a depth h adds rho g h, where rho is the liquid's density. Below a surface open to the air, the total is P = P0 + rho g h, where P0 is atmospheric pressure. The container's width and shape are not in the equation, so only depth matters for a given liquid.",
+   "conditions": [
+    "Liquid at rest, with constant density.",
+    "h is measured downward from the open surface.",
+    "P is the absolute pressure. Gauge pressure leaves out P0 and is just rho g h."
+   ],
+   "common_mistake": "Expecting more pressure at the bottom of a wider container because it holds more liquid. At equal depths of the same liquid, the pressure at the bottom is the same.",
+   "links": {
+    "needs": [
+     "c-density"
+    ],
+    "part_of": [
+     "topic: fluids at rest"
+    ],
+    "confused_with": [
+     "c-bernoulli",
+     "c-poiseuille"
+    ]
+   },
+   "shared_features": {
+    "group": "fluid-relations",
+    "group_members": [
+     "c-hydrostatic-pressure",
+     "c-continuity",
+     "c-bernoulli",
+     "c-poiseuille"
+    ],
+    "features": {
+     "fluid_is_flowing": "no",
+     "viscosity": "not involved",
+     "compares": "two depths in one liquid",
+     "pressure_differs_because_of": "the weight of the liquid between the two depths",
+     "equation": "P = P0 + rho g h"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "the points were level and a liquid of negligible viscosity flowed faster past one than the other",
+     "then_fits": "c-bernoulli"
+    },
+    {
+     "if": "the points were level and a viscous liquid flowed between them through a uniform tube",
+     "then_fits": "c-poiseuille"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "gauge pressure 2.0 m down in water",
+     "inputs": {
+      "rho": 1000,
+      "g": 9.8,
+      "h": 2.0
+     },
+     "expression": "rho*g*h",
+     "expected": 19600,
+     "unit": "Pa",
+     "tolerance": 0.001
+    },
+    {
+     "what": "absolute pressure 2.0 m down in water",
+     "inputs": {
+      "P0": 101300,
+      "rho": 1000,
+      "g": 9.8,
+      "h": 2.0
+     },
+     "expression": "P0+rho*g*h",
+     "expected": 120900,
+     "unit": "Pa",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Start from the balanced forces on one thin layer."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: how much pressure does a depth h of liquid add?"
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "The push from below must exceed the push from above.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'The effect of gravity', FluidMechanics.tex line 63",
+     "quote": "if the fluid element is to be in equilibrium, the upwards force (and pressure) from the fluid below must be higher than that from the fluid above the fluid element",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Two levels a height h apart differ in pressure by rho g h. No width or area appears.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'The effect of gravity', FluidMechanics.tex line 78",
+     "quote": "P_2 - P_1 = \\rho gh",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "P2 is the pressure at the lower level and P1 at the upper level.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'The effect of gravity', FluidMechanics.tex line 73",
+     "quote": "Let $P_1$ be the pressure in the fluid above the fluid element, and $P_2$ be the pressure below the fluid element.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "P0 is the atmospheric pressure at the surface and h is the depth.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Pascal's Principle', FluidMechanics.tex line 164",
+     "quote": "If the atmospheric pressure is $P_0$ at the surface of the ocean, then the pressure at some depth, $h$, is given by:",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "P = P0 + rho g h.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Pascal's Principle', FluidMechanics.tex line 166",
+     "quote": "P(h) = P_0 + \\rho g h",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Pressure is the same everywhere at one depth.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Pascal's Principle', FluidMechanics.tex line 168",
+     "quote": "the pressure at any depth, $h$, in a fluid is the same everywhere at that depth in the fluid",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Container shape, part 1: the question asked about differently shaped glasses.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Pascal's Principle (checkpoint)', FluidMechanics.tex line 171",
+     "quote": "You fill the three glasses in Figure \\ref{fig:fluidmechanics:glasses} such that the liquid reaches a height $h$ above the bottom of the glass. What can you say about the pressure of the liquid at the bottom of each glass?",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Container shape, part 2: the marked answer.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Pascal's Principle (checkpoint)', FluidMechanics.tex line 175",
+     "quote": "It is the same for all glasses. \\correct",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Gauge pressure is rho g h. Absolute pressure adds atmospheric pressure.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Measuring pressure', FluidMechanics.tex line 209",
+     "quote": "the gauge pressure is given by $\\rho g h$, whereas the ``absolute pressure'', $P$, is given by adding the atmospheric pressure to the gauge pressure, $P = P_0 + \\rho g h$",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Assumes constant density.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'The effect of gravity', FluidMechanics.tex line 96",
+     "quote": "We have assumed that the density of the fluid, $\\rho$, is constant, and that the fluid cannot be compressed.",
+     "quote_kind": "verbatim, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "c-buoyancy",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Buoyancy, Archimedes' Principle",
+   "type": "relationship",
+   "title": "Buoyant force (Archimedes' principle)",
+   "explanation": "A fluid pushes on every side of an object placed in it. Pressure is greater lower down, so the upward push on the bottom beats the downward push on the top. The difference is the buoyant force. Its size equals the weight of the fluid that the object has pushed out of the way: F = rho V g. Here rho is the density of the fluid, not of the object, and V is the volume of the object that is below the surface.",
+   "conditions": [
+    "Fluid at rest, with constant density."
+   ],
+   "common_mistake": "Thinking the buoyant force on a fully submerged object grows as it goes deeper. The pressures above and below it both rise, but the difference between them stays the same.",
+   "links": {
+    "needs": [
+     "c-density",
+     "c-hydrostatic-pressure"
+    ],
+    "part_of": [
+     "topic: fluids at rest"
+    ],
+    "confused_with": [
+     "c-floating-fraction"
+    ]
+   },
+   "shared_features": {
+    "group": "objects-in-fluids",
+    "group_members": [
+     "c-buoyancy",
+     "c-floating-fraction",
+     "c-weighing-in-liquid"
+    ],
+    "features": {
+     "object_density_compared_with_fluid": "any",
+     "part_of_object_submerged": "any",
+     "other_support": "any",
+     "buoyant_force_compared_with_weight": "less, equal or greater",
+     "what_it_gives": "the buoyant force"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "the object also floated at rest with nothing else holding it",
+     "then_fits": "c-floating-fraction"
+    },
+    {
+     "if": "the object also hung from a scale, completely submerged, and its density were wanted",
+     "then_fits": "c-weighing-in-liquid"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "buoyant force on 500 cm^3 submerged in water",
+     "inputs": {
+      "rho": 1000,
+      "V": 0.0005,
+      "g": 9.8
+     },
+     "expression": "rho*V*g",
+     "expected": 4.9,
+     "unit": "N",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Build it from pressure rising with depth."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: the buoyant force equals the weight of what?"
+    },
+    {
+     "use": "practice question",
+     "note": "Needed in q-metal-in-oil and q-block-new-liquid."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "The force comes from the pressure difference between top and bottom, and does not grow with depth.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (checkpoint)', FluidMechanics.tex line 266",
+     "quote": "the force of buoyancy comes from the difference in pressure above and below the object, which does not increase with depth",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The depth statement is about a fully submerged object.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (checkpoint)', FluidMechanics.tex line 264",
+     "quote": "Does the force of buoyancy on a fully submerged object increase with the depth at which the object is submerged",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The buoyant force equals the weight of the fluid displaced.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 261",
+     "quote": "the force of buoyancy is equal to the weight of the displaced fluid",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The relation is stated for a fluid of any density rho, not only water. The equation follows this sentence.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 257",
+     "quote": "if an object displaces a volume, $V$, of a fluid with density $\\rho$, when immersed in the fluid, that object will experience an upwards force of buoyancy, $\\vec F_B$, with magnitude:",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "F = rho V g.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 259",
+     "quote": "\\Aboxed{F_B = \\rho V g}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "rho is the fluid's density and V is the submerged volume.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Summary', FluidMechanics.tex line 628",
+     "quote": "where, $\\rho$, is the density of the fluid and, $V$, is the volume of the fluid displaced by the object (i.e. the volume of the part of the object that is immersed in the fluid)",
+     "quote_kind": "verbatim, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "c-floating-fraction",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Buoyancy, Archimedes' Principle",
+   "type": "relationship",
+   "title": "How deep a floating object sits",
+   "explanation": "A floating object at rest is balanced: the buoyant force equals its weight. It settles until it has displaced its own weight of liquid. The denser the object is compared with the liquid, the more of it must be under the surface to do this. The fraction of its volume below the surface equals the object's density divided by the liquid's density. If that ratio is above 1, the object cannot displace enough liquid even when fully under, and it sinks.",
+   "conditions": [
+    "Object at rest. Its weight and the buoyant force are the only forces on it.",
+    "The object's density means its total mass divided by its total volume."
+   ],
+   "common_mistake": "Reading the density ratio as the part that shows above the surface. An object with 0.90 times the liquid's density has 90% of its volume below the surface and 10% above.",
+   "links": {
+    "needs": [
+     "c-density",
+     "c-buoyancy"
+    ],
+    "part_of": [
+     "topic: fluids at rest"
+    ],
+    "confused_with": [
+     "c-buoyancy",
+     "c-weighing-in-liquid"
+    ]
+   },
+   "shared_features": {
+    "group": "objects-in-fluids",
+    "group_members": [
+     "c-buoyancy",
+     "c-floating-fraction",
+     "c-weighing-in-liquid"
+    ],
+    "features": {
+     "object_density_compared_with_fluid": "lower",
+     "part_of_object_submerged": "a fraction equal to the density ratio",
+     "other_support": "none",
+     "buoyant_force_compared_with_weight": "equal",
+     "what_it_gives": "the submerged fraction"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "the object were denser than the liquid and hung from a scale, completely submerged",
+     "then_fits": "c-weighing-in-liquid"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "percent below the surface at 0.90 times the liquid's density",
+     "inputs": {
+      "ratio": 0.9
+     },
+     "expression": "100*ratio",
+     "expected": 90,
+     "unit": "%",
+     "tolerance": 0.001
+    },
+    {
+     "what": "percent above the surface",
+     "inputs": {
+      "ratio": 0.9
+     },
+     "expression": "100*(1-ratio)",
+     "expected": 10,
+     "unit": "%",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Follows directly from setting buoyant force equal to weight."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: what ratio gives the submerged fraction?"
+    },
+    {
+     "use": "practice question",
+     "note": "Tested in q-block-new-liquid."
+    },
+    {
+     "use": "feed",
+     "note": "Hook: a floating object has displaced exactly its own weight of liquid."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Weight and buoyant force are the only forces, and they balance.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 296",
+     "quote": "The only forces acting on the object are its weight and the force of buoyancy. We want to know when the net force will be zero.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Weight equals buoyant force.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 298",
+     "quote": "F_g&=F_B",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "The buoyant force equals the weight of the fluid displaced.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 261",
+     "quote": "the force of buoyancy is equal to the weight of the displaced fluid",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Object density / water density = volume of water displaced / object volume (O = object, W = water).",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 304",
+     "quote": "\\frac{\\rho_O}{\\rho_W}=\\frac{V_W}{V_0}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Meaning of the subscripts in the density ratio.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 302",
+     "quote": "where $O$ refers to the object and $W$ refers to the water",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Worked case: half the density of water, half submerged.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 308",
+     "quote": "Now consider a cube whose density is half that of water. We find that $\\rho_0/\\rho_W=0.5$, so we must have $V_W/V_0=0.5$. In order for the cube to float, only half of it needs to be submerged.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "A denser object cannot displace enough and sinks.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 310",
+     "quote": "what about a cube whose density is 1.5 times the density of water? In this case, one and a half cubes worth of water would have to be displaced in order for the cube to float. Even when the entire cube is submerged, not enough volume has been displaced in order for it to float, so the cube will sink.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Density is mass divided by volume.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (example)', FluidMechanics.tex line 290",
+     "quote": "\\rho = \\frac{M}{V}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "c-weighing-in-liquid",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Buoyancy, Archimedes' Principle",
+   "type": "experiment",
+   "title": "Finding density by weighing in air and in a liquid",
+   "explanation": "Hang an object from a spring scale and read its weight in air. Then lower it completely into a liquid of known density and read the scale again. The reading drops because the liquid now supports part of the weight. The size of the drop is the buoyant force, which is the weight of an equal volume of the liquid. Comparing the object's weight with the weight of that much liquid gives a ratio of densities: object density / liquid density = weight in air / (weight in air - weight in liquid). You never have to measure the volume.",
+   "conditions": [
+    "The object hangs from the scale and is completely submerged.",
+    "Simplification: the reading in air is taken as the true weight."
+   ],
+   "common_mistake": "Dividing the weight in air by the reading in the liquid. The divisor should be the drop in the reading, because the drop is the weight of the displaced liquid.",
+   "links": {
+    "needs": [
+     "c-density",
+     "c-buoyancy"
+    ],
+    "part_of": [
+     "topic: fluids at rest"
+    ],
+    "confused_with": [
+     "c-floating-fraction"
+    ]
+   },
+   "shared_features": {
+    "group": "objects-in-fluids",
+    "group_members": [
+     "c-buoyancy",
+     "c-floating-fraction",
+     "c-weighing-in-liquid"
+    ],
+    "features": {
+     "object_density_compared_with_fluid": "higher",
+     "part_of_object_submerged": "all",
+     "other_support": "the scale",
+     "buoyant_force_compared_with_weight": "less",
+     "what_it_gives": "the object's density"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "the object were less dense than the liquid and floated at rest without the scale",
+     "then_fits": "c-floating-fraction"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "density ratio for 5.4 N in air and 3.4 N in water",
+     "inputs": {
+      "Wa": 5.4,
+      "Wl": 3.4
+     },
+     "expression": "Wa/(Wa-Wl)",
+     "expected": 2.7,
+     "unit": "ratio",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Shows Archimedes' principle being used as a measurement."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: what does the drop in the scale reading equal?"
+    },
+    {
+     "use": "practice question",
+     "note": "Tested in q-metal-in-oil."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "The setup: a spring scale, in air and then completely submerged.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (example)', FluidMechanics.tex line 277",
+     "quote": "You measure the weight of an object by suspending it with a spring scale. When you measure the weight of the object in air, you find that it has a weight $W_{a}$. When you measure the weight of the object when it is completely submerged in water, you find that it has a weight $W_w$.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The submerged reading is the weight in air minus the buoyant force.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (example)', FluidMechanics.tex line 283",
+     "quote": "When the object is submerged in water, the measured weight will be the actual weight of the object (as measured in air) minus the magnitude of the force of buoyancy exerted by the water",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The buoyant force equals the weight of the fluid displaced.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 261",
+     "quote": "the force of buoyancy is equal to the weight of the displaced fluid",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Object density = liquid density x weight in air / (weight in air - weight in liquid). The source's liquid is water.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (example)', FluidMechanics.tex line 290",
+     "quote": "\\rho = \\frac{M}{V}=\\frac{W_a\\rho_w g}{g (W_a -W_w)}=\\rho_w\\frac{W_a}{W_a -W_w}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "The method gives volume, and so density, from two weighings.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (example)', FluidMechanics.tex line 292",
+     "quote": "we were able to determine the volume, and thus the density of the object, by comparing measurements of its weight in air and in water",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Why the object here is denser than the liquid: a less dense one floats partly submerged.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 312",
+     "quote": "An object with a density less than water will float with some fraction of the object being submerged.",
+     "quote_kind": "verbatim, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "c-continuity",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Continuity equation (A v = constant)",
+   "type": "relationship",
+   "title": "Continuity: narrower means faster",
+   "explanation": "Liquid flowing steadily through a full pipe has nowhere to pile up and nowhere to escape. The volume that enters each second must also leave each second. That volume per second is the flow rate, Q = A v, where A is the cross-sectional area and v is the speed. Q is the same all along the pipe, so where the area shrinks, the speed must rise. Half the area means twice the speed.",
+   "conditions": [
+    "Incompressible fluid.",
+    "One pipe with steady flow, no branches and no leaks.",
+    "Simplification: a single speed is used for each whole cross-section."
+   ],
+   "common_mistake": "Using diameter in place of area. Halving the diameter of a round pipe cuts the area to one quarter, so the speed becomes 4 times as great, not 2 times.",
+   "links": {
+    "needs": [],
+    "part_of": [
+     "topic: fluids in motion"
+    ],
+    "confused_with": [
+     "c-poiseuille",
+     "c-bernoulli"
+    ]
+   },
+   "shared_features": {
+    "group": "fluid-relations",
+    "group_members": [
+     "c-hydrostatic-pressure",
+     "c-continuity",
+     "c-bernoulli",
+     "c-poiseuille"
+    ],
+    "features": {
+     "fluid_is_flowing": "yes",
+     "viscosity": "not involved",
+     "compares": "two cross-sections of one pipe",
+     "pressure_differs_because_of": "not addressed: the equation has no pressure in it",
+     "equation": "A1 v1 = A2 v2"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "you wanted the pressure at two level cross-sections with different speeds, and viscosity were negligible",
+     "then_fits": "c-bernoulli"
+    },
+    {
+     "if": "you compared the flow rates of a viscous liquid through separate tubes of different radius, at the same pressure difference",
+     "then_fits": "c-poiseuille"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "speed ratio when the area halves",
+     "inputs": {
+      "A1": 1,
+      "A2": 0.5
+     },
+     "expression": "A1/A2",
+     "expected": 2,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "area ratio when the diameter halves",
+     "inputs": {
+      "d_ratio": 0.5
+     },
+     "expression": "d_ratio**2",
+     "expected": 0.25,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "speed ratio when the diameter halves",
+     "inputs": {
+      "d_ratio": 0.5
+     },
+     "expression": "1/d_ratio**2",
+     "expected": 4,
+     "unit": "ratio",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Start from volume in equals volume out."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: what stays the same along a pipe that narrows?"
+    },
+    {
+     "use": "practice question",
+     "note": "Needed as the first step of q-narrowing-pipe."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "What enters the pipe must leave it.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Continuity of flow', FluidMechanics.tex line 326",
+     "quote": "The \\textbf{equation of continuity} is based on the premise that the fluid that enters the pipe must exit the pipe, as there is nowhere else for the fluid to go.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Q = A v.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Continuity of flow', FluidMechanics.tex line 360",
+     "quote": "Q=Av",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Q is the volume passing a cross-section per unit time, and is constant for an incompressible fluid.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Continuity of flow', FluidMechanics.tex line 362",
+     "quote": "$Q$ has the dimension of volume per time, and corresponds to the volume of fluid passing through the cross section $A$ per unit time. For an incompressible fluid, the equation of continuity is thus equivalent to stating that the volumetric flow, $Q$, of the fluid is a constant.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Area times speed is the same at both places for an incompressible fluid.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Continuity of flow', FluidMechanics.tex line 356",
+     "quote": "\\Aboxed{A_1 v_1 &= A_2 v_2}\\quad\\text{(Incompressible fluid)}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Smaller area, higher speed.",
+     "source_id": "nasa-glenn-bga-fluids",
+     "location": "Venturi Theory page, section 'Venturi Theory', sentence after the mass flow equation",
+     "quote": "For a constant density, decreasing the area increases the velocity.",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Area of a round pipe goes with the square of its diameter.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Continuity of flow (example)', FluidMechanics.tex line 379",
+     "quote": "Q &= Av=\\pi \\left(\\frac{D}{2}\\right)^2v",
+     "quote_kind": "verbatim equation, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "c-bernoulli",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Bernoulli's equation",
+   "type": "equation",
+   "title": "Bernoulli's equation: faster means lower pressure",
+   "explanation": "Follow a liquid along a level pipe as it speeds up. To speed up, it needs a net forward push, so the pressure behind it must be greater than the pressure ahead. The faster region is therefore the lower-pressure region. Bernoulli's equation puts numbers on this: P + (1/2) rho v^2 has the same value at both places. It is conservation of energy written for a fluid. If the height y also changes, a third term, rho g y, joins the sum.",
+   "conditions": [
+    "Steady, laminar flow of an incompressible fluid with negligible viscosity.",
+    "Compares two points along the same flow path.",
+    "The short rule 'faster means lower pressure' is for points at the same height."
+   ],
+   "common_mistake": "Picturing the liquid as squashed in a narrow section, and so at higher pressure there. In a level pipe with negligible viscosity, the liquid moves faster in the narrow section, so its pressure is lower.",
+   "links": {
+    "needs": [
+     "c-density",
+     "c-continuity"
+    ],
+    "part_of": [
+     "topic: fluids in motion"
+    ],
+    "confused_with": [
+     "c-poiseuille",
+     "c-hydrostatic-pressure"
+    ]
+   },
+   "shared_features": {
+    "group": "fluid-relations",
+    "group_members": [
+     "c-hydrostatic-pressure",
+     "c-continuity",
+     "c-bernoulli",
+     "c-poiseuille"
+    ],
+    "features": {
+     "fluid_is_flowing": "yes",
+     "viscosity": "neglected",
+     "compares": "two points along one flow path",
+     "pressure_differs_because_of": "a change in speed, and a change in height if there is one",
+     "equation": "P + (1/2) rho v^2 + rho g y = constant"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "the fluid were not moving",
+     "then_fits": "c-hydrostatic-pressure"
+    },
+    {
+     "if": "viscosity mattered and the tube were level and uniform, so the speed did not change along it",
+     "then_fits": "c-poiseuille"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "pressure drop when water speeds up from 1.0 to 3.0 m/s in a level pipe",
+     "inputs": {
+      "rho": 1000,
+      "v1": 1.0,
+      "v2": 3.0
+     },
+     "expression": "0.5*rho*(v2**2-v1**2)",
+     "expected": 4000,
+     "unit": "Pa",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Explain the net forward push before showing the equation."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: in level flow with negligible viscosity, is pressure higher or lower where the fluid is faster?"
+    },
+    {
+     "use": "practice question",
+     "note": "Tested in q-narrowing-pipe."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "At constant height, pressure is lower where the fluid moves faster.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 450",
+     "quote": "If a fluid is flowing at constant height such that $v_2 > v_1$ (as in Figure \\ref{fig:fluidmechanics:continuous}), then $P_2<P_1$; that is, the \\textbf{pressure in the fluid is lower if the fluid is flowing faster}.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Fluid speeds up toward lower pressure.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 450",
+     "quote": "The fluid will accelerate in the direction where pressure decreases, thus it will be moving faster when it is in a region of low pressure.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "At constant height, pressure plus half density times speed squared is the same at both places.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 448",
+     "quote": "P_1 +\\frac{1}{2}\\rho v_1^2 = P_2 + \\frac{1}{2}\\rho v_2^2",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Full form, with the height term.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 439",
+     "quote": "\\Aboxed{P +\\frac{1}{2}\\rho v^2+ \\rho g y=\\text{constant}}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "It expresses conservation of energy.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 441",
+     "quote": "This statement is what we call Bernoulli's Equation, and is equivalent to conservation of energy for the fluid.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Requires laminar flow, an incompressible fluid and no friction.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 386",
+     "quote": "We will restrict ourselves to discussing the \\textbf{laminar} flow of an \\textbf{incompressible} fluid with no friction.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Steady, inviscid, incompressible flow.",
+     "source_id": "nasa-glenn-bga-fluids",
+     "location": "Bernoulli's Equation page, section 'In the 1700s', sentence after the first equation",
+     "quote": "the restrictions for this form are that the flow is inviscid, incompressible, steady, without heat addition, and with negligible change in height",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Holds along one flow path (streamline).",
+     "source_id": "nasa-glenn-bga-fluids",
+     "location": "Bernoulli's Equation page, section 'Common Assumptions'",
+     "quote": "an assumption was also introduced that restricts this equation to be true only along a single streamline",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "With no flow it reduces to the pressure-depth relation.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 441",
+     "quote": "If the fluid is not flowing ($v_1=v_2=0$), then this is equivalent to the statement of hydrostatic equilibrium",
+     "quote_kind": "verbatim, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "c-poiseuille",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Viscosity: Poiseuille Flow",
+   "type": "equation",
+   "title": "Poiseuille flow: why tube radius matters so much",
+   "explanation": "Real liquids have viscosity, a friction between layers of the liquid sliding past each other. Keeping a viscous liquid moving through a level tube therefore takes a pressure difference between the ends. For a given pressure difference, flow is smaller when the tube resists more. Resistance rises with viscosity (eta) and with tube length (L), and falls with the fourth power of the radius (r): Q = pi r^4 (pressure difference) / (8 eta L), where Q is the volume flowing per second. With everything else the same, a tube of twice the radius carries 2^4 = 16 times the flow.",
+   "conditions": [
+    "Laminar flow of an incompressible liquid through a level, uniform, round tube.",
+    "The viscosity is constant (a Newtonian fluid). Blood is not Newtonian, so for blood this is an approximation."
+   ],
+   "common_mistake": "Scaling flow with the tube's area, which would give 4 times the flow for twice the radius. A wider tube has more area and also lets the liquid move faster, so the flow rises 16 times at the same pressure difference.",
+   "links": {
+    "needs": [],
+    "part_of": [
+     "topic: fluids in motion"
+    ],
+    "confused_with": [
+     "c-continuity",
+     "c-bernoulli"
+    ]
+   },
+   "shared_features": {
+    "group": "fluid-relations",
+    "group_members": [
+     "c-hydrostatic-pressure",
+     "c-continuity",
+     "c-bernoulli",
+     "c-poiseuille"
+    ],
+    "features": {
+     "fluid_is_flowing": "yes",
+     "viscosity": "included",
+     "compares": "the two ends of a uniform tube",
+     "pressure_differs_because_of": "viscous friction in the flowing liquid",
+     "equation": "Q = pi r^4 (pressure difference) / (8 eta L)"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "viscosity were negligible and the pressure difference came from a change in speed",
+     "then_fits": "c-bernoulli"
+    },
+    {
+     "if": "you wanted the change in speed along one pipe that narrows, with the same flow rate throughout",
+     "then_fits": "c-continuity"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "flow ratio when only the radius doubles",
+     "inputs": {
+      "r_ratio": 2
+     },
+     "expression": "r_ratio**4",
+     "expected": 16,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "area ratio when the radius doubles",
+     "inputs": {
+      "r_ratio": 2
+     },
+     "expression": "r_ratio**2",
+     "expected": 4,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "speed ratio (flow ratio / area ratio) when only the radius doubles",
+     "inputs": {
+      "r_ratio": 2
+     },
+     "expression": "r_ratio**4/r_ratio**2",
+     "expected": 4,
+     "unit": "ratio",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Contrast with Bernoulli: here friction, not a change in speed, uses up the pressure."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: flow depends on which power of the radius?"
+    },
+    {
+     "use": "practice question",
+     "note": "Tested in q-two-tubes."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Viscosity is internal friction.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Viscosity', FluidMechanics.tex line 519",
+     "quote": "In reality, the particles moving in  a fluid exert internal friction on each other called ``viscosity''. This can be modelled as the friction between different layers of fluid in a laminar flow.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "A viscous fluid needs a pressure difference to flow through a level pipe.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Summary', FluidMechanics.tex line 646",
+     "quote": "Because of viscosity, a fluid cannot flow in a horizontal pipe unless there is a difference in pressure across the pipe.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "More resistance means less flow at a given pressure difference.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 548",
+     "quote": "for a given pressure difference, as one increases the resistance of the pipe, one decreases the flow rate through that pipe",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Resistance = 8 x viscosity x length / (pi r^4).",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 556",
+     "quote": "R = \\frac{8\\eta L}{\\pi r^4}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Flow rate = pi r^4 (pressure difference) / (8 x viscosity x length).",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 562",
+     "quote": "\\Aboxed{Q =  \\frac{\\pi r^4}{8\\eta L}\\Delta P}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Doubling the radius multiplies flow by 16.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 558",
+     "quote": "a pipe that is twice as wide will have a volume flow that is $2^4=16$ times larger because of the reduced resistance",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Speed = flow rate / area, used for the claim that liquid moves faster in the wider tube.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Continuity of flow', FluidMechanics.tex line 360",
+     "quote": "Q=Av",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Applies to laminar flow through a uniform horizontal cylindrical pipe.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 554",
+     "quote": "Poiseuille first developed a model for the \\textbf{laminar flow of a liquid through a uniform horizontal cylindrical pipe} of length, $L$, with a circular cross-section with radius $r$.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Assumes an incompressible, Newtonian fluid in laminar flow.",
+     "source_id": "alexy-2022-blood-properties",
+     "location": "section 'The Hemodynamic Impact of Hemorheological Parameters', second paragraph",
+     "quote": "with the following assumptions of the fluid: 1) it is non-compressible; 2) it shows Newtonian behavior, and 3) it maintains a laminar flow without acceleration",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "What Newtonian means: viscosity does not depend on shear rate.",
+     "source_id": "alexy-2022-blood-properties",
+     "location": "paragraph starting 'Plasma is a Newtonian fluid'",
+     "quote": "Plasma is a Newtonian fluid whereby its viscosity is independent of the shear rate it is exposed to.",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Blood is not Newtonian.",
+     "source_id": "alexy-2022-blood-properties",
+     "location": "section 'The Hemodynamic Impact of Hemorheological Parameters', third paragraph",
+     "quote": "It is important to emphasize the assumption that the fluid is Newtonian, which is not the case for blood.",
+     "quote_kind": "verbatim"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-narrowing-pipe",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Bernoulli's equation",
+   "type": "equation",
+   "level": "application",
+   "tests": [
+    "c-bernoulli",
+    "c-continuity"
+   ],
+   "stem": "Water (density 1000 kg/m^3) flows steadily through a level pipe that narrows from a cross-sectional area of 4.0 cm^2 to 2.0 cm^2. In the wide section, the water moves at 2.0 m/s and its pressure is 150 kPa. Treat the flow as smooth, with negligible viscosity. What is the water pressure in the narrow section?",
+   "options": [
+    {
+     "key": "A",
+     "text": "144 kPa",
+     "correct": true,
+     "reason": "Half the area means twice the speed, 4.0 m/s. The pressure falls by (1/2)(1000)(4.0^2 - 2.0^2) = 6000 Pa, or 6 kPa."
+    },
+    {
+     "key": "B",
+     "text": "148 kPa",
+     "correct": false,
+     "reason": "This squares the change in speed, (4.0 - 2.0)^2 = 4. The equation needs the change in the squared speeds, 4.0^2 - 2.0^2 = 12.",
+     "misunderstanding": "Treats v2^2 - v1^2 as if it were (v2 - v1)^2.",
+     "would_be_correct_if": "the narrow section had an area of about 2.8 cm^2."
+    },
+    {
+     "key": "C",
+     "text": "150 kPa",
+     "correct": false,
+     "reason": "The flow rate is the same in both sections, but the pressure is not. The water speeds up, so its pressure falls.",
+     "misunderstanding": "Assumes that a constant flow rate means a constant pressure.",
+     "would_be_correct_if": "the pipe did not narrow."
+    },
+    {
+     "key": "D",
+     "text": "156 kPa",
+     "correct": false,
+     "reason": "The size of the change is right but the direction is wrong. Pressure is lower where the water moves faster.",
+     "misunderstanding": "Pictures the water as squashed in the narrow section, and so at higher pressure.",
+     "would_be_correct_if": "150 kPa were the pressure in the narrow section, and the question asked for the pressure in the wide section."
+    }
+   ],
+   "answer": "A",
+   "explanation": "Take it in two steps. Continuity gives the new speed: half the area, so 4.0 m/s. Bernoulli's equation for a level pipe then gives the pressure. The water gains speed, so pressure must drop, by (1/2) rho (v2^2 - v1^2) = 6 kPa. That leaves 144 kPa.",
+   "conditions": [
+    "Water is treated as incompressible."
+   ],
+   "common_mistake": "Expecting higher pressure in the narrow section.",
+   "links": {
+    "needs": [
+     "c-bernoulli",
+     "c-continuity"
+    ],
+    "part_of": [
+     "topic: fluids in motion"
+    ],
+    "confused_with": [
+     "c-poiseuille"
+    ]
+   },
+   "shared_features": {
+    "group": "fluid-relations",
+    "features": {
+     "key_feature": "viscosity (neglected here, so Bernoulli's equation applies)"
+    }
+   },
+   "calculations": [
+    {
+     "what": "speed in the narrow section",
+     "inputs": {
+      "A1": 4.0,
+      "v1": 2.0,
+      "A2": 2.0
+     },
+     "expression": "A1*v1/A2",
+     "expected": 4.0,
+     "unit": "m/s",
+     "tolerance": 0.001
+    },
+    {
+     "what": "pressure drop",
+     "inputs": {
+      "rho": 1000,
+      "v1": 2.0,
+      "v2": 4.0
+     },
+     "expression": "0.5*rho*(v2**2-v1**2)",
+     "expected": 6000,
+     "unit": "Pa",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option A",
+     "inputs": {
+      "P1": 150,
+      "rho": 1000,
+      "v1": 2.0,
+      "v2": 4.0
+     },
+     "expression": "P1-0.5*rho*(v2**2-v1**2)/1000",
+     "expected": 144,
+     "unit": "kPa",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B",
+     "inputs": {
+      "P1": 150,
+      "rho": 1000,
+      "v1": 2.0,
+      "v2": 4.0
+     },
+     "expression": "P1-0.5*rho*(v2-v1)**2/1000",
+     "expected": 148,
+     "unit": "kPa",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B check: narrow area 2.8 cm^2",
+     "inputs": {
+      "P1": 150,
+      "rho": 1000,
+      "v1": 2.0,
+      "A1": 4.0,
+      "A2": 2.8
+     },
+     "expression": "P1-0.5*rho*((A1*v1/A2)**2-v1**2)/1000",
+     "expected": 148,
+     "unit": "kPa",
+     "tolerance": 0.5
+    },
+    {
+     "what": "option C check: no narrowing",
+     "inputs": {
+      "P1": 150,
+      "rho": 1000,
+      "v1": 2.0,
+      "A1": 4.0,
+      "A2": 4.0
+     },
+     "expression": "P1-0.5*rho*((A1*v1/A2)**2-v1**2)/1000",
+     "expected": 150,
+     "unit": "kPa",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D, and its check: wide-section pressure if the narrow section is at 150 kPa",
+     "inputs": {
+      "P2": 150,
+      "rho": 1000,
+      "v1": 2.0,
+      "v2": 4.0
+     },
+     "expression": "P2+0.5*rho*(v2**2-v1**2)/1000",
+     "expected": 156,
+     "unit": "kPa",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "practice question",
+     "note": "Stand-alone question."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Area times speed is the same at both places for an incompressible fluid.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Continuity of flow', FluidMechanics.tex line 356",
+     "quote": "\\Aboxed{A_1 v_1 &= A_2 v_2}\\quad\\text{(Incompressible fluid)}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "At constant height, pressure plus half density times speed squared is the same at both places.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 448",
+     "quote": "P_1 +\\frac{1}{2}\\rho v_1^2 = P_2 + \\frac{1}{2}\\rho v_2^2",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "At constant height, pressure is lower where the fluid moves faster.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 450",
+     "quote": "If a fluid is flowing at constant height such that $v_2 > v_1$ (as in Figure \\ref{fig:fluidmechanics:continuous}), then $P_2<P_1$; that is, the \\textbf{pressure in the fluid is lower if the fluid is flowing faster}.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Requires laminar flow, an incompressible fluid and no friction.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Bernoulli's Principle', FluidMechanics.tex line 386",
+     "quote": "We will restrict ourselves to discussing the \\textbf{laminar} flow of an \\textbf{incompressible} fluid with no friction.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The volume flow rate is the same in both sections.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Continuity of flow', FluidMechanics.tex line 362",
+     "quote": "For an incompressible fluid, the equation of continuity is thus equivalent to stating that the volumetric flow, $Q$, of the fluid is a constant.",
+     "quote_kind": "verbatim, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "q-block-new-liquid",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Buoyancy, Archimedes' Principle",
+   "type": "relationship",
+   "level": "application",
+   "tests": [
+    "c-floating-fraction"
+   ],
+   "stem": "A plastic block floats at rest in water (density 1000 kg/m^3) with 70% of its volume below the surface. The same block is then floated at rest in a liquid of density 1250 kg/m^3. What percentage of the block's volume is below the surface of the second liquid?",
+   "options": [
+    {
+     "key": "A",
+     "text": "44%",
+     "correct": false,
+     "reason": "This is the percentage above the surface of the second liquid: 100% - 56%.",
+     "misunderstanding": "Takes the density ratio to be the part that shows above the surface.",
+     "would_be_correct_if": "the question asked for the percentage above the surface."
+    },
+    {
+     "key": "B",
+     "text": "56%",
+     "correct": true,
+     "reason": "The block's density is 0.70 x 1000 = 700 kg/m^3. In the second liquid the submerged fraction is 700/1250 = 0.56."
+    },
+    {
+     "key": "C",
+     "text": "70%",
+     "correct": false,
+     "reason": "The submerged fraction depends on the liquid as well as the block. A denser liquid supports the block with less volume displaced.",
+     "misunderstanding": "Treats the submerged fraction as a fixed property of the block.",
+     "would_be_correct_if": "the second liquid had the same density as water."
+    },
+    {
+     "key": "D",
+     "text": "88%",
+     "correct": false,
+     "reason": "This multiplies 70% by 1250/1000 instead of dividing. A denser liquid makes the block float higher, not lower.",
+     "misunderstanding": "Expects a denser liquid to need more displaced volume.",
+     "would_be_correct_if": "the density of the second liquid were 800 kg/m^3."
+    }
+   ],
+   "answer": "B",
+   "explanation": "The block's weight does not change, so in both liquids it must displace the same weight of liquid. Each cubic centimeter of the denser liquid weighs more, so less volume has to be displaced. The submerged fraction falls from 0.70 to 0.70 x 1000/1250 = 0.56.",
+   "conditions": [
+    "The block's weight and the buoyant force of the liquid are the only forces on the block.",
+    "Percentages are rounded to the nearest whole number."
+   ],
+   "common_mistake": "Thinking a block always floats with the same fraction submerged.",
+   "links": {
+    "needs": [
+     "c-floating-fraction",
+     "c-buoyancy",
+     "c-density"
+    ],
+    "part_of": [
+     "topic: fluids at rest"
+    ],
+    "confused_with": [
+     "c-weighing-in-liquid"
+    ]
+   },
+   "shared_features": {
+    "group": "objects-in-fluids",
+    "features": {
+     "key_feature": "buoyant_force_compared_with_weight (equal, because the block floats at rest)"
+    }
+   },
+   "calculations": [
+    {
+     "what": "block density",
+     "inputs": {
+      "f": 0.7,
+      "rho_w": 1000
+     },
+     "expression": "f*rho_w",
+     "expected": 700,
+     "unit": "kg/m^3",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B",
+     "inputs": {
+      "rho_b": 700,
+      "rho_2": 1250
+     },
+     "expression": "100*rho_b/rho_2",
+     "expected": 56,
+     "unit": "%",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option A, and its check: percentage above the surface",
+     "inputs": {
+      "rho_b": 700,
+      "rho_2": 1250
+     },
+     "expression": "100*(1-rho_b/rho_2)",
+     "expected": 44,
+     "unit": "%",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option C check: second liquid like water",
+     "inputs": {
+      "rho_b": 700,
+      "rho_2": 1000
+     },
+     "expression": "100*rho_b/rho_2",
+     "expected": 70,
+     "unit": "%",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D",
+     "inputs": {
+      "f": 0.7,
+      "rho_2": 1250,
+      "rho_w": 1000
+     },
+     "expression": "100*f*rho_2/rho_w",
+     "expected": 88,
+     "unit": "%",
+     "tolerance": 0.51
+    },
+    {
+     "what": "option D check: second liquid at 800 kg/m^3",
+     "inputs": {
+      "rho_b": 700,
+      "rho_2": 800
+     },
+     "expression": "100*rho_b/rho_2",
+     "expected": 88,
+     "unit": "%",
+     "tolerance": 0.51
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "practice question",
+     "note": "Stand-alone question."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Object density / water density = volume of water displaced / object volume (O = object, W = water).",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 304",
+     "quote": "\\frac{\\rho_O}{\\rho_W}=\\frac{V_W}{V_0}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Meaning of the subscripts in the density ratio.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 302",
+     "quote": "where $O$ refers to the object and $W$ refers to the water",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The buoyant force equals the weight of the fluid displaced.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 261",
+     "quote": "the force of buoyancy is equal to the weight of the displaced fluid",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "At rest, weight and buoyant force balance and are the only forces.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (Olivia's comment)', FluidMechanics.tex line 296",
+     "quote": "The only forces acting on the object are its weight and the force of buoyancy. We want to know when the net force will be zero.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The relation is stated for a fluid of any density rho, not only water. The equation follows this sentence.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 257",
+     "quote": "if an object displaces a volume, $V$, of a fluid with density $\\rho$, when immersed in the fluid, that object will experience an upwards force of buoyancy, $\\vec F_B$, with magnitude:",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Buoyant force = fluid density x displaced volume x g.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 259",
+     "quote": "\\Aboxed{F_B = \\rho V g}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "q-metal-in-oil",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Buoyancy, Archimedes' Principle",
+   "type": "experiment",
+   "level": "application",
+   "tests": [
+    "c-weighing-in-liquid"
+   ],
+   "stem": "A solid sample hangs from a spring scale. The scale reads 6.0 N when the sample is in air and 4.0 N when the sample is completely submerged in oil of density 800 kg/m^3. What is the density of the sample?",
+   "options": [
+    {
+     "key": "A",
+     "text": "1200 kg/m^3",
+     "correct": false,
+     "reason": "This multiplies the oil's density by 6.0/4.0. The divisor should be the drop in the reading, 2.0 N, not the reading in oil.",
+     "misunderstanding": "Takes the reading in the oil to be the weight of the displaced oil.",
+     "would_be_correct_if": "the reading in the oil had been 2.0 N."
+    },
+    {
+     "key": "B",
+     "text": "1600 kg/m^3",
+     "correct": false,
+     "reason": "This multiplies the oil's density by 4.0/2.0. The sample's full weight, 6.0 N, belongs on top, not the reading in oil.",
+     "misunderstanding": "Uses the reduced reading as the sample's weight.",
+     "would_be_correct_if": "the reading in the oil had been 3.0 N."
+    },
+    {
+     "key": "C",
+     "text": "2400 kg/m^3",
+     "correct": true,
+     "reason": "The reading drops by 2.0 N, which is the weight of an equal volume of oil. The sample weighs 6.0/2.0 = 3.0 times as much, so its density is 3.0 x 800 kg/m^3."
+    },
+    {
+     "key": "D",
+     "text": "3000 kg/m^3",
+     "correct": false,
+     "reason": "The ratio of 3.0 is right, but it compares the sample with the oil. This multiplies it by the density of water.",
+     "misunderstanding": "Assumes the comparison is always with water.",
+     "would_be_correct_if": "the liquid had been water (1000 kg/m^3) and the readings had been the same."
+    }
+   ],
+   "answer": "C",
+   "explanation": "The drop from 6.0 N to 4.0 N is the buoyant force, and that equals the weight of the oil displaced. The sample is completely submerged, so the displaced oil has the same volume as the sample. For equal volumes, the ratio of weights is the ratio of densities: 6.0/2.0 = 3.0. The sample is 3.0 times as dense as the oil.",
+   "conditions": [
+    "The reading in air is taken as the true weight."
+   ],
+   "common_mistake": "Comparing the two readings with each other instead of using the drop.",
+   "links": {
+    "needs": [
+     "c-weighing-in-liquid",
+     "c-buoyancy",
+     "c-density"
+    ],
+    "part_of": [
+     "topic: fluids at rest"
+    ],
+    "confused_with": [
+     "c-floating-fraction"
+    ]
+   },
+   "shared_features": {
+    "group": "objects-in-fluids",
+    "features": {
+     "key_feature": "buoyant_force_compared_with_weight (less, because the scale holds up the rest)"
+    }
+   },
+   "calculations": [
+    {
+     "what": "drop in the reading",
+     "inputs": {
+      "Wa": 6.0,
+      "Wl": 4.0
+     },
+     "expression": "Wa-Wl",
+     "expected": 2.0,
+     "unit": "N",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option A",
+     "inputs": {
+      "Wa": 6.0,
+      "Wl": 4.0,
+      "rho": 800
+     },
+     "expression": "rho*Wa/Wl",
+     "expected": 1200,
+     "unit": "kg/m^3",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B",
+     "inputs": {
+      "Wa": 6.0,
+      "Wl": 4.0,
+      "rho": 800
+     },
+     "expression": "rho*Wl/(Wa-Wl)",
+     "expected": 1600,
+     "unit": "kg/m^3",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option C",
+     "inputs": {
+      "Wa": 6.0,
+      "Wl": 4.0,
+      "rho": 800
+     },
+     "expression": "rho*Wa/(Wa-Wl)",
+     "expected": 2400,
+     "unit": "kg/m^3",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D, and its check: same readings in water",
+     "inputs": {
+      "Wa": 6.0,
+      "Wl": 4.0,
+      "rho": 1000
+     },
+     "expression": "rho*Wa/(Wa-Wl)",
+     "expected": 3000,
+     "unit": "kg/m^3",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option A check: 2.0 N in oil",
+     "inputs": {
+      "Wa": 6.0,
+      "Wl": 2.0,
+      "rho": 800
+     },
+     "expression": "rho*Wa/(Wa-Wl)",
+     "expected": 1200,
+     "unit": "kg/m^3",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B check: 3.0 N in oil",
+     "inputs": {
+      "Wa": 6.0,
+      "Wl": 3.0,
+      "rho": 800
+     },
+     "expression": "rho*Wa/(Wa-Wl)",
+     "expected": 1600,
+     "unit": "kg/m^3",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "practice question",
+     "note": "Stand-alone question."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "The submerged reading is the weight in air minus the buoyant force.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (example)', FluidMechanics.tex line 283",
+     "quote": "When the object is submerged in water, the measured weight will be the actual weight of the object (as measured in air) minus the magnitude of the force of buoyancy exerted by the water",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "The buoyant force equals the weight of the fluid displaced.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 261",
+     "quote": "the force of buoyancy is equal to the weight of the displaced fluid",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Object density = liquid density x weight in air / (weight in air - weight in liquid). The source's liquid is water.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy (example)', FluidMechanics.tex line 290",
+     "quote": "\\rho = \\frac{M}{V}=\\frac{W_a\\rho_w g}{g (W_a -W_w)}=\\rho_w\\frac{W_a}{W_a -W_w}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "The relation is stated for a fluid of any density rho, not only water. The equation follows this sentence.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 257",
+     "quote": "if an object displaces a volume, $V$, of a fluid with density $\\rho$, when immersed in the fluid, that object will experience an upwards force of buoyancy, $\\vec F_B$, with magnitude:",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Buoyant force = fluid density x displaced volume x g.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Buoyancy', FluidMechanics.tex line 259",
+     "quote": "\\Aboxed{F_B = \\rho V g}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    }
+   ]
+  },
+  {
+   "id": "q-two-tubes",
+   "aamc_topic": "Content category 4B > Fluids (PHY) > Viscosity: Poiseuille Flow",
+   "type": "equation",
+   "level": "application",
+   "tests": [
+    "c-poiseuille"
+   ],
+   "stem": "The same saline solution flows through two level, round tubes. The pressure difference between the ends is the same for both, and both flows are laminar.\n\n| Tube | Inner radius (mm) | Length (cm) |\n|---|---|---|\n| X | 0.50 | 10 |\n| Y | 1.0 | 5.0 |\n\nHow many times greater is the flow rate through tube Y than through tube X?",
+   "options": [
+    {
+     "key": "A",
+     "text": "4",
+     "correct": false,
+     "reason": "This uses the ratio of the areas, 2^2 = 4, and leaves out the difference in length.",
+     "misunderstanding": "Assumes that flow rate depends only on the tube's area.",
+     "would_be_correct_if": "tube Y were 40 cm long."
+    },
+    {
+     "key": "B",
+     "text": "8",
+     "correct": false,
+     "reason": "This handles the length correctly but scales flow with the area, 2^2 x 2. Flow depends on the fourth power of the radius.",
+     "misunderstanding": "Uses the square of the radius instead of the fourth power.",
+     "would_be_correct_if": "tube Y were 20 cm long."
+    },
+    {
+     "key": "C",
+     "text": "16",
+     "correct": false,
+     "reason": "This is the effect of the radius alone, 2^4 = 16. Tube Y is also half as long, which halves its resistance again.",
+     "misunderstanding": "Assumes that tube length does not affect flow rate.",
+     "would_be_correct_if": "tube Y were 10 cm long."
+    },
+    {
+     "key": "D",
+     "text": "32",
+     "correct": true,
+     "reason": "Twice the radius multiplies the flow by 2^4 = 16. Half the length doubles it again. 16 x 2 = 32."
+    }
+   ],
+   "answer": "D",
+   "explanation": "With the same liquid and the same pressure difference, flow rate goes as r^4 / L. Doubling r gives a factor of 16, and halving L gives a factor of 2. Together the flow is 32 times greater.",
+   "conditions": [
+    "The saline is treated as incompressible, with the same constant viscosity in both tubes."
+   ],
+   "common_mistake": "Scaling flow with the area of the tube instead of the fourth power of its radius.",
+   "links": {
+    "needs": [
+     "c-poiseuille"
+    ],
+    "part_of": [
+     "topic: fluids in motion"
+    ],
+    "confused_with": [
+     "c-continuity"
+    ]
+   },
+   "shared_features": {
+    "group": "fluid-relations",
+    "features": {
+     "key_feature": "compares (separate tubes at the same pressure difference, not two sections of one pipe)"
+    }
+   },
+   "calculations": [
+    {
+     "what": "option A",
+     "inputs": {
+      "rX": 0.5,
+      "rY": 1.0
+     },
+     "expression": "(rY/rX)**2",
+     "expected": 4,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B",
+     "inputs": {
+      "rX": 0.5,
+      "rY": 1.0,
+      "LX": 10,
+      "LY": 5
+     },
+     "expression": "(rY/rX)**2*(LX/LY)",
+     "expected": 8,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option C",
+     "inputs": {
+      "rX": 0.5,
+      "rY": 1.0
+     },
+     "expression": "(rY/rX)**4",
+     "expected": 16,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D",
+     "inputs": {
+      "rX": 0.5,
+      "rY": 1.0,
+      "LX": 10,
+      "LY": 5
+     },
+     "expression": "(rY/rX)**4*(LX/LY)",
+     "expected": 32,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option A check: Y is 40 cm long",
+     "inputs": {
+      "rX": 0.5,
+      "rY": 1.0,
+      "LX": 10,
+      "LY": 40
+     },
+     "expression": "(rY/rX)**4*(LX/LY)",
+     "expected": 4,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B check: Y is 20 cm long",
+     "inputs": {
+      "rX": 0.5,
+      "rY": 1.0,
+      "LX": 10,
+      "LY": 20
+     },
+     "expression": "(rY/rX)**4*(LX/LY)",
+     "expected": 8,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option C check: Y is 10 cm long",
+     "inputs": {
+      "rX": 0.5,
+      "rY": 1.0,
+      "LX": 10,
+      "LY": 10
+     },
+     "expression": "(rY/rX)**4*(LX/LY)",
+     "expected": 16,
+     "unit": "ratio",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "practice question",
+     "note": "Stand-alone question."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Flow rate = pi r^4 (pressure difference) / (8 x viscosity x length).",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 562",
+     "quote": "\\Aboxed{Q =  \\frac{\\pi r^4}{8\\eta L}\\Delta P}",
+     "quote_kind": "verbatim equation, LaTeX source"
+    },
+    {
+     "claim": "Doubling the radius multiplies flow by 16.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 558",
+     "quote": "a pipe that is twice as wide will have a volume flow that is $2^4=16$ times larger because of the reduced resistance",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Applies to laminar flow through a uniform horizontal cylindrical pipe.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 554",
+     "quote": "Poiseuille first developed a model for the \\textbf{laminar flow of a liquid through a uniform horizontal cylindrical pipe} of length, $L$, with a circular cross-section with radius $r$.",
+     "quote_kind": "verbatim, LaTeX source"
+    },
+    {
+     "claim": "Longer pipes and more viscous fluids give more resistance.",
+     "source_id": "martin-building-models-fluids",
+     "location": "section 'Poiseuille flow', FluidMechanics.tex line 558",
+     "quote": "we expect more resistance (more impedance to flow), if the pipe is longer and if the fluid is more viscous",
+     "quote_kind": "verbatim, LaTeX source"
+    }
+   ]
+  }
+ ]
+}
