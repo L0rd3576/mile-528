@@ -99,6 +99,13 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 - Done when: A fourth activity is added in a test without touching content, core or the other activities. A lucky guess returns early in a different activity. Every stage of a flipped question is saved, and quitting midway loses no finished stage. A confident wrong answer comes back first. Every item was read and listed. Screenshots reviewed in all three styles. User finds the items worth doing (may come later).
 - Not included: Mastery formula, weighted mixes, more topics, CARS.
 
+### S8d - Content can grow without breaking tests
+- Read: 5.9, 5.12
+- Build: Runs before S8c. Behavior tests use a small fixture pack made for them, not the shipped content, so a new topic cannot break them. The shipped content keeps only its own checks and `docs/mcat-items.md`. Then bring in the newly approved items: replace `items.json` and `approvals.json` in `content-lab/trials/1` with those in `content-lab/trials/1/next`, delete `next`, and convert.
+- Notes: Converting with these files made seven tests in `study.test.tsx` and `items.test.ts` fail, only because they expect today's exact items. "Which one is it?" was checked (`verdicts-clues.json`): every sentence is right, but only if noncompetitive means equal binding and mixed means unequal, and enzyme carrying inhibitor makes no product. The screen does not say so. State it once where it does not give an answer away, and drop or reword a sentence where it would. Add flashcard wording for the type `relationship`.
+- Done when: Adding an invented second topic to the shipped content in a test run breaks no behavior test. `c-kcat` and `q-turnover-comparison` appear in the reader and in practice. Every new or changed item was read and listed.
+- Not included: The menu and mixer.
+
 ### S8c - Study menu and mixer
 - Read: 5.10
 - Build: A "report a problem" button on every concept, item and question, saved locally with what was shown and listed in Settings, where it can be exported. Menu made from the installed activities, single-style sessions, weighted mix, topic and length choices, saved recipes.

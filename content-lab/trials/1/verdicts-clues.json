@@ -1,0 +1,114 @@
+[
+  {
+    "id": "q-turnover-comparison",
+    "score": 5,
+    "uses": ["practice question"],
+    "reason": "Ratio recalculates to 0.60. Notes B, C and D give 1.0, 1.5 and 3.8, each matching only its option.",
+    "raise": "Already at the top score.",
+    "blind": "A"
+  },
+  {
+    "id": "clue: It cannot bind the free enzyme (E).",
+    "score": 5,
+    "uses": ["recall"],
+    "reason": "True only of uncompetitive. The other three types all bind E.",
+    "raise": "Already at the top score.",
+    "blind": "No blind file for clues. My own answer: uncompetitive"
+  },
+  {
+    "id": "clue: It cannot bind the enzyme-substrate complex (ES).",
+    "score": 5,
+    "uses": ["recall"],
+    "reason": "True only of competitive. The other three types all bind ES.",
+    "raise": "Already at the top score.",
+    "blind": "No blind file for clues. My own answer: competitive"
+  },
+  {
+    "id": "clue: It binds the free enzyme and the enzyme-substrate complex equally tightly.",
+    "score": 4,
+    "uses": ["recall"],
+    "reason": "True only of noncompetitive as defined here, but a choice labelled 'equal binding' would give the answer away.",
+    "raise": "Do not show 'equal binding' in the choice label for this clue, or drop the clue.",
+    "blind": "No blind file for clues. My own answer: noncompetitive"
+  },
+  {
+    "id": "clue: It binds both the free enzyme and the enzyme-substrate complex, but one more tightly than the other.",
+    "score": 4,
+    "uses": ["recall"],
+    "reason": "True only of mixed as defined here, but a choice labelled 'unequal binding' would give the answer away.",
+    "raise": "Do not show 'unequal binding' in the choice label for this clue, or drop the clue.",
+    "blind": "No blind file for clues. My own answer: mixed"
+  },
+  {
+    "id": "clue: The apparent Km stays the same.",
+    "score": 5,
+    "uses": ["recall"],
+    "reason": "True only of noncompetitive. Km rises in competitive, falls in uncompetitive, and always shifts when binding is unequal.",
+    "raise": "Already at the top score. It depends on the choices stating equal and unequal binding.",
+    "blind": "No blind file for clues. My own answer: noncompetitive"
+  },
+  {
+    "id": "clue: The apparent Km can go up or down, depending on which form of the enzyme it prefers.",
+    "score": 5,
+    "uses": ["recall"],
+    "reason": "True only of mixed. Competitive only raises Km, uncompetitive only lowers it, noncompetitive leaves it unchanged.",
+    "raise": "Already at the top score.",
+    "blind": "No blind file for clues. My own answer: mixed"
+  },
+  {
+    "id": "clue: The apparent Vmax stays the same.",
+    "score": 4,
+    "uses": ["recall"],
+    "reason": "True only of competitive. Trivial doubt: assumes inhibitor-bound enzyme makes no product, which the clue does not say.",
+    "raise": "State once, near the clues, that enzyme carrying inhibitor makes no product.",
+    "blind": "No blind file for clues. My own answer: competitive"
+  },
+  {
+    "id": "clue: The apparent Vmax falls by the same factor as the apparent Km.",
+    "score": 5,
+    "uses": ["recall"],
+    "reason": "True only of uncompetitive. In mixed the factors always differ; in noncompetitive Km does not fall.",
+    "raise": "Already at the top score.",
+    "blind": "No blind file for clues. My own answer: uncompetitive"
+  },
+  {
+    "id": "clue: With enough substrate, the rate still approaches the original Vmax.",
+    "score": 4,
+    "uses": ["recall"],
+    "reason": "True only of competitive. Trivial doubt: assumes inhibitor-bound enzyme makes no product, which the clue does not say.",
+    "raise": "State once, near the clues, that enzyme carrying inhibitor makes no product.",
+    "blind": "No blind file for clues. My own answer: competitive"
+  },
+  {
+    "id": "clue: On a double-reciprocal plot, the lines with and without it cross on the y-axis.",
+    "score": 5,
+    "uses": ["recall"],
+    "reason": "True only of competitive, the only type that leaves 1/Vmax unchanged.",
+    "raise": "Already at the top score.",
+    "blind": "No blind file for clues. My own answer: competitive"
+  },
+  {
+    "id": "clue: On a double-reciprocal plot, the lines with and without it cross on the x-axis.",
+    "score": 5,
+    "uses": ["recall"],
+    "reason": "True only of noncompetitive (equal binding), the only type that leaves -1/Km unchanged.",
+    "raise": "Already at the top score.",
+    "blind": "No blind file for clues. My own answer: noncompetitive"
+  },
+  {
+    "id": "clue: On a double-reciprocal plot, the lines with and without it cross, but not on either axis.",
+    "score": 4,
+    "uses": ["recall"],
+    "reason": "True only of mixed with unequal binding, by calculation. The cited source gives this in two parts, not one statement.",
+    "raise": "Cite a permitted source that says in one sentence that mixed lines cross off both axes.",
+    "blind": "No blind file for clues. My own answer: mixed"
+  },
+  {
+    "id": "clue: On a double-reciprocal plot, the lines with and without it are parallel.",
+    "score": 5,
+    "uses": ["recall"],
+    "reason": "True only of uncompetitive. The other three types change the slope Km/Vmax; this one does not.",
+    "raise": "Already at the top score.",
+    "blind": "No blind file for clues. My own answer: uncompetitive"
+  }
+]

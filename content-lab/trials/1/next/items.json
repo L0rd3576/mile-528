@@ -1,0 +1,2109 @@
+{
+ "concepts": [
+  {
+   "id": "c-mm-equation",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Kinetics > Michaelis-Menten",
+   "type": "equation",
+   "title": "The Michaelis-Menten equation",
+   "explanation": "An enzyme has a limited number of active sites. When substrate is scarce, most sites sit empty, so adding substrate raises the rate almost in proportion. As sites fill, each further addition helps less. The equation v0 = Vmax[S] / (Km + [S]) describes this leveling off. Vmax is the ceiling the curve approaches, and Km sets how much substrate it takes to get partway there. Because [S] also appears in the denominator, the rate gets closer and closer to Vmax without ever equaling it.",
+   "conditions": [
+    "One substrate.",
+    "Initial rate, so product is negligible.",
+    "Substrate concentration far above enzyme concentration.",
+    "The amount of ES complex is steady.",
+    "Not for enzymes with a sigmoidal curve, such as typical allosteric enzymes."
+   ],
+   "common_mistake": "Assuming the rate stays proportional to [S], so that tripling substrate triples the rate. That is nearly true only while [S] is far below Km.",
+   "links": {
+    "needs": [],
+    "part_of": [
+     "topic: enzyme kinetics"
+    ],
+    "confused_with": [
+     "c-double-reciprocal"
+    ]
+   },
+   "shared_features": {
+    "group": "ways-to-graph-the-same-rates",
+    "group_members": [
+     "c-mm-equation",
+     "c-double-reciprocal"
+    ],
+    "features": {
+     "vertical_axis": "v0",
+     "horizontal_axis": "[S]",
+     "shape": "rectangular hyperbola",
+     "Vmax_read_from": "height the curve levels off toward",
+     "Km_read_from": "[S] at half of that height"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "both axes were replaced by their reciprocals",
+     "then_fits": "c-double-reciprocal"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "rate when [S] is three times Km",
+     "inputs": {
+      "Vmax": 80,
+      "Km": 5,
+      "S": 15
+     },
+     "expression": "Vmax*S/(Km+S)",
+     "expected": 60,
+     "unit": "uM/min",
+     "tolerance": 0.001
+    },
+    {
+     "what": "rate when [S] is nine times Km",
+     "inputs": {
+      "Vmax": 80,
+      "Km": 5,
+      "S": 45
+     },
+     "expression": "Vmax*S/(Km+S)",
+     "expected": 72,
+     "unit": "uM/min",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Start from sites filling up, then show the equation."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: write v0 in terms of Vmax, Km and [S]."
+    },
+    {
+     "use": "practice question",
+     "note": "Used by q-rate-prediction."
+    },
+    {
+     "use": "passage",
+     "note": "Rate-versus-substrate data."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "v0 = Vmax[S] / (Km + [S]).",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 2",
+     "quote": "v0 = d[P]/dt = -d[S]/dt = Vmax[S] / (Km + [S])",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "The rate saturates as substrate rises.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', sentence before Eq 2",
+     "quote": "has a saturable dependence on the substrate concentration",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Added substrate has less and less effect.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'When we perform a series of enzyme assays'",
+     "quote": "as the substrate concentration is increased further the effects on the reaction rate start to decline",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Vmax is a limit that is approached, not reached.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'When we perform a series of enzyme assays'",
+     "quote": "this maximal velocity is in fact a theoretical limit that will not be truly achieved in any experiment",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "The curve is a rectangular hyperbola.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'The relationship described here'",
+     "quote": "a mathematician would immediately identify as a rectangular hyperbola",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "The equation is for initial rates, with negligible product.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'The Michaelis–Menten derivation requires'",
+     "quote": "we are considering the initial velocity of the reaction (v0), when the product concentration will be negligibly small",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Substrate must greatly exceed enzyme.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'The Michaelis–Menten derivation requires'",
+     "quote": "the concentration of substrate greatly exceeds the concentration of enzyme",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "The derivation takes ES as constant.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'Since ES is an intermediate'",
+     "quote": "the concentration of the ES complex itself remains constant",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Allosteric enzymes give a sigmoidal curve instead.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Allosteric regulators and the control of enzyme activity', first paragraph",
+     "quote": "These enzymes in fact show a sigmoidal (S-shaped) relationship between reaction rate and substrate concentration",
+     "quote_kind": "verbatim"
+    }
+   ]
+  },
+  {
+   "id": "c-km",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Kinetics > Michaelis-Menten",
+   "type": "term",
+   "title": "Km, the Michaelis constant",
+   "explanation": "Km is the substrate concentration at which an enzyme works at half of its Vmax. It answers the question 'how much substrate does this enzyme need?' A low Km means a little substrate is enough to get the enzyme to half speed. A high Km means it needs more. A low Km is often taken as a sign of tight binding, but Km also depends on how fast bound substrate is turned into product, so it is not a pure measure of affinity. Km is a concentration, so it carries units such as mmol/L.",
+   "conditions": [
+    "One substrate, Michaelis-Menten behavior.",
+    "Values hold for stated conditions: temperature, pH and ionic strength can change them."
+   ],
+   "common_mistake": "Saying that Km is half of Vmax. Half of Vmax is a rate. Km is the substrate concentration that produces that rate.",
+   "source_differences": "Robinson describes Km as an inverse measure of affinity (high Km, low affinity). Both Robinson and Wang also define Km as (k-1 + kcat)/k1 (Robinson writes k2 for kcat). That includes the product-forming step, so Km is not purely a measure of binding. Teach 'low Km suggests high affinity' as a labelled rule of thumb.",
+   "links": {
+    "needs": [
+     "c-mm-equation"
+    ],
+    "part_of": [
+     "c-mm-equation"
+    ],
+    "confused_with": [
+     "c-kcat"
+    ]
+   },
+   "shared_features": {
+    "group": "kinetic-parameters",
+    "group_members": [
+     "c-km",
+     "c-kcat"
+    ],
+    "features": {
+     "answers": "how much substrate gives half of Vmax",
+     "units": "concentration",
+     "changes_if_enzyme_amount_doubles": "no",
+     "rate_constants_involved": "k1, k-1 and kcat"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "the units were per second instead of concentration",
+     "then_fits": "c-kcat"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "fraction of Vmax when [S] = Km",
+     "inputs": {
+      "Km": 4,
+      "S": 4
+     },
+     "expression": "S/(Km+S)",
+     "expected": 0.5,
+     "unit": "fraction of Vmax",
+     "tolerance": 0.001
+    },
+    {
+     "what": "Km from example rate constants",
+     "inputs": {
+      "k_on": 10,
+      "k_off": 20,
+      "kcat": 80
+     },
+     "expression": "(k_off+kcat)/k_on",
+     "expected": 10,
+     "unit": "uM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "k-1/k1 alone, from the same constants, showing it differs from Km",
+     "inputs": {
+      "k_on": 10,
+      "k_off": 20
+     },
+     "expression": "k_off/k_on",
+     "expected": 2,
+     "unit": "uM",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Include the affinity caveat."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: what does Km tell you? Answer: [S] at half of Vmax."
+    },
+    {
+     "use": "practice question",
+     "note": "Supports q-rate-prediction and q-binding-mode. Do not test 'Km equals affinity'."
+    },
+    {
+     "use": "feed",
+     "note": "Use only the half-speed definition."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Km is the substrate concentration at half-maximal velocity.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'We have in fact already defined'",
+     "quote": "defined as the substrate concentration that gives half-maximal velocity",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Second source for the same definition.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', paragraph after Eq 2",
+     "quote": "Km is the concentration of substrate required to achieve half-maximal velocity",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Km is commonly read as an inverse measure of affinity.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'A low Km value indicates'",
+     "quote": "in fact it is an inverse measure, where a high Km indicates a low affinity, and vice versa",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Km combines binding, release and catalytic rate constants.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 4",
+     "quote": "Km = (k-1 + kcat) / k1",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Km depends on conditions.",
+     "source_id": "mcdonald-tipton-2022-parameters",
+     "location": "section '1. Introduction', first paragraph",
+     "quote": "they are dependent on conditions such as temperature, pH, and ionic strength",
+     "quote_kind": "verbatim"
+    }
+   ]
+  },
+  {
+   "id": "c-kcat",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Kinetics > Michaelis-Menten",
+   "type": "relationship",
+   "title": "kcat is Vmax per unit of enzyme",
+   "explanation": "Vmax depends on how much enzyme is in the tube: twice the enzyme gives twice the Vmax. Dividing Vmax by the total enzyme concentration removes that effect and leaves kcat, the turnover number. kcat is how many substrate molecules one saturated enzyme molecule converts per unit time. It lets you compare the top speeds of two enzymes even when their assays used different amounts of enzyme. Below saturation, Km matters too. If two enzymes have different Km values, a molecule of the one with the lower kcat can work faster at low substrate, provided its Km is low enough.",
+   "conditions": [
+    "All of the enzyme counted is active.",
+    "State whether the value is per enzyme molecule or per active site. For an enzyme with several sites the two differ.",
+    "Vmax and enzyme concentration must use matching units.",
+    "With equal Km values, the ratio of the rates per enzyme molecule equals the ratio of the kcat values at every [S]. At any [S], the initial rate per enzyme molecule is kcat[S] / (Km + [S]), for one substrate and Michaelis-Menten behavior."
+   ],
+   "common_mistake": "Treating Vmax as a fixed property of the enzyme and ranking enzymes by Vmax without checking how much enzyme each assay contained.",
+   "links": {
+    "needs": [
+     "c-mm-equation"
+    ],
+    "part_of": [
+     "topic: enzyme kinetics"
+    ],
+    "confused_with": [
+     "c-km"
+    ]
+   },
+   "shared_features": {
+    "group": "kinetic-parameters",
+    "group_members": [
+     "c-km",
+     "c-kcat"
+    ],
+    "features": {
+     "answers": "how many turnovers one saturated enzyme makes per unit time",
+     "units": "per time",
+     "changes_if_enzyme_amount_doubles": "no",
+     "rate_constants_involved": "kcat only"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "the value doubled when the enzyme amount doubled",
+     "then_fits": "Vmax (defined in c-mm-equation), not kcat"
+    },
+    {
+     "if": "the units were a concentration",
+     "then_fits": "c-km"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "kcat",
+     "inputs": {
+      "Vmax": 12,
+      "E": 0.03
+     },
+     "expression": "Vmax/E",
+     "expected": 400,
+     "unit": "per second",
+     "tolerance": 0.001
+    },
+    {
+     "what": "Vmax after doubling the enzyme",
+     "inputs": {
+      "kcat": 400,
+      "E": 0.03
+     },
+     "expression": "kcat*E*2",
+     "expected": 24,
+     "unit": "uM/s",
+     "tolerance": 0.001
+    },
+    {
+     "what": "rate per enzyme at low [S], example enzyme X (higher kcat, higher Km)",
+     "inputs": {
+      "kcat": 400,
+      "Km": 99,
+      "S": 1
+     },
+     "expression": "kcat*S/(Km+S)",
+     "expected": 4,
+     "unit": "per second",
+     "tolerance": 0.001
+    },
+    {
+     "what": "rate per enzyme at low [S], example enzyme Y (lower kcat, lower Km): faster than X",
+     "inputs": {
+      "kcat": 100,
+      "Km": 4,
+      "S": 1
+     },
+     "expression": "kcat*S/(Km+S)",
+     "expected": 20,
+     "unit": "per second",
+     "tolerance": 0.001
+    },
+    {
+     "what": "rate per enzyme near saturation, enzyme X: faster than Y",
+     "inputs": {
+      "kcat": 400,
+      "Km": 99,
+      "S": 10000
+     },
+     "expression": "kcat*S/(Km+S)",
+     "expected": 396.08,
+     "unit": "per second",
+     "tolerance": 0.01
+    },
+    {
+     "what": "rate per enzyme near saturation, enzyme Y",
+     "inputs": {
+      "kcat": 100,
+      "Km": 4,
+      "S": 10000
+     },
+     "expression": "kcat*S/(Km+S)",
+     "expected": 99.96,
+     "unit": "per second",
+     "tolerance": 0.01
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Compare with output per worker versus output of the whole factory (analogy, with every worker kept fully supplied)."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: kcat equals Vmax divided by what?"
+    },
+    {
+     "use": "practice question",
+     "note": "Used by q-turnover-comparison."
+    },
+    {
+     "use": "passage",
+     "note": "Mutant enzymes assayed at different concentrations."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Vmax equals kcat times enzyme concentration.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 3",
+     "quote": "Vmax = kcat[E]",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "kcat is molecules converted per enzyme molecule per unit time.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzymes are potent catalysts', first paragraph",
+     "quote": "the number of substrate molecules that can be converted to product by a single enzyme molecule per unit time",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "kcat is found from Vmax when the molar enzyme concentration is known.",
+     "source_id": "mcdonald-tipton-2022-parameters",
+     "location": "section '4. Simple Questions That Have to Be Asked', paragraph starting 'If the molar enzyme concentration'",
+     "quote": "If the molar enzyme concentration (e) is known, the activity is sometimes expressed as the rate constant kcat = Vmax/e",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Rate doubles when enzyme doubles.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'The relationship between enzyme concentration'",
+     "quote": "if we double the enzyme concentration the reaction will proceed twice as fast",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Values may be reported per subunit instead of per whole enzyme.",
+     "source_id": "mcdonald-tipton-2022-parameters",
+     "location": "section '4. Simple Questions That Have to Be Asked', paragraph starting 'If the molar enzyme concentration'",
+     "quote": "some workers have treated oligomeric enzymes in terms of the number of catalytic subunits rather than as a single entity",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Vmax, and so kcat, describes the enzyme at saturating substrate.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', paragraph after Eq 2",
+     "quote": "Vmax is the maximum rate of catalysis in the theoretical presence of an infinite quantity of substrate",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "At low [S] the rate depends on the ratio kcat/Km, so Km matters too.",
+     "source_id": "mcdonald-tipton-2022-parameters",
+     "location": "section '5. What Effective Parameters Might Be Needed', paragraph starting 'The ratio kcat/Km has been termed'",
+     "quote": "The ratio kcat/Km has been termed the specificity constant [38], since it represents the apparent first-order rate constant for a single substrate reaction when [S] ≪ Km",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Used with Vmax = kcat[E] to get the rate per enzyme at any [S].",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 2",
+     "quote": "v0 = d[P]/dt = -d[S]/dt = Vmax[S] / (Km + [S])",
+     "quote_kind": "equation transcribed to plain text"
+    }
+   ],
+   "derived_claims": [
+    "Rate per enzyme molecule = kcat[S] / (Km + [S]) comes from combining Wang Eq 2 and Eq 3. The statement that a lower-kcat enzyme can be faster at low [S] is worked out from it, with invented example values. So is the statement about equal Km values: [S] / (Km + [S]) is then the same for both enzymes and cancels from the ratio."
+   ]
+  },
+  {
+   "id": "c-double-reciprocal",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Kinetics > Michaelis-Menten",
+   "type": "experiment",
+   "title": "Reading a double-reciprocal (Lineweaver-Burk) plot",
+   "explanation": "Measure initial rates at several substrate concentrations, then graph 1/v0 against 1/[S]. For an enzyme that follows the Michaelis-Menten equation, the curve becomes a straight line. The line meets the y-axis at 1/Vmax and the x-axis at -1/Km, and its slope is Km/Vmax. Both intercepts are reciprocals, so directions flip: a higher y-intercept means a lower Vmax, and an x-intercept closer to zero means a higher Km.",
+   "conditions": [
+    "Michaelis-Menten behavior, initial rates.",
+    "Good for showing patterns, poor for measuring values: taking reciprocals gives the least certain, low-[S] points too much influence on the line."
+   ],
+   "common_mistake": "Reading a higher y-intercept as a higher Vmax. The intercept is 1/Vmax, so it rises as Vmax falls.",
+   "links": {
+    "needs": [
+     "c-mm-equation",
+     "c-km"
+    ],
+    "part_of": [
+     "topic: enzyme kinetics"
+    ],
+    "confused_with": [
+     "c-mm-equation"
+    ]
+   },
+   "shared_features": {
+    "group": "ways-to-graph-the-same-rates",
+    "group_members": [
+     "c-mm-equation",
+     "c-double-reciprocal"
+    ],
+    "features": {
+     "vertical_axis": "1/v0",
+     "horizontal_axis": "1/[S]",
+     "shape": "straight line",
+     "Vmax_read_from": "reciprocal of the y-intercept",
+     "Km_read_from": "negative reciprocal of the x-intercept"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "the axes were plain v0 and [S]",
+     "then_fits": "c-mm-equation"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "Vmax from a y-intercept of 0.02 min/uM",
+     "inputs": {
+      "y_int": 0.02
+     },
+     "expression": "1/y_int",
+     "expected": 50,
+     "unit": "uM/min",
+     "tolerance": 0.001
+    },
+    {
+     "what": "Km from an x-intercept of -0.25 per mM",
+     "inputs": {
+      "x_int": -0.25
+     },
+     "expression": "-1/x_int",
+     "expected": 4,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "slope of that line",
+     "inputs": {
+      "Km": 4,
+      "Vmax": 50
+     },
+     "expression": "Km/Vmax",
+     "expected": 0.08,
+     "unit": "mM min/uM",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Draw a new figure. Do not reuse source figures."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: what is the y-intercept?"
+    },
+    {
+     "use": "practice question",
+     "note": "Used by q-plot-pattern."
+    },
+    {
+     "use": "passage",
+     "note": "Plots with and without inhibitor."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "The plot is 1/velocity against 1/[S].",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'However, as shown in Figure 7b'",
+     "quote": "a graph of 1/velocity against 1/substrate concentration (i.e. a double-reciprocal plot)",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "The rearranged equation is a straight line.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 5",
+     "quote": "1/v0 = Km / (Vmax[S]) + 1/Vmax",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Slope is Km/Vmax.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', paragraph after Eq 5",
+     "quote": "The slope of the resulting straight line is Km/Vmax, the x-intercept is",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Intercepts are -1/Km and 1/Vmax.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', paragraph after Eq 5",
+     "quote": "slope = Km/Vmax; x-intercept = -1/Km; y-intercept = 1/Vmax",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Low-[S] points have too much influence.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'One significant practical drawback'",
+     "quote": "the excessive influence that it gives to measurements made at the lowest substrate concentrations",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "It is a poor way to measure parameters.",
+     "source_id": "mcdonald-tipton-2022-parameters",
+     "location": "section '8.1. Curve Fitting', first paragraph",
+     "quote": "well-known to be the least accurate of the graphical procedures available",
+     "quote_kind": "verbatim"
+    }
+   ]
+  },
+  {
+   "id": "c-competitive",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Inhibition - types > Competitive",
+   "type": "process",
+   "title": "Competitive inhibition",
+   "explanation": "A competitive inhibitor binds only to enzyme that has no substrate on it, often because it resembles the substrate and fits the active site. Substrate and inhibitor are then rivals for the same free enzyme. Adding more substrate wins more of the enzyme back, so with enough substrate the original Vmax is still approached. It takes more substrate to reach half of Vmax, so the apparent Km goes up. An example is malonate, which resembles succinate and blocks succinate dehydrogenase.",
+   "conditions": [
+    "One substrate, Michaelis-Menten behavior, initial rates, reversible inhibitor.",
+    "Simplification: enzyme carrying inhibitor makes no product.",
+    "Km,app = Km(1 + [I]/Ki), where Ki is the dissociation constant of inhibitor from free enzyme."
+   ],
+   "common_mistake": "Thinking Vmax falls because the enzyme is being blocked. At saturating substrate the inhibitor is outcompeted.",
+   "links": {
+    "needs": [
+     "c-mm-equation",
+     "c-km"
+    ],
+    "part_of": [
+     "topic: reversible inhibition"
+    ],
+    "confused_with": [
+     "c-noncompetitive",
+     "c-mixed",
+     "c-uncompetitive"
+    ]
+   },
+   "shared_features": {
+    "group": "reversible-inhibition-modes",
+    "group_members": [
+     "c-competitive",
+     "c-uncompetitive",
+     "c-mixed",
+     "c-noncompetitive"
+    ],
+    "features": {
+     "binds_free_enzyme_E": "yes",
+     "binds_enzyme_substrate_complex_ES": "no",
+     "relative_affinity": "binds E only",
+     "apparent_Km": "increases",
+     "apparent_Vmax": "unchanged",
+     "saturating_substrate_restores_Vmax": "yes",
+     "double_reciprocal_lines_cross": "on the y-axis"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "it could also bind ES, with a different affinity",
+     "then_fits": "c-mixed"
+    },
+    {
+     "if": "it bound ES instead of E",
+     "then_fits": "c-uncompetitive"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "apparent Km when [I] = 4 Ki",
+     "inputs": {
+      "Km": 3,
+      "I_over_Ki": 4
+     },
+     "expression": "Km*(1+I_over_Ki)",
+     "expected": 15,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "fraction of Vmax with that inhibitor at [S] = 1500 mM",
+     "inputs": {
+      "Km": 3,
+      "I_over_Ki": 4,
+      "S": 1500
+     },
+     "expression": "S/(Km*(1+I_over_Ki)+S)",
+     "expected": 0.99,
+     "unit": "fraction of Vmax",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Explain rivalry for free enzyme before the graph."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: effect on Km and Vmax?"
+    },
+    {
+     "use": "practice question",
+     "note": "Used by q-plot-pattern."
+    },
+    {
+     "use": "passage",
+     "note": "Substrate look-alike drugs."
+    },
+    {
+     "use": "feed",
+     "note": "The malonate look-alike example."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Binds only free enzyme.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', paragraph starting 'However, there are some drawbacks'",
+     "quote": "Competitive inhibitors bind exclusively to the free enzyme (E)",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "A substrate look-alike can occupy the active site.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', first paragraph",
+     "quote": "A molecule that is structurally similar to the normal substrate may be able to bind reversibly to the enzyme's active site and therefore act as a competitive inhibitor",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Malonate and succinate dehydrogenase.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', first paragraph",
+     "quote": "malonate is a competitive inhibitor of the enzyme succinate dehydrogenase",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "High substrate displaces it.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'One of the characteristics'",
+     "quote": "they can be displaced from the active site if high concentrations of substrate are used",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Km increases.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'One of the characteristics'",
+     "quote": "competitive inhibitors increase the Km of a reaction",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Vmax is unchanged.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'One of the characteristics'",
+     "quote": "they do not change Vmax itself",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Size of the Km change; kcat unchanged.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', Eq 14",
+     "quote": "kcat,app = kcat; Km,app = Km(1 + [I]/Ki)",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Links unchanged kcat to unchanged Vmax.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 3",
+     "quote": "Vmax = kcat[E]",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Double-reciprocal lines meet on the y-axis.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 14",
+     "quote": "gives a series of lines that intersect at the y-axis",
+     "quote_kind": "verbatim"
+    }
+   ]
+  },
+  {
+   "id": "c-uncompetitive",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Inhibition - types > Uncompetitive",
+   "type": "process",
+   "title": "Uncompetitive inhibition",
+   "explanation": "An uncompetitive inhibitor cannot bind until substrate is already on the enzyme. It locks up the ES complex, so some enzyme is always out of action even when substrate is plentiful, and Vmax falls. Removing ES also pulls more free enzyme and substrate into forming ES. Half of the new, lower Vmax is therefore reached at a lower substrate concentration, and the apparent Km falls by the same factor as Vmax.",
+   "conditions": [
+    "One substrate, Michaelis-Menten behavior, initial rates, reversible inhibitor.",
+    "Simplification: enzyme carrying inhibitor makes no product.",
+    "Vmax and Km are both divided by (1 + [I]/Ki'), where Ki' is the dissociation constant of inhibitor from ES."
+   ],
+   "common_mistake": "Seeing the lower Km and concluding that the inhibitor helps the enzyme. The rate is lower at every substrate concentration, because Vmax falls too.",
+   "links": {
+    "needs": [
+     "c-mm-equation",
+     "c-km"
+    ],
+    "part_of": [
+     "topic: reversible inhibition"
+    ],
+    "confused_with": [
+     "c-noncompetitive",
+     "c-competitive"
+    ]
+   },
+   "shared_features": {
+    "group": "reversible-inhibition-modes",
+    "group_members": [
+     "c-competitive",
+     "c-uncompetitive",
+     "c-mixed",
+     "c-noncompetitive"
+    ],
+    "features": {
+     "binds_free_enzyme_E": "no",
+     "binds_enzyme_substrate_complex_ES": "yes",
+     "relative_affinity": "binds ES only",
+     "apparent_Km": "decreases",
+     "apparent_Vmax": "decreases, by the same factor as Km",
+     "saturating_substrate_restores_Vmax": "no",
+     "double_reciprocal_lines_cross": "nowhere: the lines are parallel"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "it bound E instead of ES",
+     "then_fits": "c-competitive"
+    },
+    {
+     "if": "it also bound E, with equal affinity",
+     "then_fits": "c-noncompetitive"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "apparent Km when [I] = 0.5 Ki'",
+     "inputs": {
+      "Km": 3,
+      "I_over_Kip": 0.5
+     },
+     "expression": "Km/(1+I_over_Kip)",
+     "expected": 2,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "apparent Vmax",
+     "inputs": {
+      "Vmax": 60,
+      "I_over_Kip": 0.5
+     },
+     "expression": "Vmax/(1+I_over_Kip)",
+     "expected": 40,
+     "unit": "uM/min",
+     "tolerance": 0.001
+    },
+    {
+     "what": "slope Km/Vmax with inhibitor minus slope without (zero means parallel)",
+     "inputs": {
+      "Km_app": 2,
+      "Vmax_app": 40,
+      "Km": 3,
+      "Vmax": 60
+     },
+     "expression": "Km_app/Vmax_app-Km/Vmax",
+     "expected": 0,
+     "unit": "mM min/uM",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Explain why Km falls. This is the hardest step."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: which enzyme form does it bind?"
+    },
+    {
+     "use": "practice question",
+     "note": "Appears as a wrong option in q-plot-pattern and q-binding-mode."
+    },
+    {
+     "use": "passage",
+     "note": "Parallel double-reciprocal lines."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Binds only ES.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', paragraph starting 'However, there are some drawbacks'",
+     "quote": "uncompetitive inhibitors bind exclusively to the enzyme/substrate Michaelis complex (ES)",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Substrate must bind first.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Uncompetitive inhibition is rather rare'",
+     "quote": "the inhibitor is only able to bind to the enzyme once a substrate molecule has itself bound",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Strongest at high substrate; Vmax falls.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Uncompetitive inhibition is rather rare'",
+     "quote": "inhibition is most significant at high substrate concentrations, and results in a reduction in the Vmax of the reaction",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Km falls.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Uncompetitive inhibition is rather rare'",
+     "quote": "Uncompetitive inhibition also causes a reduction in Km",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Removing ES shifts the balance toward forming ES.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Uncompetitive inhibition is rather rare'",
+     "quote": "the binding of the inhibitor to the ES complex effectively removes ES complex and thereby affects the overall equilibrium of the reaction favouring ES complex formation",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Km and kcat are divided by the same factor.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', Eq 15",
+     "quote": "kcat,app = kcat / (1 + [I]/Ki'); Km,app = Km / (1 + [I]/Ki')",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Links the fall in kcat to a fall in Vmax.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 3",
+     "quote": "Vmax = kcat[E]",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Double-reciprocal lines are parallel.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 15",
+     "quote": "a double-reciprocal plot gives a series of parallel lines",
+     "quote_kind": "verbatim"
+    }
+   ]
+  },
+  {
+   "id": "c-mixed",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Inhibition - types > Mixed",
+   "type": "process",
+   "title": "Mixed inhibition",
+   "explanation": "A mixed inhibitor can bind the enzyme whether or not substrate is there, with its own affinity for each form. Because it can still bind ES, extra substrate cannot fully rescue the enzyme, and Vmax falls. The apparent Km depends on which form it prefers. If it binds free enzyme more tightly, it acts partly like a competitive inhibitor and Km rises. If it binds ES more tightly, it acts partly like an uncompetitive one and Km falls. If it binds both equally tightly, Km stays the same. That special case is called noncompetitive inhibition here, though some books define noncompetitive by where the inhibitor binds instead.",
+   "conditions": [
+    "One substrate, Michaelis-Menten behavior, initial rates, reversible inhibitor.",
+    "Simplification: enzyme carrying inhibitor makes no product.",
+    "Ki is for binding free enzyme, Ki' is for binding ES. A smaller value means tighter binding.",
+    "Beyond the exam: in one urease study, the competitive and uncompetitive parts of fluoride inhibition were linked to two different locations in the active site."
+   ],
+   "common_mistake": "Memorizing one direction for Km. It can rise or fall, depending on which enzyme form the inhibitor prefers.",
+   "links": {
+    "needs": [
+     "c-competitive",
+     "c-uncompetitive"
+    ],
+    "part_of": [
+     "topic: reversible inhibition"
+    ],
+    "confused_with": [
+     "c-noncompetitive"
+    ]
+   },
+   "shared_features": {
+    "group": "reversible-inhibition-modes",
+    "group_members": [
+     "c-competitive",
+     "c-uncompetitive",
+     "c-mixed",
+     "c-noncompetitive"
+    ],
+    "features": {
+     "binds_free_enzyme_E": "yes",
+     "binds_enzyme_substrate_complex_ES": "yes",
+     "relative_affinity": "unequal for E and ES",
+     "apparent_Km": "increases if E is preferred, decreases if ES is preferred",
+     "apparent_Vmax": "decreases",
+     "saturating_substrate_restores_Vmax": "no",
+     "double_reciprocal_lines_cross": "off both axes"
+    },
+    "scope": "In this comparison, mixed means unequal binding to E and ES. Equal binding is the special case listed separately as noncompetitive."
+   },
+   "feature_switches": [
+    {
+     "if": "it bound E and ES equally well",
+     "then_fits": "c-noncompetitive"
+    },
+    {
+     "if": "it lost the ability to bind ES",
+     "then_fits": "c-competitive"
+    },
+    {
+     "if": "it lost the ability to bind E",
+     "then_fits": "c-uncompetitive"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "apparent Km, free enzyme preferred ([I]/Ki = 3, [I]/Ki' = 1)",
+     "inputs": {
+      "Km": 3,
+      "a": 3,
+      "b": 1
+     },
+     "expression": "Km*(1+a)/(1+b)",
+     "expected": 6,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "apparent Km, ES preferred ([I]/Ki = 1, [I]/Ki' = 3)",
+     "inputs": {
+      "Km": 3,
+      "a": 1,
+      "b": 3
+     },
+     "expression": "Km*(1+a)/(1+b)",
+     "expected": 1.5,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "apparent Vmax in the first case",
+     "inputs": {
+      "Vmax": 60,
+      "b": 1
+     },
+     "expression": "Vmax/(1+b)",
+     "expected": 30,
+     "unit": "uM/min",
+     "tolerance": 0.001
+    }
+   ],
+   "derived_claims": [
+    "The direction of the Km change is worked out from Eq 16. The source gives the equation but not the statement in words.",
+    "'Off both axes' combines the source's 'elsewhere than the y-axis' with its statement that equal constants put the crossing on the x-axis."
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "After competitive and uncompetitive."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: which enzyme forms does it bind?"
+    },
+    {
+     "use": "practice question",
+     "note": "Appears as a wrong option in q-plot-pattern and q-binding-mode."
+    },
+    {
+     "use": "passage",
+     "note": "Inhibitor data where both Km and Vmax change."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Binds both E and ES.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', paragraph starting 'However, there are some drawbacks'",
+     "quote": "Mixed inhibitors bind to both E and ES",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Separate constants for each form.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', paragraph starting 'A quantitative analysis'",
+     "quote": "For mixed-mode inhibitors, there are separate Ki values for binding to E and to ES",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Effects on kcat and Km.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', Eq 16",
+     "quote": "kcat,app = kcat / (1 + [I]/Ki'); Km,app = Km(1 + [I]/Ki) / (1 + [I]/Ki')",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Links the fall in kcat to a fall in Vmax.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 3",
+     "quote": "Vmax = kcat[E]",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Lines do not cross on the y-axis.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 16",
+     "quote": "gives a series of lines that intersect elsewhere than the y-axis",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Crossing on the x-axis is the equal-affinity case.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 16",
+     "quote": "In the case that Ki = K′i, the inhibitor is said to be non-competitive and the lines intersect at the x-axis",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "In a urease study, two modes of fluoride inhibition were linked to two locations in the active site.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', paragraph starting 'As discussed in Section'",
+     "quote": "the authors could link the two different inhibition modes to two different locations of fluoride ion binding in the active site",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Some sources define noncompetitive inhibition by binding site instead.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Other types of reversible inhibitor'",
+     "quote": "Non-competitive inhibitors react with the enzyme at a site distinct from the active site",
+     "quote_kind": "verbatim"
+    }
+   ]
+  },
+  {
+   "id": "c-noncompetitive",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Inhibition - types > Non-competitive",
+   "type": "process",
+   "title": "Noncompetitive inhibition",
+   "explanation": "Books define noncompetitive inhibition in two ways. Some say the inhibitor binds at a site away from the active site. Others say it binds free enzyme and the enzyme-substrate complex (ES) equally well, which is the definition used here. The two are not interchangeable: an inhibitor that binds away from the active site leaves Km unchanged only if it binds both forms equally well. With equal binding, substrate neither blocks the inhibitor nor helps it. At any moment a fixed share of the enzyme is switched off, much as if that enzyme had been removed. Vmax falls. The enzyme that remains free of inhibitor behaves normally, so the substrate concentration needed for half of the new Vmax, the Km, does not change.",
+   "conditions": [
+    "One substrate, Michaelis-Menten behavior, initial rates, reversible inhibitor.",
+    "Simplification: enzyme carrying inhibitor makes no product.",
+    "Uses the equal-binding definition (Ki = Ki'). Under it, unequal affinities make the inhibition mixed, wherever the inhibitor binds."
+   ],
+   "common_mistake": "Expecting extra substrate to restore the original Vmax. That works only for competitive inhibitors.",
+   "source_differences": "Robinson presents noncompetitive inhibition as its own type, defined by binding at a site away from the active site. Wang treats it as the special case of mixed inhibition where the two binding constants are equal. Robinson reports that Vmax falls and Km stays the same. In Wang's Eq 16, Km stays the same only when the two constants are equal, so a separate binding site does not by itself guarantee an unchanged Km.",
+   "links": {
+    "needs": [
+     "c-mm-equation",
+     "c-km"
+    ],
+    "part_of": [
+     "c-mixed"
+    ],
+    "confused_with": [
+     "c-competitive",
+     "c-uncompetitive",
+     "c-mixed"
+    ]
+   },
+   "shared_features": {
+    "group": "reversible-inhibition-modes",
+    "group_members": [
+     "c-competitive",
+     "c-uncompetitive",
+     "c-mixed",
+     "c-noncompetitive"
+    ],
+    "features": {
+     "binds_free_enzyme_E": "yes",
+     "binds_enzyme_substrate_complex_ES": "yes",
+     "relative_affinity": "equal for E and ES",
+     "apparent_Km": "unchanged",
+     "apparent_Vmax": "decreases",
+     "saturating_substrate_restores_Vmax": "no",
+     "double_reciprocal_lines_cross": "on the x-axis"
+    }
+   },
+   "feature_switches": [
+    {
+     "if": "it preferred E or ES",
+     "then_fits": "c-mixed"
+    },
+    {
+     "if": "it could not bind ES",
+     "then_fits": "c-competitive"
+    },
+    {
+     "if": "it could not bind E",
+     "then_fits": "c-uncompetitive"
+    }
+   ],
+   "calculations": [
+    {
+     "what": "apparent Km when [I]/Ki = [I]/Ki' = 1",
+     "inputs": {
+      "Km": 3,
+      "a": 1,
+      "b": 1
+     },
+     "expression": "Km*(1+a)/(1+b)",
+     "expected": 3,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "apparent Vmax",
+     "inputs": {
+      "Vmax": 60,
+      "b": 1
+     },
+     "expression": "Vmax/(1+b)",
+     "expected": 30,
+     "unit": "uM/min",
+     "tolerance": 0.001
+    },
+    {
+     "what": "apparent Km when binding is unequal ([I]/Ki = 2, [I]/Ki' = 0.5), wherever the inhibitor binds: Km changes",
+     "inputs": {
+      "Km": 3,
+      "a": 2,
+      "b": 0.5
+     },
+     "expression": "Km*(1+a)/(1+b)",
+     "expected": 6,
+     "unit": "mM",
+     "tolerance": 0.001
+    }
+   ],
+   "derived_claims": [
+    "That binding away from the active site does not guarantee an unchanged Km is worked out from Eq 16, which contains the two binding constants but nothing about where the inhibitor binds. Robinson does not mention this limit."
+   ],
+   "intended_uses": [
+    {
+     "use": "teach",
+     "note": "Compare with removing enzyme from the tube."
+    },
+    {
+     "use": "recall",
+     "note": "Prompt: effect on Km and Vmax?"
+    },
+    {
+     "use": "practice question",
+     "note": "Used by q-binding-mode."
+    },
+    {
+     "use": "passage",
+     "note": "Inhibitor data where only Vmax changes."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Defined by equal binding constants for E and ES.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 16",
+     "quote": "In the case that Ki = K′i, the inhibitor is said to be non-competitive",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Equal constants give noncompetitive inhibition, with lines crossing on the x-axis.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 16",
+     "quote": "In the case that Ki = K′i, the inhibitor is said to be non-competitive and the lines intersect at the x-axis",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Robinson defines it by binding away from the active site.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Other types of reversible inhibitor'",
+     "quote": "Non-competitive inhibitors react with the enzyme at a site distinct from the active site",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Vmax falls, as if active enzyme were removed.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Other types of reversible inhibitor'",
+     "quote": "Such inhibitors in effect reduce the concentration of the active enzyme in solution, thereby reducing the Vmax of the reaction",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Robinson reports an unchanged Km for the inhibitors it calls noncompetitive.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Other types of reversible inhibitor'",
+     "quote": "they do not change the value of Km",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Extra substrate does not overcome it.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Other types of reversible inhibitor'",
+     "quote": "their inhibition cannot be overcome by increasing the substrate concentration",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "With equal constants, the Km factor cancels.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', Eq 16",
+     "quote": "kcat,app = kcat / (1 + [I]/Ki'); Km,app = Km(1 + [I]/Ki) / (1 + [I]/Ki')",
+     "quote_kind": "equation transcribed to plain text"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q-rate-prediction",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Kinetics > Michaelis-Menten",
+   "type": "equation",
+   "level": "application",
+   "tests": [
+    "c-mm-equation",
+    "c-km"
+   ],
+   "stem": "An enzyme follows Michaelis-Menten kinetics with a Km of 4.0 mM. When [S] is 4.0 mM, the initial rate is 30 uM/s. The assay is repeated with the same amount of enzyme and [S] raised to 12.0 mM. What initial rate is expected?",
+   "options": [
+    {
+     "key": "A",
+     "text": "30 uM/s",
+     "correct": false,
+     "reason": "At [S] = Km only half of Vmax is reached, so there is still room for the rate to rise.",
+     "misunderstanding": "Thinks an enzyme is saturated once [S] reaches Km.",
+     "would_be_correct_if": "the enzyme were already essentially saturated at 4.0 mM, which would need a Km far below 4.0 mM."
+    },
+    {
+     "key": "B",
+     "text": "45 uM/s",
+     "correct": true,
+     "reason": "At [S] = Km the rate is half of Vmax, so Vmax is 60 uM/s. At 12.0 mM the rate is 60 x 12/(4 + 12) = 45 uM/s."
+    },
+    {
+     "key": "C",
+     "text": "60 uM/s",
+     "correct": false,
+     "reason": "This is Vmax. At 12.0 mM the enzyme is at three quarters of Vmax, not at its limit.",
+     "misunderstanding": "Assumes any [S] above Km gives Vmax.",
+     "would_be_correct_if": "[S] were raised to a concentration very far above Km."
+    },
+    {
+     "key": "D",
+     "text": "90 uM/s",
+     "correct": false,
+     "reason": "This triples the rate because [S] tripled, and it is higher than Vmax (60 uM/s).",
+     "misunderstanding": "Treats rate as proportional to [S].",
+     "would_be_correct_if": "both substrate concentrations were far below Km, where rate is nearly proportional to [S]."
+    }
+   ],
+   "answer": "B",
+   "explanation": "Use the first measurement to find Vmax, since the rate at [S] = Km is half of Vmax. Then put the new [S] into the Michaelis-Menten equation.",
+   "conditions": [
+    "One substrate, initial rates, substrate far above enzyme."
+   ],
+   "common_mistake": "Scaling the rate in proportion to [S].",
+   "links": {
+    "needs": [
+     "c-mm-equation",
+     "c-km"
+    ],
+    "part_of": [
+     "topic: enzyme kinetics"
+    ],
+    "confused_with": []
+   },
+   "shared_features": {
+    "group": "ways-to-graph-the-same-rates",
+    "features": {
+     "key_feature": "[S] relative to Km (equal to Km, then three times Km)"
+    }
+   },
+   "calculations": [
+    {
+     "what": "Vmax",
+     "inputs": {
+      "v": 30
+     },
+     "expression": "2*v",
+     "expected": 60,
+     "unit": "uM/s",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B",
+     "inputs": {
+      "Vmax": 60,
+      "Km": 4,
+      "S": 12
+     },
+     "expression": "Vmax*S/(Km+S)",
+     "expected": 45,
+     "unit": "uM/s",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D",
+     "inputs": {
+      "v": 30,
+      "S2": 12,
+      "S1": 4
+     },
+     "expression": "v*S2/S1",
+     "expected": 90,
+     "unit": "uM/s",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "practice question",
+     "note": "Stand-alone question."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "At [S] = Km the rate is half of Vmax.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'We have in fact already defined'",
+     "quote": "defined as the substrate concentration that gives half-maximal velocity",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Equation used for the new rate.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 2",
+     "quote": "v0 = d[P]/dt = -d[S]/dt = Vmax[S] / (Km + [S])",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Rate does not keep rising in proportion to [S].",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'When we perform a series of enzyme assays'",
+     "quote": "as the substrate concentration is increased further the effects on the reaction rate start to decline",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "The rate cannot exceed Vmax.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'When we perform a series of enzyme assays'",
+     "quote": "this maximal velocity is in fact a theoretical limit that will not be truly achieved in any experiment",
+     "quote_kind": "verbatim"
+    }
+   ]
+  },
+  {
+   "id": "q-turnover-comparison",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Kinetics > Michaelis-Menten",
+   "type": "relationship",
+   "level": "application",
+   "tests": [
+    "c-kcat"
+   ],
+   "stem": "A wild-type enzyme and a point mutant are assayed under the same conditions, but with different amounts of enzyme. All of the enzyme in each assay is active.\n\n| Enzyme | Vmax (uM/s) | Total enzyme (uM) |\n|---|---|---|\n| Wild type | 40 | 0.20 |\n| Mutant | 60 | 0.50 |\n\nWhat is the ratio of the mutant's turnover number to the wild type's?",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.60",
+     "correct": true,
+     "reason": "Turnover number is Vmax divided by total enzyme: 120 per second for the mutant and 200 per second for wild type. 120/200 = 0.60."
+    },
+    {
+     "key": "B",
+     "text": "1.0",
+     "correct": false,
+     "reason": "The mutant assay had 2.5 times as much enzyme, so equal turnover numbers would give a mutant Vmax of 100 uM/s. It was only 60 uM/s.",
+     "misunderstanding": "Assumes each mutant molecule works as fast as a wild-type molecule, so never checks whether Vmax rose as much as the enzyme did.",
+     "would_be_correct_if": "the mutant's Vmax were 100 uM/s at 0.50 uM enzyme."
+    },
+    {
+     "key": "C",
+     "text": "1.5",
+     "correct": false,
+     "reason": "This compares Vmax values (60/40) and ignores that the mutant assay contained more enzyme.",
+     "misunderstanding": "Uses Vmax as if it were a per-enzyme rate.",
+     "would_be_correct_if": "both assays had contained the same enzyme concentration and still given these Vmax values."
+    },
+    {
+     "key": "D",
+     "text": "3.8",
+     "correct": false,
+     "reason": "This multiplies Vmax by enzyme concentration in each assay instead of dividing.",
+     "misunderstanding": "Inverts the relationship between Vmax, kcat and enzyme concentration.",
+     "would_be_correct_if": "the mutant's Vmax were about 380 uM/s at 0.50 uM enzyme."
+    }
+   ],
+   "answer": "A",
+   "explanation": "Compare how much Vmax rose with how much enzyme was added. The mutant assay had 2.5 times as much enzyme but only 1.5 times the Vmax. Each mutant molecule therefore converts less substrate per second at saturation: 1.5/2.5 = 0.60 of the wild-type value.",
+   "conditions": [
+    "Turnover number is counted per enzyme molecule for both proteins.",
+    "Turnover number compares the enzymes at saturating substrate. No Km is given, so the data do not show which enzyme is faster at low substrate."
+   ],
+   "common_mistake": "Ranking enzymes by Vmax without correcting for the amount of enzyme.",
+   "links": {
+    "needs": [
+     "c-kcat"
+    ],
+    "part_of": [
+     "topic: enzyme kinetics"
+    ],
+    "confused_with": [
+     "c-km"
+    ]
+   },
+   "shared_features": {
+    "group": "kinetic-parameters",
+    "features": {
+     "key_feature": "changes_if_enzyme_amount_doubles (Vmax yes, kcat no)"
+    }
+   },
+   "calculations": [
+    {
+     "what": "option A",
+     "inputs": {
+      "Vm": 60,
+      "Em": 0.5,
+      "Vw": 40,
+      "Ew": 0.2
+     },
+     "expression": "(Vm/Em)/(Vw/Ew)",
+     "expected": 0.6,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option C",
+     "inputs": {
+      "Vm": 60,
+      "Vw": 40
+     },
+     "expression": "Vm/Vw",
+     "expected": 1.5,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D",
+     "inputs": {
+      "Vm": 60,
+      "Em": 0.5,
+      "Vw": 40,
+      "Ew": 0.2
+     },
+     "expression": "(Vm*Em)/(Vw*Ew)",
+     "expected": 3.8,
+     "unit": "ratio",
+     "tolerance": 0.06
+    },
+    {
+     "what": "option B check: ratio if mutant Vmax were 100",
+     "inputs": {
+      "Vm": 100,
+      "Em": 0.5,
+      "Vw": 40,
+      "Ew": 0.2
+     },
+     "expression": "(Vm/Em)/(Vw/Ew)",
+     "expected": 1.0,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D check: ratio if mutant Vmax were 380",
+     "inputs": {
+      "Vm": 380,
+      "Em": 0.5,
+      "Vw": 40,
+      "Ew": 0.2
+     },
+     "expression": "(Vm/Em)/(Vw/Ew)",
+     "expected": 3.8,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "enzyme ratio, mutant to wild type",
+     "inputs": {
+      "Em": 0.5,
+      "Ew": 0.2
+     },
+     "expression": "Em/Ew",
+     "expected": 2.5,
+     "unit": "ratio",
+     "tolerance": 0.001
+    },
+    {
+     "what": "mutant Vmax if turnover numbers were equal",
+     "inputs": {
+      "Vw": 40,
+      "Em": 0.5,
+      "Ew": 0.2
+     },
+     "expression": "Vw*Em/Ew",
+     "expected": 100,
+     "unit": "uM/s",
+     "tolerance": 0.001
+    },
+    {
+     "what": "Vmax ratio divided by enzyme ratio",
+     "inputs": {
+      "rV": 1.5,
+      "rE": 2.5
+     },
+     "expression": "rV/rE",
+     "expected": 0.6,
+     "unit": "ratio",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "practice question",
+     "note": "Stand-alone question."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Vmax = kcat[E], so kcat = Vmax/[E].",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', Eq 3",
+     "quote": "Vmax = kcat[E]",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Turnover number is a per-enzyme rate.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzymes are potent catalysts', first paragraph",
+     "quote": "the number of substrate molecules that can be converted to product by a single enzyme molecule per unit time",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "More enzyme gives a proportionally higher rate.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Enzyme kinetics', paragraph starting 'The relationship between enzyme concentration'",
+     "quote": "if we double the enzyme concentration the reaction will proceed twice as fast",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Vmax, and so turnover number, describes the enzyme at saturating substrate.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', paragraph after Eq 2",
+     "quote": "Vmax is the maximum rate of catalysis in the theoretical presence of an infinite quantity of substrate",
+     "quote_kind": "verbatim"
+    }
+   ]
+  },
+  {
+   "id": "q-plot-pattern",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Inhibition - types > Competitive",
+   "type": "experiment",
+   "level": "analysis",
+   "tests": [
+    "c-competitive",
+    "c-double-reciprocal"
+   ],
+   "stem": "Initial rates of an enzyme that follows Michaelis-Menten kinetics are measured with and without a fixed concentration of a reversible inhibitor. Km is the value without inhibitor.\n\n| [S] | Rate with inhibitor, as a percentage of rate without |\n|---|---|\n| 0.1 x Km | 35% |\n| 100 x Km | 98% |\n\nIf 1/v0 is plotted against 1/[S] for both data sets, how will the two lines be arranged?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They will be parallel.",
+     "correct": false,
+     "reason": "Parallel lines mean uncompetitive inhibition, which is strongest at high [S]. Here the inhibition nearly disappears at high [S].",
+     "misunderstanding": "Confuses uncompetitive with competitive inhibition.",
+     "would_be_correct_if": "the inhibitor bound only ES. For example, the rates might be about 85% of normal at low [S] and 34% at high [S]."
+    },
+    {
+     "key": "B",
+     "text": "They will cross on the x-axis.",
+     "correct": false,
+     "reason": "Crossing on the x-axis means Km is unchanged and Vmax is lower, which would reduce the rate by the same percentage at every [S].",
+     "misunderstanding": "Mixes up which intercept stays fixed when Vmax is unchanged.",
+     "would_be_correct_if": "the inhibitor were noncompetitive, binding free enzyme and ES equally tightly, for example with about 33% of the normal rate at both concentrations."
+    },
+    {
+     "key": "C",
+     "text": "They will cross above the x-axis, left of the y-axis.",
+     "correct": false,
+     "reason": "This pattern means mixed inhibition, in which Vmax is lower. Here the rate at very high [S] is almost normal, so Vmax is unchanged.",
+     "misunderstanding": "Sees that Km rises but does not use the high-[S] result to check Vmax.",
+     "would_be_correct_if": "the inhibitor also bound ES, but less tightly than free enzyme. For example, the rate at high [S] might stay near 66% of normal."
+    },
+    {
+     "key": "D",
+     "text": "They will cross on the y-axis.",
+     "correct": true,
+     "reason": "High [S] almost abolishes the inhibition, so Vmax is unchanged and the inhibitor is competitive. Both lines therefore share the y-intercept, 1/Vmax."
+    }
+   ],
+   "answer": "D",
+   "explanation": "The high-[S] row tests Vmax: a rate close to normal means Vmax is unchanged. The low-[S] row shows that more substrate is now needed, so Km is higher. An unchanged Vmax fixes the y-intercept.",
+   "conditions": [
+    "The table is invented, using [I] = 2 Ki for a competitive inhibitor.",
+    "The remaining 2% at 100 x Km is expected, because Vmax is only approached."
+   ],
+   "common_mistake": "Linking an unchanged Vmax to the x-axis instead of the y-axis.",
+   "links": {
+    "needs": [
+     "c-competitive",
+     "c-double-reciprocal"
+    ],
+    "part_of": [
+     "topic: reversible inhibition"
+    ],
+    "confused_with": [
+     "c-uncompetitive",
+     "c-mixed",
+     "c-noncompetitive"
+    ]
+   },
+   "shared_features": {
+    "group": "reversible-inhibition-modes",
+    "features": {
+     "key_feature": "saturating_substrate_restores_Vmax = yes"
+    }
+   },
+   "calculations": [
+    {
+     "what": "35% row",
+     "inputs": {
+      "S": 0.1,
+      "Km": 1,
+      "a": 3,
+      "b": 1
+     },
+     "expression": "(S/(Km*a+b*S))/(S/(Km+S))",
+     "expected": 0.35,
+     "unit": "fraction",
+     "tolerance": 0.005
+    },
+    {
+     "what": "98% row",
+     "inputs": {
+      "S": 100,
+      "Km": 1,
+      "a": 3,
+      "b": 1
+     },
+     "expression": "(S/(Km*a+b*S))/(S/(Km+S))",
+     "expected": 0.98,
+     "unit": "fraction",
+     "tolerance": 0.005
+    },
+    {
+     "what": "option A check, low [S]",
+     "inputs": {
+      "S": 0.1,
+      "Km": 1,
+      "a": 1,
+      "b": 3
+     },
+     "expression": "(S/(Km*a+b*S))/(S/(Km+S))",
+     "expected": 0.85,
+     "unit": "fraction",
+     "tolerance": 0.005
+    },
+    {
+     "what": "option A check, high [S]",
+     "inputs": {
+      "S": 100,
+      "Km": 1,
+      "a": 1,
+      "b": 3
+     },
+     "expression": "(S/(Km*a+b*S))/(S/(Km+S))",
+     "expected": 0.34,
+     "unit": "fraction",
+     "tolerance": 0.005
+    },
+    {
+     "what": "option B check, low [S]",
+     "inputs": {
+      "S": 0.1,
+      "Km": 1,
+      "a": 3,
+      "b": 3
+     },
+     "expression": "(S/(Km*a+b*S))/(S/(Km+S))",
+     "expected": 0.33,
+     "unit": "fraction",
+     "tolerance": 0.005
+    },
+    {
+     "what": "option B check, high [S]",
+     "inputs": {
+      "S": 100,
+      "Km": 1,
+      "a": 3,
+      "b": 3
+     },
+     "expression": "(S/(Km*a+b*S))/(S/(Km+S))",
+     "expected": 0.33,
+     "unit": "fraction",
+     "tolerance": 0.005
+    },
+    {
+     "what": "option C check, high [S]",
+     "inputs": {
+      "S": 100,
+      "Km": 1,
+      "a": 3,
+      "b": 1.5
+     },
+     "expression": "(S/(Km*a+b*S))/(S/(Km+S))",
+     "expected": 0.66,
+     "unit": "fraction",
+     "tolerance": 0.005
+    },
+    {
+     "what": "option C: height of crossing point times Vmax (positive means above the x-axis)",
+     "inputs": {
+      "a": 3,
+      "b": 1.5
+     },
+     "expression": "1-(b-1)/(a-1)",
+     "expected": 0.75,
+     "unit": "none",
+     "tolerance": 0.001
+    }
+   ],
+   "derived_claims": [
+    "The position of the crossing point for mixed inhibition (above the x-axis when Ki < Ki') is worked out from Eqs 5 and 16. The source says only that it is not on the y-axis."
+   ],
+   "intended_uses": [
+    {
+     "use": "practice question",
+     "note": "Stand-alone question."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "High substrate overcomes competitive inhibition.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'One of the characteristics'",
+     "quote": "they can be displaced from the active site if high concentrations of substrate are used, thereby restoring enzyme activity",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Vmax is unchanged.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'One of the characteristics'",
+     "quote": "they do not change Vmax itself",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Competitive lines meet on the y-axis.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 14",
+     "quote": "gives a series of lines that intersect at the y-axis",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Used to generate the table.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', Eq 14",
+     "quote": "kcat,app = kcat; Km,app = Km(1 + [I]/Ki)",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Uncompetitive inhibition is strongest at high substrate.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Uncompetitive inhibition is rather rare'",
+     "quote": "inhibition is most significant at high substrate concentrations, and results in a reduction in the Vmax of the reaction",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Uncompetitive lines are parallel.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 15",
+     "quote": "a double-reciprocal plot gives a series of parallel lines",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Mixed lines do not meet on the y-axis.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 16",
+     "quote": "gives a series of lines that intersect elsewhere than the y-axis",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Used to check the wrong options.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', Eq 16",
+     "quote": "kcat,app = kcat / (1 + [I]/Ki'); Km,app = Km(1 + [I]/Ki) / (1 + [I]/Ki')",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Noncompetitive lines (equal binding to E and ES) meet on the x-axis.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 16",
+     "quote": "In the case that Ki = K′i, the inhibitor is said to be non-competitive and the lines intersect at the x-axis",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "The y-intercept is 1/Vmax.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Introduction', paragraph after Eq 5",
+     "quote": "slope = Km/Vmax; x-intercept = -1/Km; y-intercept = 1/Vmax",
+     "quote_kind": "equation transcribed to plain text"
+    }
+   ]
+  },
+  {
+   "id": "q-binding-mode",
+   "aamc_topic": "Content category 1A > Control of Enzyme Activity > Inhibition - types > Non-competitive",
+   "type": "process",
+   "level": "application",
+   "tests": [
+    "c-noncompetitive"
+   ],
+   "stem": "A reversible inhibitor is added at a fixed concentration to an enzyme that follows Michaelis-Menten kinetics. Enzyme that is carrying inhibitor makes no product.\n\n| | Apparent Km (mM) | Apparent Vmax (uM/min) |\n|---|---|---|\n| No inhibitor | 3.0 | 90 |\n| With inhibitor | 3.0 | 30 |\n\nE is free enzyme and ES is the enzyme-substrate complex. Which binding behavior best explains the data?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It binds E but not ES.",
+     "correct": false,
+     "reason": "Binding only E is competitive inhibition. Vmax would stay at 90 and Km would rise.",
+     "misunderstanding": "Thinks blocking free enzyme lowers Vmax.",
+     "would_be_correct_if": "Vmax had stayed at 90 uM/min and Km had risen, for example to 9.0 mM."
+    },
+    {
+     "key": "B",
+     "text": "It binds E and ES, but E more tightly.",
+     "correct": false,
+     "reason": "A preference for E is mixed inhibition that raises the apparent Km, but Km did not change.",
+     "misunderstanding": "Knows that both forms are bound but overlooks what an unchanged Km shows.",
+     "would_be_correct_if": "Vmax had fallen to 30 uM/min and Km had risen, for example to 5.0 mM."
+    },
+    {
+     "key": "C",
+     "text": "It binds E and ES equally tightly.",
+     "correct": true,
+     "reason": "Binding ES lowers Vmax even with plenty of substrate. Equal binding to E means substrate neither helps nor hinders the inhibitor, so Km stays the same."
+    },
+    {
+     "key": "D",
+     "text": "It binds ES but not E.",
+     "correct": false,
+     "reason": "Binding only ES is uncompetitive inhibition, which lowers Km by the same factor as Vmax.",
+     "misunderstanding": "Links any drop in Vmax to binding ES alone.",
+     "would_be_correct_if": "Vmax had fallen to 30 uM/min and Km had fallen to 1.0 mM."
+    }
+   ],
+   "answer": "C",
+   "explanation": "A lower Vmax shows that the inhibitor binds ES. An unchanged Km shows that it does not favor either form. Together these describe noncompetitive inhibition, defined as equal binding to E and ES. Some books instead define it as binding away from the active site. These data show which enzyme forms are bound, not where on the enzyme.",
+   "conditions": [
+    "One substrate, initial rates."
+   ],
+   "common_mistake": "Stopping at 'Vmax fell' without using the Km result.",
+   "links": {
+    "needs": [
+     "c-noncompetitive"
+    ],
+    "part_of": [
+     "topic: reversible inhibition"
+    ],
+    "confused_with": [
+     "c-competitive",
+     "c-uncompetitive",
+     "c-mixed"
+    ]
+   },
+   "shared_features": {
+    "group": "reversible-inhibition-modes",
+    "features": {
+     "key_feature": "relative_affinity = equal for E and ES"
+    }
+   },
+   "calculations": [
+    {
+     "what": "option C Km (a = b = 3)",
+     "inputs": {
+      "Km": 3,
+      "a": 3,
+      "b": 3
+     },
+     "expression": "Km*a/b",
+     "expected": 3,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option C Vmax",
+     "inputs": {
+      "Vmax": 90,
+      "b": 3
+     },
+     "expression": "Vmax/b",
+     "expected": 30,
+     "unit": "uM/min",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option A check, Km",
+     "inputs": {
+      "Km": 3,
+      "a": 3,
+      "b": 1
+     },
+     "expression": "Km*a/b",
+     "expected": 9,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option B check, Km",
+     "inputs": {
+      "Km": 3,
+      "a": 5,
+      "b": 3
+     },
+     "expression": "Km*a/b",
+     "expected": 5,
+     "unit": "mM",
+     "tolerance": 0.001
+    },
+    {
+     "what": "option D check, Km",
+     "inputs": {
+      "Km": 3,
+      "a": 1,
+      "b": 3
+     },
+     "expression": "Km*a/b",
+     "expected": 1,
+     "unit": "mM",
+     "tolerance": 0.001
+    }
+   ],
+   "intended_uses": [
+    {
+     "use": "practice question",
+     "note": "Stand-alone question."
+    }
+   ],
+   "evidence": [
+    {
+     "claim": "Equal constants for E and ES define the noncompetitive case.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', sentence after Eq 16",
+     "quote": "In the case that Ki = K′i, the inhibitor is said to be non-competitive",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Vmax falls.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Other types of reversible inhibitor'",
+     "quote": "Such inhibitors in effect reduce the concentration of the active enzyme in solution, thereby reducing the Vmax of the reaction",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Robinson reports an unchanged Km for the inhibitors it calls noncompetitive.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Other types of reversible inhibitor'",
+     "quote": "they do not change the value of Km",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Competitive inhibitors bind only E.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', paragraph starting 'However, there are some drawbacks'",
+     "quote": "Competitive inhibitors bind exclusively to the free enzyme (E)",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Competitive inhibitors raise Km.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'One of the characteristics'",
+     "quote": "competitive inhibitors increase the Km of a reaction",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Competitive inhibitors leave Vmax unchanged.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'One of the characteristics'",
+     "quote": "they do not change Vmax itself",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Shows how preference for E or ES changes Km.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', Eq 16",
+     "quote": "kcat,app = kcat / (1 + [I]/Ki'); Km,app = Km(1 + [I]/Ki) / (1 + [I]/Ki')",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Uncompetitive inhibitors bind only ES.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', paragraph starting 'However, there are some drawbacks'",
+     "quote": "uncompetitive inhibitors bind exclusively to the enzyme/substrate Michaelis complex (ES)",
+     "quote_kind": "verbatim"
+    },
+    {
+     "claim": "Uncompetitive inhibitors lower Km and kcat by the same factor.",
+     "source_id": "wang-2020-itc-kinetics",
+     "location": "section 'Enzyme Inhibitors', Eq 15",
+     "quote": "kcat,app = kcat / (1 + [I]/Ki'); Km,app = Km / (1 + [I]/Ki')",
+     "quote_kind": "equation transcribed to plain text"
+    },
+    {
+     "claim": "Some sources define noncompetitive inhibition by binding site instead.",
+     "source_id": "robinson-2015-enzymes",
+     "location": "section 'Reversible inhibition', paragraph starting 'Other types of reversible inhibitor'",
+     "quote": "Non-competitive inhibitors react with the enzyme at a site distinct from the active site",
+     "quote_kind": "verbatim"
+    }
+   ]
+  }
+ ]
+}
