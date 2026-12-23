@@ -107,8 +107,9 @@ Run between app steps, never during one. Trial 1 before S8. Method and exit rule
 - Not included: The menu and mixer.
 
 ### S8c - Study menu and mixer
-- Read: 5.10
+- Read: 5.10, 5.13
 - Build: A "report a problem" button on every concept, item and question, saved locally with what was shown and listed in Settings, where it can be exported. Menu made from the installed activities, single-style sessions, weighted mix, topic and length choices, saved recipes.
+- Notes: Choosing content (topics, exam sections, new or review, what is hard for this person) is one part with no screens in it, separate from choosing styles. Games will use it later, for one player or a shared set, so it takes the choices and a source of chance as input and gives back items. Do not build anything else for games. Ship a few recipes as data. The first screen offers one obvious button to start; the mixer is there for those who want it. Say plainly when the choices leave few or no items, and which choice to loosen. With one topic most choices look empty, so test with the invented pack as well.
 - Done when: Over a long simulated session the styles match the weights when every style fits. Unsuitable styles fall back sensibly. A style set to zero never appears. A new activity shows up in the menu with no menu edits.
 - Not included: Study plans across weeks.
 
